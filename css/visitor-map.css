@@ -11,7 +11,7 @@
 .visitor-map__periods button{min-height:44px;padding:9px 13px;border:1px solid #315c79;border-radius:8px;background:#0c263e;color:#d1e8f5;font:500 .86rem/1.2 var(--font-sans);cursor:pointer;white-space:nowrap}
 .visitor-map__periods button:hover,.visitor-map__periods button:focus-visible{background:#16405f;border-color:#6bd1ef;color:#fff}
 .visitor-map__periods button[aria-pressed="true"]{background:#97e6f7;border-color:#97e6f7;color:#062139}
-.visitor-map__layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,.88fr);gap:clamp(16px,2vw,28px);align-items:stretch}
+.visitor-map__layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,.88fr);grid-template-areas:"map periods" "map stats";grid-template-rows:auto 1fr;gap:12px clamp(16px,2vw,28px);align-items:stretch}
 .visitor-map__canvas{position:relative;display:grid;place-items:center;min-width:0;min-height:clamp(340px,38vw,540px);overflow:hidden;border:1px solid #28536f;border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#123450 0%,#061b2f 58%,#03111f 100%);box-shadow:inset 0 0 70px rgba(1,9,21,.7),0 20px 48px rgba(0,0,0,.22)}
 .visitor-map__canvas svg{display:block;width:100%;height:auto;max-height:100%;overflow:visible}
 .visitor-world__graticule{fill:none;stroke:#3e6a85;stroke-width:.6;opacity:.37}
@@ -64,3 +64,14 @@
 @media(max-width:680px){.visitor-map__intro{margin-top:10px}.visitor-map__locations-title{margin-top:10px}}
 
 @media(max-width:680px){.visitor-map__metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visitor-map__metric--country{min-height:52px}.visitor-map__metric--country strong{font-size:clamp(1.15rem,4.3vw,1.45rem)}}
+
+/* Keep the full-size world inside its border at wide desktop ratios. */
+.visitor-map__canvas [data-world-map]{transform:translateY(-10px)}
+@media(min-width:1081px){.visitor-map__canvas{height:auto;aspect-ratio:1.9;min-height:0}}
+
+/* Period controls share the map's top edge on desktop. */
+.visitor-map__periods{grid-area:periods;align-self:start;justify-content:flex-start}
+.visitor-map__canvas{grid-area:map}
+.visitor-map__stats{grid-area:stats}
+@media(min-width:1081px){.visitor-map__periods{gap:4px}}
+@media(max-width:1080px){.visitor-map__layout{grid-template-areas:"periods" "map" "stats";grid-template-rows:auto auto auto}}
