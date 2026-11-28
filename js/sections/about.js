@@ -589,94 +589,38 @@ function domainSearch(canvas) {
    figure is on screen and the tab is visible, holds while a tab has keyboard
    focus, and reduced motion never auto-advances — the reader picks the slide. */
 function pairViews(sec, views) {
-  const tabs = $$('.about__view', sec);
-  const canvases = [$('#aboutCanvas'), $('#aboutSearch')];
-  const cap = $('#aboutCap'), fig = $('.about__fig', sec), list = $('.about__views', sec);
-  if (tabs.length !== 2 || !fig || !list || views.some(v => !v) || canvases.some(c => !c)) return;
-  const CAPS = [
-    'Physics-guided learning <b>·</b> phase portrait',
-    'Design optimization <b>·</b> domain search',
-  ];
-  const auto = !reduced();
-  const SHIFT = 22;                                  /* px a slide travels in/out */
-  let cur = 0, onScreen = false, held = false, timer = 0, sleeper = 0;
-
-  const progress = () => {
-    tabs.forEach((b, k) => {
-      const bar = $('i', b);
-      if (!bar) return;
-      bar.style.transition = 'none';
-      bar.style.transform = 'scaleX(0)';
-      if (k !== cur || !auto || !onScreen || held || document.hidden) return;
-      void bar.offsetWidth;                       /* restart the transition */
-      bar.style.transition = `transform ${views[cur].duration}s linear`;
-      bar.style.transform = 'scaleX(1)';
-    });
+  const panels = $$('.about__panel', sec);
+  if (panels.length !== 2 || views.some(v => !v)) return;
+  let current = -1;
+  let visible = false;
+  let raf = 0;
+  const setCurrent = index => {
+    if (index === current) return;
+    current = index;
+    panels.forEach((panel, i) => panel.classList.toggle('is-current', i === index));
+    views.forEach((view, i) => { if (i === index && visible && !document.hidden) view.restart(); else view.sleep(); });
   };
-  const schedule = () => {
-    clearTimeout(timer);
-    progress();
-    if (!auto || !onScreen || held || document.hidden) return;
-    timer = setTimeout(() => show((cur + 1) % 2, 1), views[cur].duration * 1000);
-  };
-  /* dir: +1 slides the new plot in from the right, -1 from the left */
-  function show(i, dir = 1) {
-    const prev = cur;
-    cur = i;
-    if (prev !== i && auto) {
-      const incoming = canvases[i], outgoing = canvases[prev];
-      /* A slide picked again mid-fade just reverses from where it is. Only a
-         slide fully at rest gets the start offset — and then only transform
-         is held out of the transition, so no running fade is ever cancelled. */
-      const busy = incoming.getAnimations ? incoming.getAnimations().length > 0 : false;
-      if (!busy && getComputedStyle(incoming).opacity === '0') {
-        incoming.style.transitionProperty = 'opacity';
-        incoming.style.transform = `translateX(${dir * SHIFT}px)`;
-        void incoming.offsetWidth;                   /* commit the start position */
-        incoming.style.transitionProperty = '';
-      }
-      incoming.style.transform = '';
-      outgoing.style.transform = `translateX(${-dir * SHIFT}px)`;
+  const update = () => {
+    raf = 0;
+    const box = sec.getBoundingClientRect();
+    const wasVisible = visible;
+    visible = box.bottom > 0 && box.top < innerHeight;
+    if (!visible || document.hidden) { views.forEach(v => v.sleep()); return; }
+    if (matchMedia('(max-width:760px)').matches) {
+      const target = innerHeight * .48;
+      const best = panels.reduce((winner, panel, i) =>
+        Math.abs(panel.getBoundingClientRect().top + panel.offsetHeight / 2 - target) <
+        Math.abs(panels[winner].getBoundingClientRect().top + panels[winner].offsetHeight / 2 - target) ? i : winner, 0);
+      setCurrent(best);
+    } else {
+      setCurrent(box.top < -innerHeight * .46 ? 1 : 0);
     }
-    canvases.forEach((c, k) => {
-      c.classList.toggle('is-active', k === i);
-      c.setAttribute('aria-hidden', String(k !== i));
-    });
-    tabs.forEach((b, k) => {
-      b.setAttribute('aria-selected', String(k === i));
-      b.tabIndex = k === i ? 0 : -1;
-    });
-    if (cap) cap.innerHTML = CAPS[i];
-    views[i].restart();
-    clearTimeout(sleeper);
-    sleeper = setTimeout(() => views.forEach((v, k) => { if (k !== cur) v.sleep(); }), 700);
-    schedule();
-  }
-
-  tabs.forEach((b, k) => on(b, 'click', () => show(k, k >= cur ? 1 : -1)));
-  on(list, 'keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    held = true;                                   /* arrow keys: a keyboard user is here */
-    const k = (cur + 1) % 2;
-    show(k, e.key === 'ArrowRight' ? 1 : -1);
-    tabs[k].focus();
-  });
-
-  /* a keyboard user on the tabs holds the show; a mouse click does not */
-  on(list, 'pointerdown', () => { held = false; });
-  on(list, 'focusin', e => { held = !!(e.target.matches && e.target.matches(':focus-visible')); schedule(); });
-  on(list, 'focusout', e => { if (!list.contains(e.relatedTarget)) { held = false; schedule(); } });
-
-  views[1].sleep();
-  new IntersectionObserver(es => {
-    const was = onScreen;
-    onScreen = es[0].isIntersecting;
-    if (onScreen && !was) show(cur);              /* the current plot starts from the top */
-    else if (!onScreen) { clearTimeout(timer); progress(); }
-  }, { threshold: .25 }).observe(fig);
-  on(document, 'visibilitychange', () => {
-    if (document.hidden) { clearTimeout(timer); progress(); }
-    else if (onScreen) show(cur);
-  });
+    if (!wasVisible && current >= 0) views[current].restart();
+  };
+  const requestUpdate = () => { if (!raf) raf = requestAnimationFrame(update); };
+  on(window, 'scroll', requestUpdate, { passive: true });
+  on(window, 'resize', requestUpdate);
+  on(document, 'visibilitychange', () => { if (!document.hidden) current = -1; requestUpdate(); });
+  views.forEach(v => v.sleep());
+  requestUpdate();
 }

@@ -1196398,4 +1196398,4 @@ loadVerifiedData().then(value=>{data=value;draw();}).catch(error=>{$('plot-statu
   window.addEventListener('load', reportHeight);
   window.addEventListener('resize', reportHeight);
 })();
-</script></body></html>
+</script><script>if(document.documentElement.classList.contains('dispersion-embed')){const report=()=>{if(innerWidth<=700)parent.postMessage({type:'prime-dispersion-height',height:Math.ceil(document.body.scrollHeight)},'*')};addEventListener('load',report);new ResizeObserver(report).observe(document.body);setTimeout(report,500)}</script></body></html>
