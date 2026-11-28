@@ -1,0 +1,32 @@
+/* Scroll story: text first, then one full-size diagram at a time. */
+#about{padding-block:clamp(24px,4svh,56px) 0;min-height:220svh;min-block-size:220svh;overflow:clip}
+#about .shell.story-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"visual copy";gap:clamp(28px,5vw,86px);align-items:center;align-content:center;position:sticky;top:calc(var(--nav-h,80px) + 12px);height:calc(100svh - var(--nav-h,80px) - 24px);min-height:0;max-width:var(--measure)}
+#about .story-copy{grid-area:copy;min-width:0;text-align:left;align-self:center}
+#about .story-copy :is(h2,.t-lede,.t-small,.about__body){margin-inline:0;max-width:100%}
+#about .story-copy .about__marks{justify-content:flex-start}
+#about .about__fig{grid-area:visual;position:relative;inset:auto;width:min(100%,580px);max-width:100%;height:auto;margin:0;justify-self:start;align-self:center;padding:0;pointer-events:none}
+#about .about__panel{width:100%;max-width:580px;justify-self:center;transform:translateY(14px);filter:blur(3px);transition:opacity .65s cubic-bezier(.2,.75,.2,1),transform .65s cubic-bezier(.2,.75,.2,1),filter .65s ease}
+#about .about__panel.is-current{transform:none;filter:none}
+#about .about__panel-title{text-align:center;margin:0 0 10px;font-size:clamp(1rem,1.5vw,1.3rem)}
+#about .about__stage{width:min(100%,460px);height:min(48svh,460px);aspect-ratio:auto;margin-inline:auto}
+#about .about__panel--learning .about__stage{width:min(100%,540px);height:min(59svh,530px);aspect-ratio:auto}
+#about .about__panel--learning .about__stage canvas{inset:auto;left:0;top:50%;width:calc(100% - 86px);height:calc(100% - 16px);aspect-ratio:auto;transform:translateY(-50%)}
+#about .about__axis-x{right:0;top:50%;width:78px}
+#about .about__cap{margin-top:10px}
+@media(max-width:900px){
+  html,body{max-width:100%;overflow-x:clip!important}
+  #about{padding-block:calc(var(--nav-h,80px) + 30px) 0;min-height:225svh;min-block-size:225svh;overflow:clip}
+  #about .about__glow{display:none}
+  #about .shell.story-layout{display:block;position:relative;top:auto;height:auto;min-height:0;width:100%;max-width:100%;padding-inline:clamp(18px,5vw,26px)}
+  #about .story-copy{width:100%;max-width:100%;text-align:left;align-self:start}
+  #about .story-copy :is(h2,.t-lede,.t-small,.about__body){margin-inline:0;max-width:100%}
+  #about .story-copy .about__marks{justify-content:flex-start}
+  #about .about__fig{position:fixed;inset-inline:0;top:calc(var(--nav-h,80px) + 10px);width:100vw;max-width:100vw;height:calc(100svh - var(--nav-h,80px) - 22px);margin:0;padding-inline:clamp(16px,4vw,24px);display:grid;place-items:center;z-index:5;overflow:hidden;pointer-events:none}
+  #about .about__panel{width:min(100%,520px);max-width:100%;justify-self:center;align-self:center}
+  #about .about__panel--learning .about__stage{width:min(100%,520px);height:min(calc(100svh - var(--nav-h,80px) - 130px),530px)}
+  #about .about__panel--learning .about__stage canvas{width:calc(100% - 66px);height:calc(100% - 14px)}
+  #about .about__axis-x{width:62px;font-size:clamp(9px,2.6vw,12px)}
+  #about .about__panel--optimization .about__stage{width:min(100%,460px,55svh);height:auto;aspect-ratio:1}
+  #about .about__cap{font-size:clamp(10px,2.7vw,13px);line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){#about .about__panel{transition:none;filter:none}}
