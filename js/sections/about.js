@@ -144,13 +144,9 @@ function portrait(canvas) {
     }
     ctx.font = mono(phonePlot ? 11 : big ? 10.5 : 9.5);
     ctx.fillStyle = withAlpha(T.text3, 0.8);
-    const xl = 'DISPLACEMENT';
-    const labelX = w - PAD - ctx.measureText(xl).width;
     if (phonePlot) {
       ctx.fillText('RATE', PAD, 17);
-      ctx.fillText(xl, labelX, h - KEY - 4);
     } else {
-      ctx.fillText(xl, labelX, cy - 7);
       ctx.save();
       ctx.translate(cx - 7, cy - B * MAXR + ctx.measureText('RATE').width);
       ctx.rotate(-Math.PI / 2);
@@ -594,33 +590,36 @@ function pairViews(sec, views) {
   let current = -1;
   let visible = false;
   let raf = 0;
-  const setCurrent = index => {
-    if (index === current) return;
-    current = index;
-    panels.forEach((panel, i) => panel.classList.toggle('is-current', i === index));
-    views.forEach((view, i) => { if (i === index && visible && !document.hidden) view.restart(); else view.sleep(); });
+  const show = state => {
+    if (state === current) return;
+    current = state;
+    sec.dataset.aboutState = String(state);
+    panels.forEach((panel, i) => {
+      const active = i === state - 1;
+      panel.classList.toggle('is-current', active);
+      panel.setAttribute('aria-hidden', String(!active));
+      const canvas = $('canvas', panel);
+      if (canvas) canvas.setAttribute('aria-hidden', String(!active));
+      if (active && visible && !document.hidden) views[i].restart();
+      else views[i].sleep();
+    });
   };
   const update = () => {
     raf = 0;
     const box = sec.getBoundingClientRect();
     const wasVisible = visible;
     visible = box.bottom > 0 && box.top < innerHeight;
-    if (!visible || document.hidden) { views.forEach(v => v.sleep()); return; }
-    if (matchMedia('(max-width:760px)').matches) {
-      const target = innerHeight * .48;
-      const best = panels.reduce((winner, panel, i) =>
-        Math.abs(panel.getBoundingClientRect().top + panel.offsetHeight / 2 - target) <
-        Math.abs(panels[winner].getBoundingClientRect().top + panels[winner].offsetHeight / 2 - target) ? i : winner, 0);
-      setCurrent(best);
-    } else {
-      setCurrent(box.top < -innerHeight * .46 ? 1 : 0);
-    }
-    if (!wasVisible && current >= 0) views[current].restart();
+    if (!visible || document.hidden) { show(0); views.forEach(v => v.sleep()); return; }
+    const progress = -box.top / innerHeight;
+    const state = progress >= 1.12 ? 2 : progress >= .34 ? 1 : 0;
+    show(state);
+    if (!wasVisible && current > 0) views[current - 1].restart();
   };
   const requestUpdate = () => { if (!raf) raf = requestAnimationFrame(update); };
   on(window, 'scroll', requestUpdate, { passive: true });
   on(window, 'resize', requestUpdate);
   on(document, 'visibilitychange', () => { if (!document.hidden) current = -1; requestUpdate(); });
   views.forEach(v => v.sleep());
+  show(0);
   requestUpdate();
 }

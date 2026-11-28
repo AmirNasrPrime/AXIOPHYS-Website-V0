@@ -2,24 +2,27 @@
 .nav,.foot,.menu{background:#000!important;color:#eaf6ff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .nav{border-bottom-color:rgba(147,193,219,.24)!important}
 .foot{border-top-color:rgba(147,193,219,.24)!important}
-.about{min-height:175svh;overflow:clip}
+.about{min-height:240svh;overflow:clip}
 .about .shell{position:sticky;top:calc(var(--nav-h,80px) + 18px)}
 .about .story-copy :is(h2,.t-lede,.about__body){max-width:100%}
-.about__fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,48px);width:100%;max-width:none}
-.about__panel{min-width:0;margin:0;opacity:.25;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.about__panel.is-current{opacity:1;transform:none}
+.about__fig{display:grid;grid-template-columns:minmax(0,1fr);width:min(100%,560px);margin-inline:auto}
+.about__panel{grid-area:1/1;min-width:0;margin:0;visibility:hidden;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .48s ease,transform .48s ease}
+.about__panel.is-current{visibility:visible;opacity:1;transform:none;pointer-events:auto}
 .about__panel-title{margin:0 0 8px;text-align:center;color:#d8ebf7;font:500 clamp(1rem,1.4vw,1.35rem)/1.3 var(--font-mono);letter-spacing:.13em;text-transform:uppercase}
 .about__stage{width:min(100%,clamp(280px,42svh,460px));aspect-ratio:1;margin-inline:auto}
 .about__stage canvas{opacity:1;transform:none}
+.about__panel--learning .about__stage{position:relative;width:min(100%,520px);aspect-ratio:1.2}
+.about__panel--learning .about__stage canvas{inset:auto;left:0;top:50%;width:calc(100% - 88px);height:auto;aspect-ratio:1;transform:translateY(-50%)}
+.about__axis-x{position:absolute;right:0;top:50%;width:78px;transform:translateY(-50%);color:#94adc1;font:600 clamp(9px,1vw,12px)/1.3 var(--font-mono);letter-spacing:.02em;text-transform:uppercase;text-align:left}
 .about__cap{margin-top:8px}
-@media(max-width:760px){.about{min-height:0;overflow:visible}.about .shell{position:relative;top:auto}.about__fig{grid-template-columns:1fr;gap:28svh}.about__panel{opacity:.3}.about__stage{width:min(100%,460px)}.about__panel--optimization{margin-bottom:10svh}}
-@media(prefers-reduced-motion:reduce){.about__panel{opacity:1;transform:none}}
+@media(max-width:760px){.about{min-height:240svh;overflow:visible}.about .shell{position:relative;top:auto;min-height:240svh}.about .story-copy{transition:opacity .25s ease}.about[data-about-state="1"] .story-copy,.about[data-about-state="2"] .story-copy{opacity:0;visibility:hidden}.about__fig{position:fixed;top:calc(var(--nav-h,80px) + var(--nav-partner-h,0px) + 16px);left:20px;right:20px;width:auto;z-index:5;pointer-events:none}.about__stage{width:min(100%,460px)}.about__panel--learning .about__stage{width:min(100%,460px)}}
+@media(prefers-reduced-motion:reduce){.about__panel{transition:none}}
 /* The embedded scientific viewer needs enough vertical room for its evidence text. */
 @media(max-width:700px){.news-dispersion>.news-html-canvas,.news-dispersion>.news-html-canvas--mobile{height:auto;min-height:0;overflow:visible}.news-dispersion .news-html-canvas iframe,.news-dispersion .news-html-canvas--mobile iframe{position:static;width:100%;height:1400px;min-height:0;transform:none}}
 
 /* AXIOPHYS uses a two-column story shell; this chapter needs a full scroll runway. */
-#about.story-section{display:block;min-block-size:175svh}
+#about.story-section{display:block;min-block-size:240svh}
 #about .story-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "visual";gap:clamp(24px,4vw,52px)}
 #about .story-copy{text-align:center}
 #about .story-copy :is(h2,.t-lede,.t-small){max-width:100%;margin-inline:auto}
-@media(max-width:760px){#about.story-section{min-block-size:0}#about .story-layout{gap:clamp(24px,6vw,42px)}}
+@media(max-width:760px){#about.story-section{min-block-size:240svh}#about .story-layout{gap:clamp(24px,6vw,42px)}}
