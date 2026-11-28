@@ -827,13 +827,10 @@ function portrait(canvas) {
       ctx.moveTo(cx - 3.5, cy + B * i * 0.5); ctx.lineTo(cx + 3.5, cy + B * i * 0.5);
       ctx.stroke();
     }
-    ctx.font = mono(phonePlot ? 11 : big ? 10.5 : 9.5);
-    ctx.fillStyle = withAlpha(T.text3, 0.8);
-    ctx.save();
-    ctx.translate(cx - 11, cy - B * MAXR * 0.62);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('RATE', -ctx.measureText('RATE').width / 2, 0);
-    ctx.restore();
+    ctx.font = mono(big ? 15 : 12.5);
+    ctx.fillStyle = withAlpha(T.text3, 0.95);
+    const rate = 'RATE';
+    ctx.fillText(rate, cx - ctx.measureText(rate).width - 6, cy - B - 6);
 
     /* -------------------------------------- what the physics permits ---- */
     ctx.save();
@@ -1118,20 +1115,20 @@ function domainSearch(canvas) {
     lc.beginPath(); lc.moveTo(S.x, yStar); lc.lineTo(S.x + S.w, yStar); lc.stroke();
     lc.restore();
 
-    lc.font = mono(phonePlot ? 11 : big ? 10.5 : 9.5);
-    lc.fillStyle = withAlpha(T.text3, .8);
+    lc.font = mono(big ? 14 : 12);
+    lc.fillStyle = withAlpha(T.text3, .96);
     const lx = 'DESIGN VARIABLE 1';
-    lc.fillText(lx, D.x + D.w - lc.measureText(lx).width, D.y + D.h + (big ? 14 : 12));
+    lc.fillText(lx, D.x + D.w - lc.measureText(lx).width, D.y + D.h + (big ? 17 : 15));
     const ly = 'DESIGN VARIABLE 2';
-    lc.save(); lc.translate(D.x - 5, D.y + lc.measureText(ly).width + 4); lc.rotate(-Math.PI / 2);
+    lc.save(); lc.translate(D.x - 7, D.y + lc.measureText(ly).width + 4); lc.rotate(-Math.PI / 2);
     lc.fillText(ly, 0, 0); lc.restore();
     const li = 'ITERATION';
-    lc.fillText(li, S.x + S.w - lc.measureText(li).width, S.y + S.h + (big ? 14 : 12));
+    lc.fillText(li, S.x + S.w - lc.measureText(li).width, S.y + S.h + (big ? 17 : 15));
     const lo = 'OBJECTIVE';
     if (phonePlot) {
-      lc.fillText(lo, S.x, S.y - 5);
+      lc.fillText(lo, S.x, S.y - 3);
     } else {
-      lc.save(); lc.translate(S.x - 5, S.y + lc.measureText(lo).width); lc.rotate(-Math.PI / 2);
+      lc.save(); lc.translate(S.x - 7, S.y + lc.measureText(lo).width); lc.rotate(-Math.PI / 2);
       lc.fillText(lo, 0, 0); lc.restore();
     }
     lc.fillStyle = withAlpha(T.text3, .5);
