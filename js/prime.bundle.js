@@ -829,15 +829,11 @@ function portrait(canvas) {
     }
     ctx.font = mono(phonePlot ? 11 : big ? 10.5 : 9.5);
     ctx.fillStyle = withAlpha(T.text3, 0.8);
-    if (phonePlot) {
-      ctx.fillText('RATE', PAD, 17);
-    } else {
-      ctx.save();
-      ctx.translate(cx - 7, cy - B * MAXR + ctx.measureText('RATE').width);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText('RATE', 0, 0);
-      ctx.restore();
-    }
+    ctx.save();
+    ctx.translate(cx - 11, cy - B * MAXR * 0.62);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('RATE', -ctx.measureText('RATE').width / 2, 0);
+    ctx.restore();
 
     /* -------------------------------------- what the physics permits ---- */
     ctx.save();
@@ -1296,7 +1292,7 @@ function pairViews(sec, views) {
     visible = box.bottom > 0 && box.top < innerHeight;
     if (!visible || document.hidden) { show(0); views.forEach(v => v.sleep()); return; }
     const progress = -box.top / innerHeight;
-    const state = progress >= 1.12 ? 2 : progress >= .34 ? 1 : 0;
+    const state = progress >= .90 ? 2 : progress >= .34 ? 1 : 0;
     show(state);
     if (!wasVisible && current > 0) views[current - 1].restart();
   };

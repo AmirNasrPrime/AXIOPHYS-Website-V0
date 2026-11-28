@@ -11,7 +11,7 @@
 #about .about__stage{width:min(100%,460px);height:min(48svh,460px);aspect-ratio:auto;margin-inline:auto}
 #about .about__panel--learning .about__stage{width:min(100%,540px);height:min(59svh,530px);aspect-ratio:auto}
 #about .about__panel--learning .about__stage canvas{inset:auto;left:0;top:50%;width:calc(100% - 86px);height:calc(100% - 16px);aspect-ratio:auto;transform:translateY(-50%)}
-#about .about__axis-x{right:0;top:50%;width:78px}
+#about .about__axis-x{right:0;top:calc(50% - 28px);width:78px;transform:translate(-10px,-50%)}
 #about .about__cap{margin-top:10px}
 @media(max-width:900px){
   html,body{max-width:100%;overflow-x:clip!important}
