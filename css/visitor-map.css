@@ -25,8 +25,9 @@
 .visitor-map__stats-title{margin:0 0 20px;color:#d4edfa;font:500 .82rem/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .visitor-map__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .visitor-map__metric{min-width:0;padding:15px;border:1px solid #234e6b;border-radius:10px;background:#102e49}
-.visitor-map__metric:first-child{grid-column:1/-1}
+.visitor-map__metric--country{grid-column:1/-1;display:flex;align-items:center;min-height:64px}
 .visitor-map__metric strong{display:block;overflow-wrap:anywhere;color:#f5fbff;font:500 clamp(1.4rem,2.1vw,2rem)/1.1 var(--font-sans);font-variant-numeric:tabular-nums}
+.visitor-map__metric--country strong{max-width:100%;overflow:hidden;overflow-wrap:normal;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(1rem,1.25vw,1.3rem)}
 .visitor-map__metric span{display:block;margin-top:6px;color:#a8c9db;font:400 .8rem/1.35 var(--font-sans)}
 .visitor-map__locations-title{margin:24px 0 12px;color:#d4edfa;font:500 .82rem/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .visitor-map__locations{display:grid;gap:9px;min-height:110px;margin:0;padding:0;list-style:none}
@@ -61,3 +62,5 @@
 .visitor-map{scroll-margin-top:var(--nav-h,80px)}
 @media(max-width:680px){.visitor-map{padding-block:10px}.visitor-map__head{margin-bottom:8px}.visitor-map__periods{margin-top:8px}.visitor-map__stats{padding:12px}.visitor-map__foot{margin-top:8px;line-height:1.35}}
 @media(max-width:680px){.visitor-map__intro{margin-top:10px}.visitor-map__locations-title{margin-top:10px}}
+
+@media(max-width:680px){.visitor-map__metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.visitor-map__metric--country{min-height:52px}.visitor-map__metric--country strong{font-size:clamp(1.15rem,4.3vw,1.45rem)}}

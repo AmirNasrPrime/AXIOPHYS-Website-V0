@@ -9,6 +9,28 @@ let world;
 let stats;
 let request = 0;
 
+function fitTopCountry() {
+  const label = home?.querySelector('[data-top]');
+  const tile = label?.parentElement;
+  if (!tile?.clientWidth) return;
+  const tileStyle = getComputedStyle(tile);
+  const labelStyle = getComputedStyle(label);
+  const available = tile.clientWidth - parseFloat(tileStyle.paddingLeft) - parseFloat(tileStyle.paddingRight) - 2;
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const max = matchMedia('(max-width: 680px)').matches ? 23 : 28;
+  let low = 9;
+  let high = max;
+  for (let i = 0; i < 12; i++) {
+    const size = (low + high) / 2;
+    context.font = `${labelStyle.fontWeight} ${size}px ${labelStyle.fontFamily}`;
+    if (context.measureText(label.textContent).width <= available) low = size;
+    else high = size;
+  }
+  label.style.fontSize = `${Math.floor(low * 10) / 10}px`;
+}
+
 function country(code) {
   if (code === 'ZZ') return 'Unknown';
   try { return countryNames.of(code) || code; } catch { return code; }
@@ -29,6 +51,7 @@ function render() {
   home.querySelector('[data-total]').textContent = number.format(stats.total);
   home.querySelector('[data-countries]').textContent = number.format(stats.countries);
   home.querySelector('[data-top]').textContent = stats.locations.length ? country(stats.locations[0].code) : '—';
+  fitTopCountry();
   const list = home.querySelector('[data-locations]');
   list.replaceChildren();
   if (!stats.locations.length) {
@@ -75,6 +98,8 @@ async function loadStats(period) {
 
 async function initMap() {
   if (!home) return;
+  new ResizeObserver(fitTopCountry).observe(home.querySelector('.visitor-map__metric--country'));
+  document.fonts?.ready.then(fitTopCountry);
   home.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => loadStats(button.dataset.period)));
   try {
     const res = await fetch('assets/visitor-map/world.svg');
