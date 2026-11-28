@@ -73,5 +73,8 @@
 .visitor-map__periods{grid-area:periods;align-self:start;justify-content:flex-start}
 .visitor-map__canvas{grid-area:map}
 .visitor-map__stats{grid-area:stats}
-@media(min-width:1081px){.visitor-map__periods{gap:4px}}
+@media(min-width:1081px){.visitor-map__periods{gap:4px;flex-wrap:nowrap}}
+@media(min-width:1081px) and (max-width:1279px){.visitor-map__periods button{padding-inline:7px;font-size:.78rem}}
 @media(max-width:1080px){.visitor-map__layout{grid-template-areas:"periods" "map" "stats";grid-template-rows:auto auto auto}}
+
+@media(max-width:680px){.visitor-map__periods{gap:4px;justify-content:space-between}.visitor-map__periods button{min-width:44px;padding-inline:5px;font-size:clamp(.7rem,2.7vw,.78rem)}}
