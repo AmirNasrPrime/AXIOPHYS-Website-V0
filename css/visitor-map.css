@@ -41,3 +41,23 @@
 @media(max-width:1080px){.visitor-map__head{align-items:start;flex-direction:column}.visitor-map__periods{justify-content:flex-start}.visitor-map__layout{grid-template-columns:minmax(0,1fr)}.visitor-map__canvas{min-height:0;aspect-ratio:1.9}.visitor-map__stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}.visitor-map__stats-title{grid-column:1/-1}.visitor-map__locations-title{margin-top:0}.visitor-map__locations{align-content:start}}
 @media(max-width:680px){.visitor-map{padding-block:52px}.visitor-map__title{gap:12px}.visitor-map__icon{width:42px;height:42px;border-radius:11px}.visitor-map__icon svg{width:25px;height:25px}.visitor-map__periods{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin}.visitor-map__periods button{flex:none}.visitor-map__canvas{aspect-ratio:1.55;border-radius:12px}.visitor-map__legend{left:12px;bottom:10px}.visitor-map__stats{display:block;border-radius:12px}.visitor-map__locations-title{margin-top:24px}}
 @media(max-width:900px){.visitor-map,.visitor-map .shell,.visitor-map__head,.visitor-map__title,.visitor-map__layout,.visitor-map__canvas,.visitor-map__stats{min-width:0;max-width:100%;box-sizing:border-box}.visitor-map{overflow-x:clip}.visitor-map .shell{padding-inline:clamp(16px,5vw,24px)}.visitor-map__head{display:block}.visitor-map__title{display:grid;grid-template-columns:42px minmax(0,1fr)}.visitor-map__periods{width:100%;max-width:100%;justify-content:flex-start;overflow-x:auto;margin-top:22px}.visitor-map__layout{grid-template-columns:minmax(0,1fr)}.visitor-map__canvas{width:100%}}
+
+/* Give the SVG a real viewport; its intrinsic 300×150 size left it tiny on desktop. */
+.visitor-map__canvas [data-world-map]{position:absolute;inset:18px 18px 50px;display:grid;place-items:center;min-width:0}
+.visitor-map__canvas [data-world-map] svg{width:100%;height:100%;max-height:none}
+
+/* Fit the full section to common desktop heights while retaining natural page flow on small screens. */
+.visitor-map__locations{min-height:0}
+.visitor-map__stats{padding:clamp(16px,1.6vw,24px)}
+.visitor-map__stats-title{margin-bottom:12px}
+.visitor-map__locations-title{margin:18px 0 8px}
+@media(min-width:1081px){.visitor-map{min-height:calc(100svh - var(--nav-h,80px));padding-block:clamp(22px,3svh,42px)}.visitor-map__head{margin-bottom:clamp(18px,2.5svh,32px)}.visitor-map__canvas{height:clamp(300px,49svh,520px);min-height:0}}
+@media(max-width:680px){.visitor-map{padding-block:clamp(20px,3svh,34px)}.visitor-map__head{margin-bottom:16px}.visitor-map__periods{margin-top:14px}.visitor-map__periods button{min-height:40px}.visitor-map__canvas{aspect-ratio:1.65}.visitor-map__metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.visitor-map__metric:first-child{grid-column:auto}.visitor-map__metric{padding:10px}.visitor-map__metric strong{font-size:clamp(1rem,4vw,1.35rem)}.visitor-map__metric span{font-size:.72rem}.visitor-map__locations-title{margin-top:14px}.visitor-map__locations{min-height:0}.visitor-map__foot{margin-top:14px}}
+
+.visitor-map__status:empty{display:none}
+@media(min-width:1081px){.visitor-map{padding-block:clamp(16px,2svh,28px)}}
+@media(max-width:680px){.visitor-map{padding-block:16px}.visitor-map__head{margin-bottom:12px}.visitor-map__periods{margin-top:12px}.visitor-map__foot{margin-top:12px}}
+
+.visitor-map{scroll-margin-top:var(--nav-h,80px)}
+@media(max-width:680px){.visitor-map{padding-block:10px}.visitor-map__head{margin-bottom:8px}.visitor-map__periods{margin-top:8px}.visitor-map__stats{padding:12px}.visitor-map__foot{margin-top:8px;line-height:1.35}}
+@media(max-width:680px){.visitor-map__intro{margin-top:10px}.visitor-map__locations-title{margin-top:10px}}
