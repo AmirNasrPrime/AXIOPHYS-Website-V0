@@ -31,6 +31,24 @@ function fitTopCountry() {
   label.style.fontSize = `${Math.floor(low * 10) / 10}px`;
 }
 
+/* The stats panel sets the height of the map beside it. Its list used to be as
+   tall as the number of countries in the period (one for a day, six for a week),
+   so the map resized on every period change. Hold the list at the height of a
+   full six-row list instead — measured, so it follows the breakpoint's font size. */
+function reserveRows(list) {
+  const kept = [...list.children];
+  list.style.minHeight = '';
+  list.replaceChildren(...Array.from({ length: 6 }, () => {
+    const item = document.createElement('li');
+    const name = document.createElement('span'); name.textContent = '\u00a0';
+    const count = document.createElement('strong'); count.textContent = '\u00a0';
+    item.append(name, count);
+    return item;
+  }));
+  list.style.minHeight = `${list.getBoundingClientRect().height}px`;
+  list.replaceChildren(...kept);
+}
+
 function country(code) {
   if (code === 'ZZ') return 'Unknown';
   try { return countryNames.of(code) || code; } catch { return code; }
@@ -53,6 +71,7 @@ function render() {
   home.querySelector('[data-top]').textContent = stats.locations.length ? country(stats.locations[0].code) : '—';
   fitTopCountry();
   const list = home.querySelector('[data-locations]');
+  reserveRows(list);
   list.replaceChildren();
   if (!stats.locations.length) {
     const item = document.createElement('li'); item.className = 'visitor-map__empty';
@@ -83,8 +102,9 @@ async function loadStats(period) {
   const id = ++request;
   home.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
   home.querySelector('[data-period-label]').textContent = labels[period];
+  /* no "updating" message: writing into the status line un-hides it and shifts
+     the map, then clearing it shifts the map back — the jump on every click */
   const status = home.querySelector('[data-map-status]');
-  status.textContent = 'Updating statistics…';
   try {
     const res = await fetch(`${base}/stats?site=${encodeURIComponent(visitorSite)}&period=${period}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -98,7 +118,8 @@ async function loadStats(period) {
 
 async function initMap() {
   if (!home) return;
-  new ResizeObserver(fitTopCountry).observe(home.querySelector('.visitor-map__metric--country'));
+  new ResizeObserver(() => { fitTopCountry(); reserveRows(home.querySelector('[data-locations]')); })
+    .observe(home.querySelector('.visitor-map__metric--country'));
   document.fonts?.ready.then(fitTopCountry);
   home.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => loadStats(button.dataset.period)));
   try {
