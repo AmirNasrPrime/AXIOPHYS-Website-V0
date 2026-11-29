@@ -1257,48 +1257,55 @@ function domainSearch(canvas) {
 }
 
 /* ---------------------------------------------------------- the pairing -- */
-/* A two-slide slideshow in one frame: 01 plays, then 02, then round again.
-   Picking a tab (or an arrow key) jumps to that slide and plays it from the
-   start; the show then carries on from there. It advances only while the
-   figure is on screen and the tab is visible, holds while a tab has keyboard
-   focus, and reduced motion never auto-advances — the reader picks the slide. */
+/* Scroll-led pairing: Learning appears after the copy, then hands off to
+   Optimization through a short, reversible fade tied to scroll position. */
 function pairViews(sec, views) {
   const panels = $$('.about__panel', sec);
   if (panels.length !== 2 || views.some(v => !v)) return;
-  let current = -1;
+  const active = [null, null];
   let visible = false;
   let raf = 0;
-  const show = state => {
-    if (state === current) return;
-    current = state;
-    sec.dataset.aboutState = String(state);
-    panels.forEach((panel, i) => {
-      const active = i === state - 1;
-      panel.classList.toggle('is-current', active);
-      panel.setAttribute('aria-hidden', String(!active));
-      const canvas = $('canvas', panel);
-      if (canvas) canvas.setAttribute('aria-hidden', String(!active));
-      if (active && visible && !document.hidden) views[i].restart();
-      else views[i].sleep();
-    });
+  const sync = (i, enabled) => {
+    if (active[i] === enabled) return;
+    active[i] = enabled;
+    const panel = panels[i];
+    panel.classList.toggle('is-current', enabled);
+    panel.setAttribute('aria-hidden', String(!enabled));
+    const canvas = $('canvas', panel);
+    if (canvas) canvas.setAttribute('aria-hidden', String(!enabled));
+    if (enabled && visible && !document.hidden) views[i].restart();
+    else views[i].sleep();
+  };
+  const show = progress => {
+    // A scroll-controlled crossfade avoids a delayed, two-stage CSS handoff.
+    const snap = reduced();
+    const out = snap ? Number(progress >= .90) : clamp((progress - .76) / .16, 0, 1);
+    const into = snap ? Number(progress >= .90) : clamp((progress - .84) / .16, 0, 1);
+    const learningOpacity = 1 - out * out * (3 - 2 * out);
+    const optimizationOpacity = into * into * (3 - 2 * into);
+    const blending = out > 0 && into < 1;
+    const learning = progress >= .17 && learningOpacity > 0;
+    const optimization = optimizationOpacity > 0;
+    sec.dataset.aboutState = String(optimizationOpacity >= .5 ? 2 : learning ? 1 : 0);
+    sec.dataset.aboutBlending = String(blending);
+    panels[0].style.opacity = blending ? String(learningOpacity) : '';
+    panels[1].style.opacity = blending ? String(optimizationOpacity) : '';
+    sync(0, learning);
+    sync(1, optimization);
   };
   const update = () => {
     raf = 0;
     const box = sec.getBoundingClientRect();
-    const wasVisible = visible;
     visible = box.bottom > 0 && box.top < innerHeight;
-    if (!visible || document.hidden) { show(0); views.forEach(v => v.sleep()); return; }
-    const progress = -box.top / innerHeight;
-    const state = progress >= .90 ? 2 : progress >= .17 ? 1 : 0;
-    show(state);
-    if (!wasVisible && current > 0) views[current - 1].restart();
+    if (!visible || document.hidden) { show(-1); return; }
+    show(-box.top / innerHeight);
   };
   const requestUpdate = () => { if (!raf) raf = requestAnimationFrame(update); };
   on(window, 'scroll', requestUpdate, { passive: true });
   on(window, 'resize', requestUpdate);
-  on(document, 'visibilitychange', () => { if (!document.hidden) current = -1; requestUpdate(); });
+  on(document, 'visibilitychange', requestUpdate);
   views.forEach(v => v.sleep());
-  show(0);
+  show(-1);
   requestUpdate();
 }
 

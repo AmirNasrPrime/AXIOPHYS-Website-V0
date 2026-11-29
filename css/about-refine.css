@@ -30,3 +30,6 @@
   #about .about__cap{font-size:clamp(10px,2.7vw,13px);line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){#about .about__panel{transition:none;filter:none}}
+
+/* During the handoff, scroll position controls both panels without CSS lag. */
+#about[data-about-blending="true"] .about__panel{transition:none;transform:none;filter:none}
