@@ -78,3 +78,9 @@
 @media(max-width:1080px){.visitor-map__layout{grid-template-areas:"periods" "map" "stats";grid-template-rows:auto auto auto}}
 
 @media(max-width:680px){.visitor-map__periods{gap:4px;justify-content:space-between}.visitor-map__periods button{min-width:44px;padding-inline:5px;font-size:clamp(.7rem,2.7vw,.78rem)}}
+
+/* The map's width must come from its grid column, never from the height of the
+   column beside it. With an auto width, aspect-ratio 1.9 and a row stretched to
+   the statistics panel, a tall panel made the map wider than its column and it
+   ran over the table. */
+@media(min-width:1081px){.visitor-map__canvas{width:100%;min-width:0}}
