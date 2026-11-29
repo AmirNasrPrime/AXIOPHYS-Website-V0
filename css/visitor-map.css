@@ -84,3 +84,8 @@
    the statistics panel, a tall panel made the map wider than its column and it
    ran over the table. */
 @media(min-width:1081px){.visitor-map__canvas{width:100%;min-width:0}}
+
+/* The period buttons span the full width of the box beneath them: the row takes
+   its container's width and the buttons share it. */
+.visitor-map__periods{width:100%;box-sizing:border-box;justify-content:stretch}
+.visitor-map__periods button{flex:1 1 auto}
