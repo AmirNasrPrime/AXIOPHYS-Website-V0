@@ -99,7 +99,7 @@ function render() {
   });
 }
 
-async function loadStats(period) {
+async function loadStats(period, quiet = false) {
   if (!home || !base) return;
   const id = ++request;
   current = period;
@@ -115,7 +115,8 @@ async function loadStats(period) {
     if (id !== request) return;
     stats = data; render(); status.textContent = '';
   } catch {
-    if (id === request) status.textContent = 'Visitor statistics are temporarily unavailable.';
+    /* a background refresh keeps the numbers already on screen instead of raising an error */
+    if (id === request && !(quiet && stats)) status.textContent = 'Visitor statistics are temporarily unavailable.';
   }
 }
 
@@ -154,5 +155,7 @@ async function initMap() {
    the map would miss it until a period button was clicked. Fetch again once the
    visit is recorded, and whenever the page is shown again from the back/forward cache. */
 recordVisit().then(counted => { if (counted && home) loadStats(current); });
+/* keep the map current while the page stays open: once a minute, only when the tab is visible */
+setInterval(() => { if (home && !document.hidden) loadStats(current, true); }, 60000);
 addEventListener('pageshow', event => { if (event.persisted && home) loadStats(current); });
 initMap();
