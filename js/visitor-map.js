@@ -130,7 +130,7 @@ async function initMap() {
   if (base) loadStats(current);
   else home.querySelector('[data-map-status]').textContent = 'Visitor statistics will begin soon.';
   try {
-    const res = await fetch('assets/visitor-map/world.svg');
+    const res = await fetch('assets/visitor-map/world.svg?v=3');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
     const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
