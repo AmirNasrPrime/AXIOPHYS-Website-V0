@@ -1289,7 +1289,7 @@ function pairViews(sec, views) {
     visible = box.bottom > 0 && box.top < innerHeight;
     if (!visible || document.hidden) { show(0); views.forEach(v => v.sleep()); return; }
     const progress = -box.top / innerHeight;
-    const state = progress >= .90 ? 2 : progress >= .34 ? 1 : 0;
+    const state = progress >= .90 ? 2 : progress >= .17 ? 1 : 0;
     show(state);
     if (!wasVisible && current > 0) views[current - 1].restart();
   };
