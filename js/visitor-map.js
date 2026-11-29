@@ -8,6 +8,7 @@ const labels = { day: 'Last day', week: 'Last 7 days', month: 'Last 30 days', qu
 let world;
 let stats;
 let request = 0;
+let current = 'week';
 
 function fitTopCountry() {
   const label = home?.querySelector('[data-top]');
@@ -55,13 +56,14 @@ function country(code) {
 }
 
 async function recordVisit() {
-  if (!base || !visitorSite) return;
+  if (!base || !visitorSite) return false;
   const key = `visitor-map-recorded-${visitorSite}`;
-  try { if (sessionStorage.getItem(key)) return; } catch { /* private browsing */ }
+  try { if (sessionStorage.getItem(key)) return false; } catch { /* private browsing */ }
   try {
     const res = await fetch(`${base}/visit`, { method: 'POST', mode: 'cors', keepalive: true });
-    if (res.ok) { try { sessionStorage.setItem(key, '1'); } catch { /* private browsing */ } }
+    if (res.ok) { try { sessionStorage.setItem(key, '1'); } catch { /* private browsing */ } return true; }
   } catch { /* Browsing continues when analytics is unavailable. */ }
+  return false;
 }
 
 function render() {
@@ -100,6 +102,7 @@ function render() {
 async function loadStats(period) {
   if (!home || !base) return;
   const id = ++request;
+  current = period;
   home.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === period)));
   home.querySelector('[data-period-label]').textContent = labels[period];
   /* no "updating" message: writing into the status line un-hides it and shifts
@@ -122,6 +125,9 @@ async function initMap() {
     .observe(home.querySelector('.visitor-map__metric--country'));
   document.fonts?.ready.then(fitTopCountry);
   home.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => loadStats(button.dataset.period)));
+  /* statistics load in parallel with the map artwork, not after it */
+  if (base) loadStats(current);
+  else home.querySelector('[data-map-status]').textContent = 'Visitor statistics will begin soon.';
   try {
     const res = await fetch('assets/visitor-map/world.svg');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -142,9 +148,11 @@ async function initMap() {
     world.addEventListener('pointerleave', () => { tip.hidden = true; });
     render();
   } catch { home.querySelector('[data-map-status]').textContent = 'The map could not be loaded.'; }
-  if (base) loadStats('week');
-  else home.querySelector('[data-map-status]').textContent = 'Visitor statistics will begin soon.';
 }
 
-recordVisit();
+/* The first statistics request can arrive before this visit has been counted, so
+   the map would miss it until a period button was clicked. Fetch again once the
+   visit is recorded, and whenever the page is shown again from the back/forward cache. */
+recordVisit().then(counted => { if (counted && home) loadStats(current); });
+addEventListener('pageshow', event => { if (event.persisted && home) loadStats(current); });
 initMap();
