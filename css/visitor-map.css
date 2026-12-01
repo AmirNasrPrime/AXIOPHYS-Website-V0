@@ -106,3 +106,22 @@
 .visitor-map__legend-swatch{width:72px}
 @media(max-width:680px){.visitor-map__canvas{aspect-ratio:2}.visitor-map__legend{left:8px;bottom:8px;gap:7px;padding:4px 10px 4px 8px;font-size:.66rem}.visitor-map__legend-swatch{width:44px;height:6px}}
 .visitor-map__canvas{align-self:start}
+
+/* side by side: the statistics box ends exactly where the map ends. Only the list of
+   countries scrolls; the heading and the three tiles stay put. contain:size stops the
+   content from setting the row height, so the map alone decides it. */
+@media(min-width:1081px){
+  .visitor-map__stats{contain:size;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .visitor-map__stats>*{flex:none}
+  .visitor-map__stats .visitor-map__locations{flex:1 1 0;min-height:0!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2c5873 transparent;margin-right:-6px;padding-right:6px}
+  .visitor-map__locations::-webkit-scrollbar{width:8px}
+  .visitor-map__locations::-webkit-scrollbar-thumb{background:#2c5873;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+}
+
+/* stacked (tablet / phone): the list keeps a fixed height and scrolls by itself, so the box
+   never grows with the number of countries and the page below never moves */
+@media(max-width:1080px){
+  .visitor-map__stats .visitor-map__locations{height:224px;min-height:0!important;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2c5873 transparent;margin-right:-6px;padding-right:6px;align-content:start}
+  .visitor-map__locations::-webkit-scrollbar{width:8px}
+  .visitor-map__locations::-webkit-scrollbar-thumb{background:#2c5873;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+}
