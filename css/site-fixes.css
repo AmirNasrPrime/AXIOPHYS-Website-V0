@@ -26,3 +26,16 @@
 #about .story-copy{text-align:center}
 #about .story-copy :is(h2,.t-lede,.t-small){max-width:100%;margin-inline:auto}
 @media(max-width:760px){#about.story-section{min-block-size:240svh}#about .story-layout{gap:clamp(24px,6vw,42px)}}
+
+/* compact footer: one short band instead of a tall block */
+.foot{padding-block:20px}
+.foot__in{gap:12px 28px}
+.foot__in .t-micro{margin-top:6px!important}
+.foot__logo{width:clamp(130px,11vw,160px)}
+.foot__links a{min-height:34px}
+@media(max-width:680px){
+  .foot{padding-block:20px calc(14px + env(safe-area-inset-bottom))}
+  .foot__in{gap:8px}
+  .foot__links{gap:0 18px}
+  .foot__links a{min-height:36px}
+}
