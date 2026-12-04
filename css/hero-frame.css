@@ -2,8 +2,9 @@
 :root{--nav-h:80px;--nav-partner-h:0px}
 .nav{padding-bottom:0}
 .nav__in{display:flex;height:var(--nav-h)}
-.nav__brand{flex:0 1 auto;min-width:0}
-.nav__logo{scale:1;max-height:calc(var(--nav-h) - 16px);object-fit:contain}
+.nav__brand{flex:0 1 auto;min-width:0;padding-block:3px}
+.nav__logo{width:clamp(220px,18vw,300px);max-width:100%;scale:1;
+  max-height:calc(var(--nav-h) - 6px);object-fit:contain}
 
 #hero{
   height:100vh;height:100svh;min-height:0;
@@ -42,6 +43,7 @@
 @media(max-width:1079px){.nav__act{margin-inline-start:auto}}
 @media(max-width:900px){
   :root{--nav-h:62px}
+  .nav__logo{width:clamp(172px,46vw,208px)}
   #hero .hero__ui{grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.5svh,24px)}
   #hero .t-hero{font-size:min(clamp(1.7rem,8.8vw,3.75rem),7.3svh)}
   #hero .t-lede{font-size:1rem;line-height:1.5;max-width:50ch}
