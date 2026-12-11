@@ -32,24 +32,6 @@ function fitTopCountry() {
   label.style.fontSize = `${Math.floor(low * 10) / 10}px`;
 }
 
-/* The stats panel sets the height of the map beside it. Its list used to be as
-   tall as the number of countries in the period (one for a day, six for a week),
-   so the map resized on every period change. Hold the list at the height of a
-   full six-row list instead — measured, so it follows the breakpoint's font size. */
-function reserveRows(list) {
-  const kept = [...list.children];
-  list.style.minHeight = '';
-  list.replaceChildren(...Array.from({ length: 6 }, () => {
-    const item = document.createElement('li');
-    const name = document.createElement('span'); name.textContent = '\u00a0';
-    const count = document.createElement('strong'); count.textContent = '\u00a0';
-    item.append(name, count);
-    return item;
-  }));
-  list.style.minHeight = `${list.getBoundingClientRect().height}px`;
-  list.replaceChildren(...kept);
-}
-
 function country(code) {
   if (code === 'ZZ') return 'Unknown';
   try { return countryNames.of(code) || code; } catch { return code; }
@@ -73,14 +55,13 @@ function render() {
   home.querySelector('[data-top]').textContent = stats.locations.length ? country(stats.locations[0].code) : '—';
   fitTopCountry();
   const list = home.querySelector('[data-locations]');
-  reserveRows(list);
   list.replaceChildren();
   if (!stats.locations.length) {
     const item = document.createElement('li'); item.className = 'visitor-map__empty';
     item.textContent = 'No visits have been counted in this period yet.';
     list.append(item);
   } else {
-    stats.locations.slice(0, 6).forEach(loc => {
+    stats.locations.forEach(loc => {
       const item = document.createElement('li');
       const name = document.createElement('span'); name.textContent = country(loc.code);
       const count = document.createElement('strong'); count.textContent = number.format(loc.visits);
@@ -122,7 +103,7 @@ async function loadStats(period, quiet = false) {
 
 async function initMap() {
   if (!home) return;
-  new ResizeObserver(() => { fitTopCountry(); reserveRows(home.querySelector('[data-locations]')); })
+  new ResizeObserver(fitTopCountry)
     .observe(home.querySelector('.visitor-map__metric--country'));
   document.fonts?.ready.then(fitTopCountry);
   home.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => loadStats(button.dataset.period)));
