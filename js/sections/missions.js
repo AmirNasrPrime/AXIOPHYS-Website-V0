@@ -1,6 +1,9 @@
+import { initProductBrand } from './product-brand.js';
+
 export function initMissions() {
   const section = document.querySelector('#products.mission-section');
   if (!section) return;
+  const brand = initProductBrand(section);
 
   const slides = [...section.querySelectorAll('[data-mission-slide]')];
   const progress = [...section.querySelectorAll('.mission-progress i')];
@@ -27,6 +30,10 @@ export function initMissions() {
     const animated = desktop.matches && !reduced.matches && slides.length > 1;
     document.documentElement.classList.toggle('mission-story-ready', animated);
     if (!animated) {
+      if (brand) {
+        const bottom = brand.element.getBoundingClientRect().bottom;
+        brand.setProgress(reduced.matches ? 1 : clamp((innerHeight * .78 - bottom) / (innerHeight * .42)));
+      }
       visualTitle?.style.removeProperty('opacity');
       const revealStack = !desktop.matches && !reduced.matches && 'IntersectionObserver' in window;
       document.documentElement.classList.toggle('mission-stack-reveal', revealStack);
@@ -62,9 +69,11 @@ export function initMissions() {
 
     const travel = Math.max(1, section.offsetHeight - window.innerHeight);
     const position = clamp(-section.getBoundingClientRect().top / travel);
-    // Start with the introduction alone. Once it has had room to read, reveal
-    // the first figure, then move through the remaining figures in short steps.
-    const timeline = position * (slides.length - .3);
+    // Complete the brand first. On the way back up, the illustrations reverse
+    // before the wordmark expands back into its full engineering meaning.
+    const sequence = position * (slides.length + .6);
+    brand?.setProgress(clamp(sequence / .9));
+    const timeline = Math.max(0, sequence - .9);
     const firstReveal = smooth(clamp((timeline - .1) / .45));
     if (visualTitle) visualTitle.style.opacity = String(smooth(clamp((timeline - .02) / .28)));
     const phase = Math.max(0, timeline - .55);
