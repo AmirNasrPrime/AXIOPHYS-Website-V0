@@ -33,11 +33,11 @@ test('unknown origins and crawlers cannot add visits', async () => {
 test('statistics aggregate paginated country counts without exposing visitor data', async () => {
   const queries = [];
   const pages = [
-    { Items: [{ hourCountry: '2026-11-28T11#US', visits: 3 }], LastEvaluatedKey: { site: 'axiophys', hourCountry: 'next' } },
+    { Items: [{ hourCountry: '2026-11-28T11#US', visits: 3 }], LastEvaluatedKey: { site: 'prime-cae', hourCountry: 'next' } },
     { Items: [{ hourCountry: '2026-11-28T12#US', visits: 2 }, { hourCountry: '2026-11-28T12#CA', visits: 1 }] }
   ];
   const handler = createHandler({ db: { send: async command => { queries.push(command.input); return pages.shift(); } }, now: () => fixed });
-  const result = await handler(event('GET', '/stats', { queryStringParameters: { site: 'axiophys', period: 'day' } }));
+  const result = await handler(event('GET', '/stats', { queryStringParameters: { site: 'prime-cae', period: 'day' } }));
   assert.equal(result.statusCode, 200);
   const data = JSON.parse(result.body);
   assert.deepEqual(data.locations, [{ code: 'US', visits: 5 }, { code: 'CA', visits: 1 }]);
@@ -45,6 +45,52 @@ test('statistics aggregate paginated country counts without exposing visitor dat
   assert.equal(data.countries, 2);
   assert.equal(queries[1].ExclusiveStartKey.hourCountry, 'next');
   assert.equal(queries[0].ExpressionAttributeValues[':first'], '2026-11-27T12#');
+  assert.ok(queries.every(query => query.ExpressionAttributeValues[':site'] === 'prime-cae'));
+});
+
+test('AXIOPHYS combines both histories by country without copying or accumulating counters', async () => {
+  const queries = [];
+  const handler = createHandler({
+    db: { send: async command => {
+      assert.equal(command.constructor.name, 'QueryCommand');
+      const input = command.input;
+      queries.push(input);
+      const site = input.ExpressionAttributeValues[':site'];
+      if (!input.ExclusiveStartKey) {
+        return {
+          Items: [{ hourCountry: '2026-11-28T11#US', visits: site === 'axiophys' ? 3 : 4 }],
+          LastEvaluatedKey: { site, hourCountry: '2026-11-28T11#US' }
+        };
+      }
+      assert.equal(input.ExclusiveStartKey.site, site);
+      return { Items: site === 'axiophys'
+        ? [{ hourCountry: '2026-11-28T12#US', visits: 2 }, { hourCountry: '2026-11-28T12#CA', visits: 1 }]
+        : [{ hourCountry: '2026-11-28T12#BE', visits: 2 }, { hourCountry: '2026-11-28T12#CN', visits: 1 }, { hourCountry: '2026-11-28T12#ZZ', visits: 1 }]
+      };
+    } },
+    now: () => fixed
+  });
+  for (const period of ['day', 'week', 'month', 'quarter', 'year', 'year']) {
+    const result = await handler(event('GET', '/stats', { queryStringParameters: { site: 'axiophys', period } }));
+    assert.equal(result.statusCode, 200);
+    const data = JSON.parse(result.body);
+    assert.equal(data.period, period);
+    assert.equal(data.total, 14);
+    assert.equal(data.countries, 4);
+    assert.deepEqual(data.locations, [
+      { code: 'US', visits: 9 }, { code: 'BE', visits: 2 },
+      { code: 'CA', visits: 1 }, { code: 'CN', visits: 1 }, { code: 'ZZ', visits: 1 }
+    ]);
+  }
+  assert.equal(queries.length, 24);
+});
+
+test('a missing history fails the request instead of showing an incomplete combined total', async () => {
+  const handler = createHandler({ db: { send: async command => {
+    if (command.input.ExpressionAttributeValues[':site'] === 'prime-cae') throw Error('Read unavailable');
+    return { Items: [{ hourCountry: '2026-11-28T12#US', visits: 1 }] };
+  } }, now: () => fixed });
+  await assert.rejects(handler(event('GET', '/stats', { queryStringParameters: { site: 'axiophys' } })), /Read unavailable/);
 });
 
 test('unknown locations count as visits but not countries', () => {

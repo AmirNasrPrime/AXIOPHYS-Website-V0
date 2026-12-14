@@ -91,21 +91,27 @@ export function createHandler({ db = client, countryForIp = lookupCountry, now =
       const stamp = now();
       const firstHour = hourKey(stamp - PERIOD_HOURS[period] * HOUR_MS);
       const lastHour = hourKey(stamp);
-      const items = [];
-      let cursor;
-      do {
-        const result = await db.send(new QueryCommand({
-          TableName: tableName,
-          KeyConditionExpression: '#site = :site AND hourCountry BETWEEN :first AND :last',
-          ExpressionAttributeValues: { ':site': site, ':first': `${firstHour}#`, ':last': `${lastHour}#~` },
-          ProjectionExpression: 'hourCountry, #visits',
-          ExpressionAttributeNames: { '#site': 'site', '#visits': 'visits' },
-          ExclusiveStartKey: cursor
-        }));
-        items.push(...(result.Items || []));
-        cursor = result.LastEvaluatedKey;
-      } while (cursor);
-      return response(200, summarize(items, period, stamp));
+      // AXIOPHYS carries forward PRIME-CAE's history. Read each original
+      // partition once rather than copying counters that could be added twice.
+      const sources = site === 'axiophys' ? ['axiophys', 'prime-cae'] : [site];
+      const groups = await Promise.all(sources.map(async source => {
+        const items = [];
+        let cursor;
+        do {
+          const result = await db.send(new QueryCommand({
+            TableName: tableName,
+            KeyConditionExpression: '#site = :site AND hourCountry BETWEEN :first AND :last',
+            ExpressionAttributeValues: { ':site': source, ':first': `${firstHour}#`, ':last': `${lastHour}#~` },
+            ProjectionExpression: 'hourCountry, #visits',
+            ExpressionAttributeNames: { '#site': 'site', '#visits': 'visits' },
+            ExclusiveStartKey: cursor
+          }));
+          items.push(...(result.Items || []));
+          cursor = result.LastEvaluatedKey;
+        } while (cursor);
+        return items;
+      }));
+      return response(200, summarize(groups.flat(), period, stamp));
     }
     return response(404, { error: 'Not found' });
   };
