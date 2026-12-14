@@ -6,16 +6,17 @@
 .mission-art img{display:block;width:100%;height:100%;object-fit:cover}
 .mission-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,56px)}
 .mission-heading{margin:0}
-.mission-brand{display:flex;align-items:center;gap:12px;width:100%;min-width:0;
+.mission-brand{position:relative;display:flex;align-items:center;width:100%;min-width:0;
   min-height:80px;color:#132448}
 .mission-brand__fallback{display:block;width:min(100%,360px);height:auto}
 .mission-brand__symbol,.mission-brand__meaning{display:none}
 .mission-brand.is-ready .mission-brand__fallback{display:none}
-.mission-brand.is-ready .mission-brand__symbol{display:block;flex:none;
-  width:clamp(48px,6.25vw,90px);height:auto;transform-origin:left center}
+.mission-brand.is-ready .mission-brand__symbol{position:absolute;display:block;
+  left:0;top:50%;width:var(--symbol-width,141px);height:auto;
+  transform:translateY(-50%);opacity:0}
 .mission-brand.is-ready .mission-brand__meaning{position:relative;display:grid;
   gap:5px;width:max-content;flex:none;font-family:var(--font-sans);
-  font-size:clamp(13px,1.35vw,20px);font-weight:400;line-height:1.45;letter-spacing:.01em}
+  font-size:30.49px;font-weight:400;line-height:1.45;letter-spacing:.01em}
 .mission-brand__line{display:flex;align-items:baseline;gap:.5em;white-space:nowrap}
 .mission-brand__word{display:inline-flex;align-items:baseline;white-space:nowrap}
 .mission-brand__initial{display:inline-block;flex:none;height:.82em;
@@ -51,7 +52,7 @@
   .mission-story-ready #products .mission-heading{position:absolute;left:0;
     top:clamp(28px,6svh,64px);z-index:1}
   .mission-story-ready #products .mission-brand{position:absolute;left:0;
-    top:var(--brand-center,25%);width:42%;transform:translateY(-50%);z-index:1}
+    top:var(--brand-center,25%);width:100%;transform:translateY(-50%);z-index:1}
   .mission-story-ready #products .mission-intro{position:absolute;left:0;top:50%;
     width:42%;z-index:1;transform:translateY(-50%)}
   .mission-story-ready #products .mission-visual{position:absolute;right:0;top:50%;

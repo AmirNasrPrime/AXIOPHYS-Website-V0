@@ -1,5 +1,5 @@
 /* The product story supplies scroll progress for this reversible wordmark. */
-export function initProductBrand(section) {
+export function initProductBrand(section, onSettled) {
   const brand = section.querySelector('.mission-brand');
   if (!brand) return null;
 
@@ -16,25 +16,26 @@ export function initProductBrand(section) {
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   let progress = 0;
+  let target = 0;
   let targets = [];
-  let letterScale = 1;
-  let symbolScale = 1;
   let frame = 0;
+  let animationFrame = 0;
   let ready = false;
 
   function paint() {
     if (!ready) return;
-    const gather = smooth((progress - .35) / .4);
-    const tailOpacity = 1 - smooth((progress - .2) / .2);
-    const suffixReveal = smooth((progress - .78) / .22);
+    const gather = smooth((progress - .15) / .4);
+    const tailOpacity = 1 - smooth((progress - .05) / .2);
+    const suffixReveal = smooth((progress - .5) / .2);
+    const symbolReveal = smooth((progress - .72) / .28);
     initials.forEach((initial, index) => {
       const { x, y } = targets[index];
-      initial.style.transform = `translate3d(${x * gather}px,${y * gather}px,0) scale(${1 + (letterScale - 1) * gather})`;
+      initial.style.transform = `translate3d(${x * gather}px,${y * gather}px,0)`;
     });
-    symbol.style.transform = `scale(${1 + (symbolScale - 1) * gather})`;
+    symbol.style.opacity = String(symbolReveal);
     tails.forEach(tail => { tail.style.opacity = String(tailOpacity); });
     suffix.style.opacity = String(suffixReveal);
-    suffix.style.transform = `translate3d(${12 * (1 - suffixReveal)}px,0,0) scale(${letterScale})`;
+    suffix.style.transform = `translate3d(${12 * (1 - suffixReveal)}px,0,0)`;
   }
 
   function prepare() {
@@ -48,32 +49,35 @@ export function initProductBrand(section) {
 
     ready = false;
     brand.classList.remove('is-ready');
-    if (motion.matches) return;
+    if (motion.matches) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      progress = target;
+      return;
+    }
     initials.forEach(initial => { initial.style.removeProperty('transform'); });
-    symbol.style.removeProperty('transform');
     meaning.style.removeProperty('font-size');
     brand.classList.add('is-ready');
 
-    // Fit the entire expansion on one line before measuring the five initials.
-    const available = brand.clientWidth - symbol.getBoundingClientRect().width
-      - (parseFloat(getComputedStyle(brand).columnGap) || 0);
+    // Fit once for this viewport. Scrolling only moves or fades these elements;
+    // it never changes a letter's font size, the symbol's size, or the layout.
+    const available = brand.clientWidth;
     const expandedWidth = meaning.getBoundingClientRect().width;
     if (expandedWidth > available) {
       const fontSize = parseFloat(getComputedStyle(meaning).fontSize);
       meaning.style.fontSize = `${fontSize * Math.max(1, available) / expandedWidth}px`;
     }
 
-    const logoScale = Math.min(360, brand.clientWidth) / 1584;
     const box = brand.getBoundingClientRect();
     const root = meaning.getBoundingClientRect();
     const bounds = initials.map(initial => initial.getBoundingClientRect());
-    letterScale = 110 * logoScale / bounds[0].height;
-    symbolScale = 622 * logoScale / symbol.getBoundingClientRect().width;
+    const logoScale = bounds[0].height / 110;
+    brand.style.setProperty('--symbol-width', `${622 * logoScale}px`);
     const top = box.top + (box.height - 110 * logoScale) / 2;
     let x = box.left + 681 * logoScale;
     targets = bounds.map(bound => {
       const target = { x: x - bound.left, y: top - bound.top };
-      x += bound.width * letterScale;
+      x += bound.width;
       return target;
     });
     meaning.style.setProperty('--suffix-x', `${x - root.left}px`);
@@ -97,10 +101,24 @@ export function initProductBrand(section) {
 
   return {
     element: brand,
+    get progress() { return progress; },
     setProgress(value) {
-      if (value === progress) return;
-      progress = value;
-      paint();
+      if (value === target) return;
+      target = value;
+      cancelAnimationFrame(animationFrame);
+      if (motion.matches) { progress = target; paint(); return; }
+
+      const from = progress;
+      const started = performance.now();
+      const duration = Math.max(500, 1600 * Math.abs(target - from));
+      function step(time) {
+        const elapsed = clamp((time - started) / duration);
+        progress = elapsed === 1 ? target : from + (target - from) * smooth(elapsed);
+        paint();
+        if (elapsed < 1) animationFrame = requestAnimationFrame(step);
+        else { animationFrame = 0; onSettled?.(); }
+      }
+      animationFrame = requestAnimationFrame(step);
     }
   };
 }

@@ -3,7 +3,7 @@ import { initProductBrand } from './product-brand.js';
 export function initMissions() {
   const section = document.querySelector('#products.mission-section');
   if (!section) return;
-  const brand = initProductBrand(section);
+  const brand = initProductBrand(section, schedule);
 
   const slides = [...section.querySelectorAll('[data-mission-slide]')];
   const progress = [...section.querySelectorAll('.mission-progress i')];
@@ -28,11 +28,12 @@ export function initMissions() {
   function update() {
     frame = 0;
     const animated = desktop.matches && !reduced.matches && slides.length > 1;
+    const brandTravel = Math.min(120, Math.max(80, innerHeight * .14));
     document.documentElement.classList.toggle('mission-story-ready', animated);
     if (!animated) {
       if (brand) {
         const bottom = brand.element.getBoundingClientRect().bottom;
-        brand.setProgress(reduced.matches ? 1 : clamp((innerHeight * .78 - bottom) / (innerHeight * .42)));
+        brand.setProgress(reduced.matches ? 1 : clamp((innerHeight * .8 - bottom) / brandTravel));
       }
       visualTitle?.style.removeProperty('opacity');
       const revealStack = !desktop.matches && !reduced.matches && 'IntersectionObserver' in window;
@@ -41,6 +42,7 @@ export function initMissions() {
         revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (!entry.isIntersecting) return;
+            if (brand && brand.progress < 1) return;
             entry.target.classList.add('is-revealed');
             revealObserver.unobserve(entry.target);
           });
@@ -50,6 +52,18 @@ export function initMissions() {
         revealObserver.disconnect();
         revealObserver = undefined;
         slides.forEach(slide => slide.classList.remove('is-revealed'));
+      }
+      // The brand may finish after a fast swipe has already brought a card
+      // into view. Release that card only once the complete logo is visible.
+      if (revealStack && (!brand || brand.progress === 1)) {
+        slides.forEach(slide => {
+          if (slide.classList.contains('is-revealed')) return;
+          const box = slide.getBoundingClientRect();
+          const visible = Math.min(box.bottom, innerHeight * .7) - Math.max(box.top, 0);
+          if (visible < box.height * .1) return;
+          slide.classList.add('is-revealed');
+          revealObserver?.unobserve(slide);
+        });
       }
       slides.forEach(slide => {
         slide.style.removeProperty('opacity');
@@ -68,12 +82,12 @@ export function initMissions() {
     }
 
     const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-    const position = clamp(-section.getBoundingClientRect().top / travel);
+    const offset = Math.max(0, -section.getBoundingClientRect().top);
     // Complete the brand first. On the way back up, the illustrations reverse
     // before the wordmark expands back into its full engineering meaning.
-    const sequence = position * (slides.length + .6);
-    brand?.setProgress(clamp(sequence / .9));
-    const timeline = Math.max(0, sequence - .9);
+    brand?.setProgress(clamp(offset / brandTravel));
+    const timeline = brand && brand.progress < 1 ? 0
+      : clamp((offset - brandTravel) / Math.max(1, travel - brandTravel)) * (slides.length - .3);
     const firstReveal = smooth(clamp((timeline - .1) / .45));
     if (visualTitle) visualTitle.style.opacity = String(smooth(clamp((timeline - .02) / .28)));
     const phase = Math.max(0, timeline - .55);
