@@ -3,7 +3,7 @@ import { initProductBrand } from './product-brand.js';
 export function initMissions() {
   const section = document.querySelector('#products.mission-section');
   if (!section) return;
-  const brand = initProductBrand(section, schedule);
+  const brand = initProductBrand(section, onBrandSettled);
 
   const slides = [...section.querySelectorAll('[data-mission-slide]')];
   const progress = [...section.querySelectorAll('.mission-progress i')];
@@ -13,8 +13,42 @@ export function initMissions() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let revealObserver;
+  let completedAt = null;
+  let illustrationOrigin = null;
+  let illustrationsReady = !brand;
+  let lastScrollAt = -Infinity;
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => value * value * (3 - 2 * value);
+
+  function onBrandSettled() {
+    if (brand?.progress === 1) {
+      const bounds = section.getBoundingClientRect();
+      // Finishing the logo is a stop, not permission to reveal a figure.
+      // Record this position and wait for a later downward scroll.
+      completedAt = window.scrollY;
+      illustrationOrigin = Math.max(0, -bounds.top);
+      illustrationsReady = false;
+      // A page opened below this section should still reverse its figures
+      // normally when the visitor returns from the footer.
+      if (bounds.bottom <= 0) {
+        illustrationsReady = true;
+        completedAt = null;
+        illustrationOrigin = Math.min(120, Math.max(80, innerHeight * .14));
+      }
+    }
+    schedule();
+  }
+
+  function holdIllustrations() {
+    if (!brand || (!illustrationsReady && completedAt === null && illustrationOrigin === null)) return;
+    completedAt = null;
+    illustrationOrigin = null;
+    illustrationsReady = false;
+    if (revealObserver) slides.forEach(slide => {
+      slide.classList.remove('is-revealed');
+      revealObserver.observe(slide);
+    });
+  }
 
   if ('IntersectionObserver' in window) {
     const preload = new IntersectionObserver(entries => {
@@ -33,16 +67,23 @@ export function initMissions() {
     if (!animated) {
       if (brand) {
         const bottom = brand.element.getBoundingClientRect().bottom;
-        brand.setProgress(reduced.matches ? 1 : clamp((innerHeight * .8 - bottom) / brandTravel));
+        const target = reduced.matches ? 1 : clamp((innerHeight * .8 - bottom) / brandTravel);
+        if (brand.animated && target < 1) holdIllustrations();
+        brand.setProgress(target);
       }
-      visualTitle?.style.removeProperty('opacity');
+      if (reduced.matches || (brand && !brand.animated)) {
+        illustrationsReady = true;
+        completedAt = null;
+        illustrationOrigin = null;
+      }
+      if (visualTitle) visualTitle.style.opacity = illustrationsReady ? '1' : '0';
       const revealStack = !desktop.matches && !reduced.matches && 'IntersectionObserver' in window;
       document.documentElement.classList.toggle('mission-stack-reveal', revealStack);
       if (revealStack && !revealObserver) {
         revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            if (brand && brand.progress < 1) return;
+            if (!illustrationsReady) return;
             entry.target.classList.add('is-revealed');
             revealObserver.unobserve(entry.target);
           });
@@ -53,9 +94,9 @@ export function initMissions() {
         revealObserver = undefined;
         slides.forEach(slide => slide.classList.remove('is-revealed'));
       }
-      // The brand may finish after a fast swipe has already brought a card
-      // into view. Release that card only once the complete logo is visible.
-      if (revealStack && (!brand || brand.progress === 1)) {
+      // A fast swipe may have brought a card into view while the logo was
+      // forming. It remains hidden until the next scroll releases it.
+      if (revealStack && illustrationsReady) {
         slides.forEach(slide => {
           if (slide.classList.contains('is-revealed')) return;
           const box = slide.getBoundingClientRect();
@@ -85,9 +126,12 @@ export function initMissions() {
     const offset = Math.max(0, -section.getBoundingClientRect().top);
     // Complete the brand first. On the way back up, the illustrations reverse
     // before the wordmark expands back into its full engineering meaning.
-    brand?.setProgress(clamp(offset / brandTravel));
-    const timeline = brand && brand.progress < 1 ? 0
-      : clamp((offset - brandTravel) / Math.max(1, travel - brandTravel)) * (slides.length - .3);
+    const brandTarget = clamp(offset / brandTravel);
+    if (brandTarget < 1) holdIllustrations();
+    brand?.setProgress(brandTarget);
+    const origin = illustrationOrigin ?? brandTravel;
+    const timeline = !illustrationsReady ? 0
+      : clamp((offset - origin) / Math.max(1, travel - origin)) * (slides.length - .3);
     const firstReveal = smooth(clamp((timeline - .1) / .45));
     if (visualTitle) visualTitle.style.opacity = String(smooth(clamp((timeline - .02) / .28)));
     const phase = Math.max(0, timeline - .55);
@@ -118,7 +162,17 @@ export function initMissions() {
     if (!frame) frame = requestAnimationFrame(update);
   }
 
-  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('scroll', () => {
+    const time = performance.now();
+    const newScroll = time - lastScrollAt > 180;
+    lastScrollAt = time;
+    // Momentum from the original swipe must not release the next animation.
+    if (newScroll && completedAt !== null && brand?.progress === 1 && window.scrollY > completedAt + 1) {
+      illustrationsReady = true;
+      completedAt = null;
+    }
+    schedule();
+  }, { passive: true });
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   desktop.addEventListener('change', schedule);

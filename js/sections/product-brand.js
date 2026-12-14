@@ -12,6 +12,7 @@ export function initProductBrand(section, onSettled) {
   const tails = [...meaning.querySelectorAll('.mission-brand__tail')];
   const suffix = meaning.querySelector('.mission-brand__suffix');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width:999px)');
   const desktop = matchMedia('(min-width:1000px) and (min-height:600px)');
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -49,7 +50,7 @@ export function initProductBrand(section, onSettled) {
 
     ready = false;
     brand.classList.remove('is-ready');
-    if (motion.matches) {
+    if (motion.matches || mobile.matches) {
       cancelAnimationFrame(animationFrame);
       animationFrame = 0;
       progress = target;
@@ -97,16 +98,18 @@ export function initProductBrand(section, onSettled) {
   });
   window.addEventListener('resize', schedule);
   motion.addEventListener('change', schedule);
+  mobile.addEventListener('change', schedule);
   prepare();
 
   return {
     element: brand,
+    get animated() { return !motion.matches && !mobile.matches; },
     get progress() { return progress; },
     setProgress(value) {
       if (value === target) return;
       target = value;
       cancelAnimationFrame(animationFrame);
-      if (motion.matches) { progress = target; paint(); return; }
+      if (motion.matches || mobile.matches) { progress = target; paint(); return; }
 
       const from = progress;
       const started = performance.now();

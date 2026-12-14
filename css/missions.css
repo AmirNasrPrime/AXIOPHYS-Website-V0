@@ -74,6 +74,7 @@
     background:#087cc6;transform:scaleX(var(--mission-fill,0));transform-origin:left}
 }
 @media (max-width:999px),(max-height:599px){.mission-slides{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:999px){.mission-brand__fallback{width:min(100%,250px)}}
 @media (max-width:999px) and (prefers-reduced-motion:no-preference){
   .mission-stack-reveal #products .mission-slide{opacity:0;transform:translateY(14px);
     transition:opacity .4s ease-out,transform .5s var(--ease-standard)}
