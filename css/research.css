@@ -39,3 +39,8 @@
 @media(max-width:360px){.gazette-categories{left:14px;gap:6px;max-width:calc(100vw - 28px)}.gazette-categories a{font-size:.82rem}.gazette-categories--floating{left:14px}.gazette-categories--floating a{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.gazette-hero video{animation:none}}
 @media(max-width:420px){.gazette-intro h2,.gazette-article h2{font-size:clamp(1rem,4.4vw,1.2rem)}}
+/* Science Gazette logo (2026-12-15): the old logo in the film is static, so a cleaned background patch
+   covers it and the new vector lockup sits on top. Positions are fractions of the 1920x960 frame. */
+.gazette-hero__patch,.gazette-hero__logo{position:absolute;z-index:1;height:auto;pointer-events:none;user-select:none}
+.gazette-hero__patch{left:26.0417%;top:39.5833%;width:48.9583%}
+.gazette-hero__logo{left:27.2671%;top:47.6468%;width:45.4659%}
