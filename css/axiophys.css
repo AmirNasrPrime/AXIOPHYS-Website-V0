@@ -29,7 +29,6 @@
 @media(min-width:1080px) and (max-width:1160px){
   .nav__in{gap:8px}
 }
-.nav__sub{color:#fff;width:var(--sub-w);flex:none}
 
 /* Keep manual video playback above the hero copy. */
 .hero .hero__manual{

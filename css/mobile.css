@@ -32,7 +32,6 @@
   /* ------------------------------------------------------------ header -- */
   .nav__in{gap:var(--s-4)}
   :root{--logo-w:clamp(148px,42vw,182px)}
-  .nav__sub{display:none}
   .nav__act{gap:8px}
   .nav__burger{width:44px;height:44px}
   .nav{padding-top:env(safe-area-inset-top)}
@@ -106,7 +105,6 @@
 @media (max-height:540px) and (max-width:960px){
   :root{--fs-hero:clamp(1.6rem,4.6vw,2.25rem);--nav-h:56px}
   :root{--logo-w:clamp(150px,20vw,180px)}
-  .nav__sub{display:none}
   .hero__ui{padding-block:calc(var(--nav-h) + env(safe-area-inset-top) + 10px) 0}
   .hero .t-lede{font-size:var(--fs-small);max-width:52ch}
   .hero h1{margin-bottom:8px}

@@ -16,10 +16,6 @@
 .nav__brand{display:flex;align-items:center;gap:20px;flex:none;padding-block:10px}
 .nav__logo{width:var(--logo-w);height:auto;object-fit:contain;
   filter:drop-shadow(0 2px 14px rgba(30,127,228,.30))}
-.nav__sub{display:none;padding-left:20px;border-left:var(--lw-1) solid var(--env-line-strong);
-  font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:500;line-height:1.5;
-  letter-spacing:.13em;text-transform:uppercase;color:var(--tod-4)}
-@media (min-width:1340px){.nav__sub{display:block}}
 
 .nav__links{display:none;align-items:center;gap:4px;margin-inline:auto 0;position:relative}
 @media (min-width:1080px){.nav__links{display:flex}}
@@ -157,7 +153,7 @@
   .nav__logo{min-width:0}
 }
 
-:root{--logo-w:clamp(196px,15.5vw,264px);--sub-w:252px}
+:root{--logo-w:clamp(196px,15.5vw,264px)}
 @media (max-width:1160px){:root{--logo-w:clamp(172px,15.5vw,204px)}}
 
 /* Text-only latest news at the right center of the hero. */
