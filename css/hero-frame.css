@@ -91,3 +91,11 @@
   #hero{row-gap:8px;padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 8px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
   #hero .hero__railin{padding-top:8px}
 }
+
+/* AXIOPHYS AX logo (2026-12-15): the new lockup is wider (5.85:1 vs 4.8:1), so the
+   logo boxes grow to keep the name at about its previous size. */
+.nav__logo{width:clamp(268px,22vw,366px)}
+.foot__logo{width:clamp(170px,14vw,200px)}
+@media(max-width:900px){.nav__logo{width:clamp(200px,54vw,250px)}}
+@media(max-width:999px){:root{--logo-w:clamp(170px,48vw,220px)}}
+@media(min-width:901px){.nav__logo{width:clamp(400px,33vw,550px)}}
