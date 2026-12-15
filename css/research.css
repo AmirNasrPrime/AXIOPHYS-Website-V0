@@ -48,12 +48,14 @@
    It is never cropped; the frame fits the window under the header, edge to edge, and any
    leftover space shows a blurred extension of the same sky. The logo, sections menu and
    play button move around the film instead.
-   Wide windows: film fills the width (or the height when the window is wider than 2:1);
+   Wide windows: the film fills the width;
    the logo sits under the hemisphere, the menu is a column on the left.
    Tall windows: the menu is a row on top, the film spans the width below it,
    and the logo sits under the film, below the hemisphere. */
-.gazette-hero__frame{width:100%;height:auto;aspect-ratio:2/1;max-height:calc(100vh - var(--gazette-nav-h,var(--nav-h)));
-  max-height:calc(100svh - var(--gazette-nav-h,var(--nav-h)));container-type:size;background:#030a14}
+/* wide windows: the film always spans the full width at its own 2:1 shape, never cropped and
+   never narrowed, so there are no side bands; on a window wider than 2:1 the bottom edge of the
+   Earth reaches a little below the fold rather than being cut */
+.gazette-hero__frame{width:100%;height:auto;aspect-ratio:2/1;container-type:size;background:#030a14}
 .gazette-hero__ambient{position:absolute;inset:-48px;z-index:0;pointer-events:none;
   background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat;filter:blur(28px) brightness(.85)}
 .gazette-hero__frame>*{
