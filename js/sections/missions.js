@@ -12,10 +12,10 @@ import { initProductBrand } from './product-brand.js';
      3–6  one figure card each: the previous card disappears at once and the
           next appears whole
 
-   One more scroll after the last figure moves the page down to the next
-   section. Scrolling up plays the steps back, and before the first step the
-   page scrolls up normally. Phones, short windows and reduced motion show
-   everything stacked. */
+   The page cannot scroll while the story plays. One more scroll after the
+   last figure moves the page down to the next section; scrolling up plays
+   the steps back, and one more moves the page up a screen. Phones, short
+   windows and reduced motion show everything stacked. */
 
 const STEP_LOGO = 1;
 const STEP_TITLE = 2;
@@ -114,22 +114,20 @@ export function initMissions() {
     if (next >= 0 && next <= LAST) show(next);
   }
 
-  // One gesture asks for one step. Returns true when the story took it, so
-  // the page must not scroll; false lets the page scroll up normally.
+  // One gesture asks for one step. Past either end the page moves on to the
+  // next or the previous section.
   function requestStep(direction) {
-    if (leaving) return true;
+    if (leaving) return;
     const busy = performance.now() < busyUntil;
     if (busy && direction === stepDirection) {
       // Another scroll the same way plays next, once this step is done.
       if (step + direction >= 0 && step + direction <= LAST) queued = direction;
-      return true;
+      return;
     }
     queued = 0;
     const next = step + direction;
-    if (next < 0) return false;
-    if (next > LAST) { leaveDown(); return true; }
+    if (next < 0 || next > LAST) { leave(direction); return; }
     show(next);
-    return true;
   }
 
   // ---- the page around the story ----------------------------------------
@@ -138,21 +136,39 @@ export function initMissions() {
   const pageTop = () => sectionTop() + window.scrollY;
   const atStory = () => Math.abs(sectionTop()) < 1.5;
 
-  function holdAtStory() {
-    window.scrollTo({ top: pageTop(), behavior: 'instant' });
+  // While the story plays the page cannot scroll at all. A trackpad swipe
+  // that began above the section keeps gliding however the page asks it to
+  // stop, so the story locks scrolling instead.
+  let locked = false;
+  function setLock(on) {
+    if (locked === on) return;
+    locked = on;
+    root.classList.toggle('mission-scroll-lock', on);
   }
 
-  function leaveDown() {
-    const next = section.nextElementSibling;
+  function engage() {
+    window.scrollTo({ top: pageTop(), behavior: 'instant' });
+    setLock(true);
+    lastScrollY = window.scrollY;
+  }
+
+  // Move the page on to the next section, or back one screen, then unlock.
+  function leave(direction) {
     const from = window.scrollY;
-    const to = next ? next.getBoundingClientRect().top + window.scrollY : from + section.offsetHeight;
+    const next = section.nextElementSibling;
+    const to = direction > 0
+      ? (next ? next.getBoundingClientRect().top + from : from + section.offsetHeight)
+      : Math.max(0, from - innerHeight);
     const start = performance.now();
     leaving = true;
+    gesture.swallow = true;
     const move = time => {
       const t = clamp((time - start) / LEAVE_MS);
       window.scrollTo({ top: from + (to - from) * easeInOut(t), behavior: 'instant' });
-      if (t < 1) requestAnimationFrame(move);
-      else { leaving = false; lastScrollY = window.scrollY; }
+      if (t < 1) { requestAnimationFrame(move); return; }
+      leaving = false;
+      lastScrollY = window.scrollY;
+      setLock(false);
     };
     requestAnimationFrame(move);
   }
@@ -168,7 +184,8 @@ export function initMissions() {
 
   // ---- gestures ---------------------------------------------------------
 
-  const gesture = { direction: 0, last: 0, start: 0, used: false, peak: 0, peakAt: 0, low: 0 };
+  const gesture = { direction: 0, last: 0, start: 0, used: false, swallow: false,
+    peak: 0, peakAt: 0, low: 0 };
 
   // A pause, a change of direction, or a fresh push starts a new gesture.
   // A trackpad swipe glides on and fades; when it has faded well below its
@@ -198,25 +215,32 @@ export function initMissions() {
       gesture.direction = direction;
       gesture.start = time;
       gesture.used = false;
+      gesture.swallow = false;
       gesture.peak = 0;
     }
     gesture.last = lastInputAt = time;
     trackGesture(Math.abs(pixels), time);
 
-    if (leaving) { event.preventDefault(); return; }
-    if (!atStory()) {
-      // This movement would carry the page across the story: stop at it.
-      const top = sectionTop();
-      if ((direction > 0 && top > 0 && top - pixels <= 0) ||
-          (direction < 0 && top < 0 && top - pixels >= 0)) {
-        event.preventDefault();
-        holdAtStory();
-        gesture.used = true;
+    // The rest of a swipe that moved the page on is not passed to the page.
+    if (leaving || gesture.swallow) { event.preventDefault(); return; }
+    if (!locked) {
+      if (!atStory()) {
+        // This movement would carry the page across the story: stop at it.
+        const top = sectionTop();
+        if ((direction > 0 && top > 0 && top - pixels <= 0) ||
+            (direction < 0 && top < 0 && top - pixels >= 0)) {
+          event.preventDefault();
+          engage();
+          gesture.used = true;
+        }
+        return;
       }
-      return;
+      engage();
     }
-    if (gesture.used) { event.preventDefault(); return; }
-    if (requestStep(direction)) { event.preventDefault(); gesture.used = true; }
+    event.preventDefault();
+    if (gesture.used) return;
+    gesture.used = true;
+    requestStep(direction);
   }
 
   let touch = null;
@@ -228,50 +252,53 @@ export function initMissions() {
     lastInputAt = performance.now();
     if (!storyMode || !touch) return;
     if (leaving) { event.preventDefault(); return; }
-    if (!atStory()) return;
-    const moved = touch.y - event.touches[0].clientY;
-    const direction = Math.sign(moved);
-    if (!direction) return;
-    if (touch.used) { event.preventDefault(); return; }
-    if (direction < 0 && step === 0) return;   // before the story: scroll up
+    if (!locked) { if (!atStory()) return; engage(); }
     event.preventDefault();
+    if (touch.used) return;
+    const moved = touch.y - event.touches[0].clientY;
     if (Math.abs(moved) < 24) return;
     touch.used = true;
-    requestStep(direction);
+    requestStep(Math.sign(moved));
   }
 
   const KEYS = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
   function onKey(event) {
     if (!storyMode || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    // Home and End always reach the top or bottom of the page.
+    if (event.key === 'Home' || event.key === 'End') { if (!leaving) setLock(false); return; }
     if (event.key === ' ' && event.target.closest?.('button,summary,a')) return;
     const direction = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
     if (!direction) return;
     lastInputAt = performance.now();
     if (leaving) { event.preventDefault(); return; }
-    if (!atStory()) return;
-    if (event.repeat) { if (!(direction < 0 && step === 0)) event.preventDefault(); return; }
-    if (requestStep(direction)) event.preventDefault();
+    if (!locked) { if (!atStory()) return; engage(); }
+    event.preventDefault();
+    if (!event.repeat) requestStep(direction);
   }
 
-  // Momentum, keys or a touch fling may still carry the page past the story
-  // between events; if so, stop at it. Scrolling by links or scripts passes.
+  // A swipe, key or touch fling that moves the page across the story stops
+  // at it. Scrolling by links or scripts passes, and unlocks the story.
   let lastScrollY = window.scrollY;
   function onScroll() {
     const previousTop = pageTop() - lastScrollY;
     lastScrollY = window.scrollY;
     if (!storyMode || leaving) return;
     const top = sectionTop();
+    if (locked) {
+      if (Math.abs(top) < 1.5) return;
+      setLock(false);
+    }
     const time = performance.now();
     if (time - lastInputAt < GESTURE_GAP_MS) {
-      lastInputAt = time;   // momentum keeps the gesture alive
-      const crossed = (previousTop > 1.5 && top < -1.5 && top > -innerHeight) ||
-                      (previousTop < -1.5 && top > 1.5 && top < innerHeight);
+      lastInputAt = time;   // a glide keeps the gesture alive
+      const crossed = (previousTop > 1.5 && top <= 1.5 && top > -innerHeight) ||
+                      (previousTop < -1.5 && top >= -1.5 && top < innerHeight);
       if (crossed) {
-        holdAtStory();
-        lastScrollY = window.scrollY;
+        engage();
         gesture.used = true;
         if (touch) touch.used = true;
+        return;
       }
     }
     resetOffscreen();
@@ -290,9 +317,10 @@ export function initMissions() {
       revealObserver = null;
       root.classList.remove('mission-stack-reveal');
       const box = section.getBoundingClientRect();
-      show(box.bottom <= 0 ? LAST : 0, false);
+      show(box.top > -1.5 ? 0 : LAST, false);
       return;
     }
+    setLock(false);
     queued = 0;
     brandAnim = null;
     brand?.render(1);
@@ -331,7 +359,10 @@ export function initMissions() {
 
   // A direct link to the product lands exactly on the story's start.
   if (location.hash === '#products') {
-    const align = () => requestAnimationFrame(() => { holdAtStory(); lastScrollY = window.scrollY; });
+    const align = () => requestAnimationFrame(() => {
+      window.scrollTo({ top: pageTop(), behavior: 'instant' });
+      lastScrollY = window.scrollY;
+    });
     document.readyState === 'complete' ? align() : window.addEventListener('load', align, { once: true });
   }
 }

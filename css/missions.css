@@ -46,6 +46,8 @@
   #products .story-copy h2{max-width:14ch}
   #products .story-copy .t-lede{max-width:38ch}
   /* One screen tall: the page holds here while each scroll plays one step. */
+  html.mission-story-ready{scrollbar-gutter:stable}
+  html.mission-scroll-lock{overflow:hidden}
   .mission-story-ready #products{height:100svh;padding:0;overflow:hidden}
   .mission-story-ready #products .mission-stage{position:relative;
     height:100%;display:block}
