@@ -37,6 +37,7 @@ export function initMissions() {
       }
     }
     schedule();
+    requestAnimationFrame(() => playQueued());
   }
 
   function holdIllustrations() {
@@ -129,9 +130,9 @@ export function initMissions() {
     const brandTarget = clamp(offset / brandTravel);
     if (brandTarget < 1) holdIllustrations();
     brand?.setProgress(brandTarget);
-    const origin = illustrationOrigin ?? brandTravel;
-    const timeline = !illustrationsReady ? 0
-      : clamp((offset - origin) / Math.max(1, travel - origin)) * (slides.length - .3);
+    // The step controller below stops at the formed logo before any figure,
+    // so the figures follow the scroll position directly here.
+    const timeline = clamp((offset - brandTravel) / Math.max(1, travel - brandTravel)) * (slides.length - .3);
     const firstReveal = smooth(clamp((timeline - .1) / .45));
     if (visualTitle) visualTitle.style.opacity = String(smooth(clamp((timeline - .02) / .28)));
     const phase = Math.max(0, timeline - .55);
@@ -161,6 +162,158 @@ export function initMissions() {
   function schedule() {
     if (!frame) frame = requestAnimationFrame(update);
   }
+
+  // One scroll gesture plays exactly one step of the story, whatever its size
+  // or speed: the full wordmark, the formed logo, then each figure in turn.
+  // A gesture is a wheel, trackpad or touch movement together with its
+  // momentum; it ends after a short pause in input.
+  const storyOn = () => document.documentElement.classList.contains('mission-story-ready');
+  const sectionTop = () => section.getBoundingClientRect().top + window.scrollY;
+  const GESTURE_GAP = 220;
+  let tween = 0;
+  let gestureUsed = false;
+  let gestureMoved = false;   // this gesture has been scrolling the page normally
+  let lastInputAt = -Infinity;
+  let lastScrollY = window.scrollY;
+  let touchY = null;
+  let queued = 0;   // a gesture made while a step is still playing runs next
+
+  function stepOffsets() {
+    const travel = Math.max(1, section.offsetHeight - innerHeight);
+    const brandTravel = Math.min(120, Math.max(80, innerHeight * .14));
+    const span = slides.length - .3;
+    // Each figure rests where it is fully shown and its caption alone is visible.
+    return [0, brandTravel, ...slides.map((_, index) =>
+      brandTravel + (index + .55) / span * (travel - brandTravel))];
+  }
+
+  // The step a gesture in this direction moves to, or null when the page
+  // should scroll normally (before the story, or past either end of it).
+  function nextStep(direction) {
+    const offsets = stepOffsets();
+    const offset = window.scrollY - sectionTop();
+    const last = offsets.length - 1;
+    if (direction > 0) {
+      if (offset < -1 || offset > offsets[last] - 2) return null;
+      return offsets.findIndex(value => value > offset + 2);
+    }
+    if (offset < 2 || offset > offsets[last] + 1) return null;
+    return offsets.findLastIndex(value => value < offset - 2);
+  }
+
+  function busy() {
+    if (tween) return true;
+    if (!brand?.animated) return false;
+    const brandTravel = Math.min(120, Math.max(80, innerHeight * .14));
+    return Math.abs(brand.progress - clamp((window.scrollY - sectionTop()) / brandTravel)) > .001;
+  }
+
+  function goTo(index) {
+    const from = window.scrollY;
+    const to = sectionTop() + stepOffsets()[index];
+    const started = performance.now();
+    const duration = 700;
+    cancelAnimationFrame(tween);
+    const step = time => {
+      const t = clamp((time - started) / duration);
+      window.scrollTo({ top: from + (to - from) * smooth(t), behavior: 'instant' });
+      tween = t < 1 ? requestAnimationFrame(step) : 0;
+      if (!tween) { lastScrollY = window.scrollY; playQueued(); }
+    };
+    tween = requestAnimationFrame(step);
+  }
+
+  function playQueued() {
+    if (!queued || busy()) return;
+    const index = nextStep(queued);
+    queued = 0;
+    if (index !== null && index >= 0) goTo(index);
+  }
+
+  // Returns true when the story took this input, so the page must not scroll.
+  function storyInput(direction, newGesture) {
+    if (!storyOn() || !direction) return false;
+    if (newGesture) { gestureUsed = false; gestureMoved = false; }
+    const index = nextStep(direction);
+    // The rest of a gesture that already played a step is spent, even at the
+    // story's ends, so its momentum cannot carry the page out of the section.
+    if (index === null || index < 0) {
+      if (!gestureUsed && !tween) gestureMoved = true;
+      return gestureUsed || tween !== 0;
+    }
+    // A gesture that carried the page up to the story ends there, at the
+    // story's first step going down or its last step going up.
+    if (gestureMoved && !gestureUsed) {
+      gestureUsed = true;
+      const offsets = stepOffsets();
+      const edge = sectionTop() + (direction > 0 ? 0 : offsets[offsets.length - 1]);
+      if ((window.scrollY - edge) * direction > 1) {
+        lastScrollY = edge;
+        window.scrollTo({ top: edge, behavior: 'instant' });
+      }
+    }
+    if (!gestureUsed) {
+      gestureUsed = true;
+      if (busy()) queued = direction; else goTo(index);
+    }
+    return true;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey) return;
+    const time = performance.now();
+    const newGesture = time - lastInputAt > GESTURE_GAP;
+    lastInputAt = time;
+    if (storyInput(Math.sign(event.deltaY), newGesture)) event.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('touchstart', event => {
+    touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    gestureUsed = false;
+    gestureMoved = false;
+    lastInputAt = performance.now();
+  }, { passive: true });
+  window.addEventListener('touchmove', event => {
+    lastInputAt = performance.now();
+    if (touchY === null) return;
+    const moved = touchY - event.touches[0].clientY;
+    if (Math.abs(moved) < 10) return;
+    if (storyInput(Math.sign(moved), false)) event.preventDefault();
+  }, { passive: false });
+  window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
+
+  const keySteps = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 };
+  window.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (event.key === ' ' && event.target.closest?.('button,summary,a')) return;
+    const direction = event.key === ' ' ? (event.shiftKey ? -1 : 1) : keySteps[event.key];
+    if (!direction) return;
+    if (storyInput(direction, !event.repeat)) event.preventDefault();
+  });
+
+  // A fast swipe from outside must stop when the story starts, not fly
+  // through it: hold the page at the story's first or last step and let the
+  // rest of that gesture go unused.
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const previous = lastScrollY;
+    lastScrollY = y;
+    if (tween || !storyOn()) return;
+    const time = performance.now();
+    if (time - lastInputAt > GESTURE_GAP) return;   // links and other scripted scrolling pass freely
+    lastInputAt = time;                             // momentum keeps the gesture alive
+    const top = sectionTop();
+    const offsets = stepOffsets();
+    const end = offsets[offsets.length - 1];
+    let hold = null;
+    if (previous < top - 1 && y > top + 1 && y <= top + end) hold = top;
+    else if (previous > top + end + 1 && y < top + end - 1 && y >= top) hold = top + end;
+    if (hold === null) return;
+    gestureUsed = true;
+    lastScrollY = hold;
+    window.scrollTo({ top: hold, behavior: 'instant' });
+  }, { passive: true });
 
   window.addEventListener('scroll', () => {
     const time = performance.now();
