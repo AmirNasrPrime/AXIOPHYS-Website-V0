@@ -259,7 +259,8 @@ export function layout(W, H, menu) {
   if (wide) {
     const hr = Math.min(.18 * W, .33 * H);
     const hy = Math.max(.12 * H, 64) + hr;
-    const lw = Math.min(1.72 * hr, .84 * W);
+    // As wide as the space under the globe allows, inside the window's right edge.
+    const lw = Math.min(2.4 * hr, .5 * W - 24);
     L = { hx: .75 * W, hy, hr, lw, lx: .75 * W, ly: hy + .02 * hr + lw * .0853,
       // a short window's menu column fills the left side, so the galaxy moves between it and the globe
       gx: (H < 480 ? .42 : .24) * W, gy: .2 * H, ex: .93 * W, ey: .75 * H, xs: .16 * W, ys: H };
@@ -267,7 +268,7 @@ export function layout(W, H, menu) {
     const top = menu + 12;
     const hr = Math.min(.40 * W, .21 * H);
     const hy = top + .12 * H + hr;
-    const lw = Math.min(.84 * W, 560);
+    const lw = Math.min(.9 * W, 640);
     L = { hx: .60 * W, hy, hr, lw, lx: .5 * W, ly: hy + .08 * hr + lw * .0853,
       gx: .26 * W, gy: top + .07 * H, ex: .74 * W, ey: H - Math.min(.22 * H, .55 * W), xs: 0 };
     L.ys = L.ey + .10 * H;
