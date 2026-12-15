@@ -2801,7 +2801,10 @@ function initMissions() {
     const offset = Math.max(0, -section.getBoundingClientRect().top);
     // Complete the brand first. On the way back up, the illustrations reverse
     // before the wordmark expands back into its full engineering meaning.
-    const brandTarget = clamp(offset / brandTravel);
+    // The logo plays its own timed animation. It starts the moment a step
+    // toward it begins, and a small overshoot at the story's edge never
+    // starts it and then reverses it.
+    const brandTarget = tween ? (tweenStep >= 1 ? 1 : 0) : offset >= brandTravel * .5 ? 1 : 0;
     if (brandTarget < 1) holdIllustrations();
     brand?.setProgress(brandTarget);
     // The step controller below stops at the formed logo before any figure,
@@ -2813,7 +2816,8 @@ function initMissions() {
     const current = Math.min(slides.length - 1, Math.floor(phase));
     // Scroll position controls the crossfade directly. There is no timed fade
     // to lag behind the wheel, and reversing scroll immediately reverses it.
-    const blend = smooth(clamp((phase - current - .25) / .5));
+    // Each figure fades into the next across the whole step.
+    const blend = smooth(clamp(phase - current));
     slides.forEach((slide, index) => {
       const opacity = timeline < .55
         ? (index === 0 ? firstReveal : 0)
@@ -2845,6 +2849,7 @@ function initMissions() {
   const sectionTop = () => section.getBoundingClientRect().top + window.scrollY;
   const GESTURE_GAP = 220;
   let tween = 0;
+  let tweenStep = 0;
   let gestureUsed = false;
   let gestureMoved = false;   // this gesture has been scrolling the page normally
   let lastInputAt = -Infinity;
@@ -2879,18 +2884,23 @@ function initMissions() {
     if (tween) return true;
     if (!brand?.animated) return false;
     const brandTravel = Math.min(120, Math.max(80, innerHeight * .14));
-    return Math.abs(brand.progress - clamp((window.scrollY - sectionTop()) / brandTravel)) > .001;
+    // The logo is still forming or unforming toward the state this position asks for.
+    const wanted = window.scrollY - sectionTop() >= brandTravel * .5 ? 1 : 0;
+    return Math.abs(brand.progress - wanted) > .001;
   }
 
   function goTo(index) {
     const from = window.scrollY;
     const to = sectionTop() + stepOffsets()[index];
     const started = performance.now();
-    const duration = 700;
+    // Inside the pinned story the page itself does not move, so a steady
+    // scroll gives the fades their own gentle easing over the full step.
+    const duration = 1100;
+    tweenStep = index;
     cancelAnimationFrame(tween);
     const step = time => {
       const t = clamp((time - started) / duration);
-      window.scrollTo({ top: from + (to - from) * smooth(t), behavior: 'instant' });
+      window.scrollTo({ top: from + (to - from) * t, behavior: 'instant' });
       tween = t < 1 ? requestAnimationFrame(step) : 0;
       if (!tween) { lastScrollY = window.scrollY; playQueued(); }
     };
