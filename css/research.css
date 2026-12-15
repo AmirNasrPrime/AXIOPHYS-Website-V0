@@ -44,10 +44,23 @@
 .gazette-hero__patch,.gazette-hero__logo{position:absolute;z-index:1;height:auto;pointer-events:none;user-select:none}
 .gazette-hero__patch{left:26.0417%;top:39.5833%;width:48.9583%}
 .gazette-hero__logo{left:27.2671%;top:47.6468%;width:45.4659%}
-/* Calmer hero: the film is muted and darkened, a scrim settles the area behind the logo. */
-.gazette-hero video,.gazette-hero__patch{filter:saturate(.62) brightness(.74) contrast(1.06)}
-.gazette-hero__frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 40% 30% at 50% 55.4%,rgba(2,7,18,.62),rgba(2,7,18,.28) 60%,rgba(2,7,18,0) 100%),
+/* Hero fills the window under the header, edge to edge, at any size (2026-12-15).
+   The film and its logo patch share a 2:1 stage that covers the frame; the logo, scrim and
+   sections menu are placed on the frame so they stay in view whatever the crop. */
+.gazette-hero__frame{height:calc(100vh - var(--gazette-nav-h,var(--nav-h)));
+  height:calc(100svh - var(--gazette-nav-h,var(--nav-h)));container-type:size;background:#030a14}
+.gazette-hero__stage{position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:max(100cqw,200cqh);aspect-ratio:2/1}
+.gazette-hero .gazette-hero__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.gazette-hero__stage video,.gazette-hero__patch{filter:saturate(.62) brightness(.74) contrast(1.06)}
+.gazette-hero__logo{left:50%;top:calc(50% + .054 * max(50cqw,100cqh));translate:-50% -50%;
+  width:min(.4547 * max(100cqw,200cqh),88cqw);z-index:2}
+.gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse min(40cqw,60cqh) min(30cqh,22cqw) at 50% calc(50% + .054 * max(50cqw,100cqh)),
+      rgba(2,7,18,.62),rgba(2,7,18,.28) 60%,rgba(2,7,18,0) 100%),
     linear-gradient(to bottom,rgba(3,10,20,.42),rgba(3,10,20,0) 26%,rgba(3,10,20,0) 70%,rgba(3,10,20,.55))}
-.gazette-hero__logo,.gazette-hero__play{z-index:2}
-@media(max-width:700px){.gazette-hero__logo{left:19%;width:62%;top:44.84%}}
+.gazette-hero__play{z-index:2}
+@media(min-width:701px) and (min-aspect-ratio:7/5){.gazette-categories:not(.gazette-categories--floating){
+  top:calc(var(--gazette-nav-h,var(--nav-h)) + (100svh - var(--gazette-nav-h,var(--nav-h)) - var(--gazette-category-h,236px)) / 2)}}
+@media(min-width:701px) and (max-aspect-ratio:7/5){.gazette-categories:not(.gazette-categories--floating){
+  top:calc(var(--gazette-nav-h,var(--nav-h)) + 18px);left:var(--gutter);flex-direction:row;align-items:center;gap:clamp(16px,3vw,32px)}}
