@@ -49,6 +49,13 @@
 .gazette-hero--still .gazette-hero__sky{visibility:hidden}
 .gazette-hero--still .gazette-hero__frame{background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat}
 .gazette-hero__logo{left:var(--lx,75%);top:var(--ly,47%);translate:-50% -50%;width:var(--lw,min(30vw,560px));z-index:2}
+/* The logo: the AXIOPHYS mark with "Science Gazette" as a newspaper masthead
+   beneath it, the same width as the word AXIOPHYS. Sizes are in units of the
+   logo's own width, so it scales as one piece. */
+.gazette-hero__logo{container-type:inline-size}
+.gazette-hero__logo img{display:block;width:100%;height:auto}
+.gazette-hero__logo span{display:block;margin:-3.34cqw 0 0 37.37%;white-space:nowrap;color:#fff;
+  font:400 10.13cqw/1 UnifrakturMaguntia,"Old English Text MT",serif}
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(calc(.62 * var(--lw,30vw)) calc(.24 * var(--lw,30vw)) at var(--lx,75%) var(--ly,47%),
       rgba(2,7,18,.5),rgba(2,7,18,.2) 60%,rgba(2,7,18,0) 100%)}
