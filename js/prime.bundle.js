@@ -2810,27 +2810,24 @@ function initMissions() {
     // The step controller below stops at the formed logo before any figure,
     // so the figures follow the scroll position directly here.
     const timeline = clamp((offset - brandTravel) / Math.max(1, travel - brandTravel)) * (slides.length - .3);
-    const firstReveal = smooth(clamp((timeline - .1) / .45));
-    if (visualTitle) visualTitle.style.opacity = String(smooth(clamp((timeline - .02) / .28)));
+    // The right-hand panel arrives as one piece: its title, the first figure
+    // and that figure's caption fade in together across the whole step.
+    const firstReveal = smooth(clamp(timeline / .55));
+    if (visualTitle) visualTitle.style.opacity = String(firstReveal);
     const phase = Math.max(0, timeline - .55);
     const current = Math.min(slides.length - 1, Math.floor(phase));
-    // Scroll position controls the crossfade directly. There is no timed fade
-    // to lag behind the wheel, and reversing scroll immediately reverses it.
-    // Each figure fades into the next across the whole step.
+    // Each figure, picture and caption together, fades in as a whole card on
+    // top of the one before, which stays fully shown underneath until it is
+    // covered. Scrolling back fades the top card away to uncover it again.
     const blend = smooth(clamp(phase - current));
     slides.forEach((slide, index) => {
       const opacity = timeline < .55
         ? (index === 0 ? firstReveal : 0)
-        : (index === current ? 1 - blend : index === current + 1 ? blend : 0);
+        : (index === current ? 1 : index === current + 1 ? blend : 0);
       slide.style.opacity = String(opacity);
       slide.style.visibility = opacity > 0 ? 'visible' : 'hidden';
       slide.style.zIndex = index === current + 1 ? '2' : '1';
-      // Keep the illustration blended, but show only one caption at a time.
-      // Overlapping lines were illegible halfway through a crossfade.
-      const caption = slide.querySelector('.mission-slide__copy');
-      if (caption) caption.style.visibility =
-        index === current && blend < .5 || index === current + 1 && blend >= .5
-          ? 'visible' : 'hidden';
+      slide.querySelector('.mission-slide__copy')?.style.removeProperty('visibility');
     });
     progress.forEach((bar, index) => {
       bar.style.setProperty('--mission-fill', String(index === 0 ? firstReveal : clamp(phase - index + 1)));
@@ -2850,11 +2847,14 @@ function initMissions() {
   const GESTURE_GAP = 220;
   let tween = 0;
   let tweenStep = 0;
+  let stepDirection = 0;   // which way the last step went
   let gestureUsed = false;
   let gestureMoved = false;   // this gesture has been scrolling the page normally
   let lastInputAt = -Infinity;
   let lastScrollY = window.scrollY;
   let touchY = null;
+  let lastWheelDirection = 0;
+  let touchDirection = 0;
   let queued = 0;   // a gesture made while a step is still playing runs next
 
   function stepOffsets() {
@@ -2892,6 +2892,7 @@ function initMissions() {
   function goTo(index) {
     const from = window.scrollY;
     const to = sectionTop() + stepOffsets()[index];
+    stepDirection = Math.sign(to - from);
     const started = performance.now();
     // Inside the pinned story the page itself does not move, so a steady
     // scroll gives the fades their own gentle easing over the full step.
@@ -2922,6 +2923,10 @@ function initMissions() {
     // The rest of a gesture that already played a step is spent, even at the
     // story's ends, so its momentum cannot carry the page out of the section.
     if (index === null || index < 0) {
+      // While the logo is still unforming at the story's start, a scroll
+      // waits for it instead of carrying the half-formed logo off screen.
+      const atStart = Math.abs(window.scrollY - sectionTop()) <= 2;
+      if (atStart && newGesture && busy() && !gestureMoved) { gestureUsed = true; return true; }
       if (!gestureUsed && !tween) gestureMoved = true;
       return gestureUsed || tween !== 0;
     }
@@ -2938,7 +2943,11 @@ function initMissions() {
     }
     if (!gestureUsed) {
       gestureUsed = true;
-      if (busy()) queued = direction; else goTo(index);
+      // Scrolling back while a step plays turns it around at once, from
+      // exactly where it is; scrolling on in the same direction plays next.
+      if (!busy()) goTo(index);
+      else if (direction !== stepDirection) { queued = 0; goTo(index); }
+      else queued = direction;
     }
     return true;
   }
@@ -2946,13 +2955,17 @@ function initMissions() {
   window.addEventListener('wheel', event => {
     if (event.ctrlKey) return;
     const time = performance.now();
-    const newGesture = time - lastInputAt > GESTURE_GAP;
+    const direction = Math.sign(event.deltaY);
+    // A pause, or a change of direction, starts a new gesture.
+    const newGesture = time - lastInputAt > GESTURE_GAP || (direction && direction !== lastWheelDirection);
     lastInputAt = time;
-    if (storyInput(Math.sign(event.deltaY), newGesture)) event.preventDefault();
+    if (direction) lastWheelDirection = direction;
+    if (storyInput(direction, newGesture)) event.preventDefault();
   }, { passive: false });
 
   window.addEventListener('touchstart', event => {
     touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    touchDirection = 0;
     gestureUsed = false;
     gestureMoved = false;
     lastInputAt = performance.now();
@@ -2962,7 +2975,11 @@ function initMissions() {
     if (touchY === null) return;
     const moved = touchY - event.touches[0].clientY;
     if (Math.abs(moved) < 10) return;
-    if (storyInput(Math.sign(moved), false)) event.preventDefault();
+    const direction = Math.sign(moved);
+    const turned = touchDirection && direction !== touchDirection;
+    touchDirection = direction;
+    if (turned) touchY = event.touches[0].clientY;
+    if (storyInput(direction, turned)) event.preventDefault();
   }, { passive: false });
   window.addEventListener('touchend', () => { touchY = null; }, { passive: true });
 
