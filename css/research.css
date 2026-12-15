@@ -44,3 +44,10 @@
 .gazette-hero__patch,.gazette-hero__logo{position:absolute;z-index:1;height:auto;pointer-events:none;user-select:none}
 .gazette-hero__patch{left:26.0417%;top:39.5833%;width:48.9583%}
 .gazette-hero__logo{left:27.2671%;top:47.6468%;width:45.4659%}
+/* Calmer hero: the film is muted and darkened, a scrim settles the area behind the logo. */
+.gazette-hero video,.gazette-hero__patch{filter:saturate(.62) brightness(.74) contrast(1.06)}
+.gazette-hero__frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 40% 30% at 50% 55.4%,rgba(2,7,18,.62),rgba(2,7,18,.28) 60%,rgba(2,7,18,0) 100%),
+    linear-gradient(to bottom,rgba(3,10,20,.42),rgba(3,10,20,0) 26%,rgba(3,10,20,0) 70%,rgba(3,10,20,.55))}
+.gazette-hero__logo,.gazette-hero__play{z-index:2}
+@media(max-width:700px){.gazette-hero__logo{left:19%;width:62%;top:44.84%}}
