@@ -44,28 +44,55 @@
 .gazette-hero__patch,.gazette-hero__logo{position:absolute;z-index:1;height:auto;pointer-events:none;user-select:none}
 .gazette-hero__patch{left:26.0417%;top:39.5833%;width:48.9583%}
 .gazette-hero__logo{left:27.2671%;top:47.6468%;width:45.4659%}
-/* Hero fills the window under the header, edge to edge, at any size (2026-12-15).
-   The film and its logo patch share a 2:1 stage that covers the frame; the logo, scrim and
-   sections menu are placed on the frame so they stay in view whatever the crop. */
-.gazette-hero__frame{height:calc(100vh - var(--gazette-nav-h,var(--nav-h)));
-  height:calc(100svh - var(--gazette-nav-h,var(--nav-h)));container-type:size;background:#030a14}
+/* Hero (2026-12-15): the whole film is always visible (galaxy, Milky Way, hemisphere, Earth).
+   It is never cropped; the frame fits the window under the header, edge to edge, and any
+   leftover space shows a blurred extension of the same sky. The logo, sections menu and
+   play button move around the film instead.
+   Wide windows: film fills the width (or the height when the window is wider than 2:1);
+   the logo sits under the hemisphere, the menu is a column on the left.
+   Tall windows: the menu is a row on top, the film spans the width below it,
+   and the logo sits under the film, below the hemisphere. */
+.gazette-hero__frame{width:100%;height:auto;aspect-ratio:2/1;max-height:calc(100vh - var(--gazette-nav-h,var(--nav-h)));
+  max-height:calc(100svh - var(--gazette-nav-h,var(--nav-h)));container-type:size;background:#030a14}
+.gazette-hero__ambient{position:absolute;inset:-48px;z-index:0;pointer-events:none;
+  background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat;filter:blur(28px) brightness(.85)}
 .gazette-hero__frame>*{
-  /* stage = the 2:1 film; it covers the frame and crops toward the hemisphere (fx, fy) */
-  --sw:max(100cqw,200cqh);--sh:calc(var(--sw) / 2);--fx:.75;
-  --sl:clamp(calc(100cqw - var(--sw)),calc(50cqw - var(--fx) * var(--sw)),0px);
-  /* a short window crops the starry top first, so the Earth at the bottom stays whole */
-  --st:max(calc(100cqh - var(--sh)),calc(-.15 * var(--sh)));
-  /* logo centre under the hemisphere, in film fractions */
+  --sw:min(100cqw,200cqh);--sh:calc(var(--sw) / 2);
+  --sl:calc((100cqw - var(--sw)) / 2);--st:calc((100cqh - var(--sh)) / 2);
+  --lw:clamp(220px,calc(.304 * var(--sw)),84cqw);
   --lx:calc(var(--sl) + .75 * var(--sw));--ly:calc(var(--st) + .4677 * var(--sh))}
-.gazette-hero__stage{position:absolute;left:var(--sl);top:var(--st);width:var(--sw);height:var(--sh)}
+.gazette-hero__stage{position:absolute;z-index:0;left:var(--sl);top:var(--st);width:var(--sw);height:var(--sh);
+  --fl:min(var(--sl),40px);--ft:min(var(--st),16px);--fb:min(calc(100cqh - var(--st) - var(--sh)),16px);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fl)),transparent),
+    linear-gradient(to bottom,transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 var(--fl),#000 calc(100% - var(--fl)),transparent),
+    linear-gradient(to bottom,transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);
+  mask-composite:intersect}
 .gazette-hero .gazette-hero__stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.gazette-hero__logo{left:clamp(calc(min(.304 * var(--sw),84cqw) / 2 + 8cqw),var(--lx),calc(92cqw - min(.304 * var(--sw),84cqw) / 2));
-  top:var(--ly);translate:-50% -50%;width:min(.304 * var(--sw),84cqw);z-index:2}
+.gazette-hero__logo{left:var(--lx);top:var(--ly);translate:-50% -50%;width:var(--lw);z-index:2}
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(calc(.2 * var(--sw)) calc(.075 * var(--sw)) at var(--lx) var(--ly),
+  background:radial-gradient(calc(.62 * var(--lw)) calc(.24 * var(--lw)) at var(--lx) var(--ly),
       rgba(2,7,18,.5),rgba(2,7,18,.2) 60%,rgba(2,7,18,0) 100%)}
 .gazette-hero__play{z-index:2}
-@media(min-width:701px) and (min-aspect-ratio:7/5){.gazette-categories:not(.gazette-categories--floating){
-  top:calc(var(--gazette-nav-h,var(--nav-h)) + (100svh - var(--gazette-nav-h,var(--nav-h)) - var(--gazette-category-h,236px)) / 2)}}
-@media(min-width:701px) and (max-aspect-ratio:7/5){.gazette-categories:not(.gazette-categories--floating){
+/* sections menu: a column on the left of wide windows, vertically centred in the hero */
+@media(min-aspect-ratio:1/1){.gazette-categories:not(.gazette-categories--floating){
+  top:calc(var(--gazette-nav-h,var(--nav-h)) + (min(100svh - var(--gazette-nav-h,var(--nav-h)),50vw) - var(--gazette-category-h,236px)) / 2);
+  left:clamp(20px,9.5vw,150px);flex-direction:column;align-items:flex-start;gap:clamp(4px,1vw,12px)}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.gazette-categories:not(.gazette-categories--floating){
   top:calc(var(--gazette-nav-h,var(--nav-h)) + 18px);left:var(--gutter);flex-direction:row;align-items:center;gap:clamp(16px,3vw,32px)}}
+/* tall windows: menu row, film below it, logo centred below the film */
+@media(max-aspect-ratio:1/1){
+  .gazette-hero{--gz-top:calc(var(--gazette-category-h,48px) + 14px);--gz-logo:min(84vw,560px)}
+  .gazette-hero__frame{aspect-ratio:auto;
+    height:min(calc(100svh - var(--gazette-nav-h,var(--nav-h))),calc(var(--gz-top) + 50vw + .1707 * var(--gz-logo) + 52px));
+    max-height:none}
+  .gazette-hero__frame>*{
+    --lw:min(84cqw,560px);--lh:calc(.1707 * var(--lw));
+    --sw:min(100cqw,calc(2 * (100cqh - var(--gz-top) - var(--lh) - 52px)));
+    --st:var(--gz-top);
+    --lx:50cqw;
+    --ly:calc(var(--st) + var(--sh) + 22px + var(--lh) / 2)}
+  .gazette-hero .gazette-hero__play{top:calc(var(--st) + 6px);right:calc(var(--sl) + 6px);bottom:auto}
+}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.gazette-hero{--gz-top:calc(var(--gazette-category-h,48px) + 26px)}}
