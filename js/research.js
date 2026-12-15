@@ -3,7 +3,6 @@ import { initGazetteSky } from './gazette-sky.js?v=5';
 initNav();
 
 const header = document.querySelector('#nav');
-const toggle = document.querySelector('[data-gazette-toggle]');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [...document.querySelectorAll('[data-gazette-tab]')];
 const panels = [...document.querySelectorAll('[data-gazette-panel]')];
@@ -11,7 +10,6 @@ const categoryBar = document.querySelector('.gazette-categories');
 const hero = document.querySelector('.gazette-hero');
 const categories = new Set(['demo', 'papers', 'manuals']);
 let inView = true;
-let userPaused = false;
 let lastScroll = Math.max(0, scrollY);
 let categoryFrame = 0;
 
@@ -69,21 +67,11 @@ const sky = initGazetteSky(heroFrame, heroFrame.querySelector('.gazette-hero__sk
     source.querySelector('span').textContent = when; source.hidden = false;
   },
 });
-if (!sky) { hero.classList.add('gazette-hero--still'); toggle.hidden = true; }
-function updatePlaybackLabel() {
-  toggle.textContent = sky?.playing ? 'Pause animation' : 'Play animation';
-  toggle.setAttribute('aria-label', toggle.textContent);
-}
+if (!sky) hero.classList.add('gazette-hero--still');
 function syncPlayback() {
   if (!sky) return;
-  if (userPaused || motion.matches || !inView || document.hidden) sky.pause(); else sky.play();
-  updatePlaybackLabel();
+  if (motion.matches || !inView || document.hidden) sky.pause(); else sky.play();
 }
-toggle.addEventListener('click', () => {
-  if (!sky) return;
-  if (sky.playing) { userPaused = true; sky.pause(); } else { userPaused = false; sky.play(); }
-  updatePlaybackLabel();
-});
 document.addEventListener('visibilitychange', syncPlayback);
 motion.addEventListener('change', syncPlayback);
 new IntersectionObserver(([entry]) => {

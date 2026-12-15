@@ -4,8 +4,6 @@
 .gazette-hero{padding:var(--gazette-nav-h,var(--nav-h)) 0 0;background:#030a14}
 .gazette-hero__frame{position:relative;width:100%;height:50vw;isolation:isolate;overflow:hidden}
 .gazette-hero video{display:block;width:100%;height:50vw;aspect-ratio:2/1;object-fit:contain;background:#030a14}
-.gazette-hero__play{position:absolute;right:clamp(12px,2vw,28px);top:clamp(12px,2vw,28px);z-index:2;color:#eef9ff;background:rgba(3,10,20,.12);border:0;padding:8px 10px;min-height:44px;font-size:.85rem;text-shadow:0 1px 8px #000}
-.gazette-hero__play:hover,.gazette-hero__play:focus-visible{background:rgba(3,10,20,.36)}
 .gazette-credit{max-width:none;padding-block:18px 24px;border-bottom:1px solid #d6e1e9;color:#476177;font-size:.82rem;line-height:1.7}
 .gazette-credit summary{cursor:pointer;color:#2a5877;min-height:30px}
 .gazette-credit p{max-width:none;margin:12px 0 0}.gazette-credit a,.gazette-article a:not(.gazette-back){color:#086ca8;text-decoration:underline;text-underline-offset:3px}
@@ -35,7 +33,7 @@
 .gazette-page .foot,.news-page .foot{background:#030a14;color:#d9eafa}
 .news-page .news-hero{padding-top:calc(var(--nav-h) + 46px)}
 .news-content#news-updates{scroll-margin-top:calc(var(--nav-h) + 22px)}
-@media(max-width:700px){.gazette-hero__play{top:auto;bottom:8px;right:8px;font-size:.75rem;background:rgba(3,10,20,.08)}.gazette-categories{top:calc(var(--gazette-nav-h,var(--nav-h)) + 6px);left:var(--gutter);flex-direction:row;align-items:center;gap:clamp(8px,2.5vw,14px);max-width:calc(100vw - var(--gutter) - var(--gutter));overflow-x:auto;scrollbar-width:none}.gazette-categories a{min-height:44px;font-size:.9rem}.gazette-categories--floating{top:calc(var(--gazette-nav-h,var(--nav-h)) + 8px);padding:5px 10px;scrollbar-width:thin}.gazette-categories--floating a{font-size:.875rem}.gazette-intro{padding-block:54px}.gazette-browser{padding-bottom:60px}.gazette-article{padding-top:calc(var(--gazette-nav-h,var(--nav-h)) + 38px)}.gazette-article .gazette-back{margin-bottom:38px}}
+@media(max-width:700px){.gazette-categories{top:calc(var(--gazette-nav-h,var(--nav-h)) + 6px);left:var(--gutter);flex-direction:row;align-items:center;gap:clamp(8px,2.5vw,14px);max-width:calc(100vw - var(--gutter) - var(--gutter));overflow-x:auto;scrollbar-width:none}.gazette-categories a{min-height:44px;font-size:.9rem}.gazette-categories--floating{top:calc(var(--gazette-nav-h,var(--nav-h)) + 8px);padding:5px 10px;scrollbar-width:thin}.gazette-categories--floating a{font-size:.875rem}.gazette-intro{padding-block:54px}.gazette-browser{padding-bottom:60px}.gazette-article{padding-top:calc(var(--gazette-nav-h,var(--nav-h)) + 38px)}.gazette-article .gazette-back{margin-bottom:38px}}
 @media(max-width:360px){.gazette-categories{left:14px;gap:6px;max-width:calc(100vw - 28px)}.gazette-categories a{font-size:.82rem}.gazette-categories--floating{left:14px}.gazette-categories--floating a{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.gazette-hero video{animation:none}}
 @media(max-width:420px){.gazette-intro h2,.gazette-article h2{font-size:clamp(1rem,4.4vw,1.2rem)}}
@@ -56,7 +54,6 @@
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(calc(.62 * var(--lw,30vw)) calc(.24 * var(--lw,30vw)) at var(--lx,75%) var(--ly,47%),
       rgba(2,7,18,.5),rgba(2,7,18,.2) 60%,rgba(2,7,18,0) 100%)}
-.gazette-hero__play{z-index:2}
 .gazette-hero__source{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(8px,1.4vw,18px);z-index:2;margin:0;
   color:rgba(226,240,255,.72);font-size:.72rem;letter-spacing:.02em;text-shadow:0 1px 6px #000;pointer-events:none}
 /* sections menu: a column on the left of landscape windows, vertically centred in the hero */
@@ -66,5 +63,4 @@
 /* upright windows: a row along the top */
 @media(max-aspect-ratio:23/20){.gazette-categories:not(.gazette-categories--floating){
   top:calc(var(--gazette-nav-h,var(--nav-h)) + 14px);left:var(--gutter);flex-direction:row;align-items:center;gap:clamp(12px,3vw,32px)}
-  .gazette-hero .gazette-hero__play{top:auto;bottom:8px;right:8px}
-  .gazette-hero__source{max-width:calc(100% - 170px)}}
+  .gazette-hero__source{max-width:calc(100% - 2 * clamp(12px,2vw,28px))}}
