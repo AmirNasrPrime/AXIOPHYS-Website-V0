@@ -1,4 +1,5 @@
-.axiophys-logo{filter:url(#axiophys-on-dark)}
+/* Supplied SVG variants carry their own colors; never recolor them. */
+.axiophys-logo{filter:none}
 :root{
   --story-inset:calc(var(--nav-h) + env(safe-area-inset-top));
 }
