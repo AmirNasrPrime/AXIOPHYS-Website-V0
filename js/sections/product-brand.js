@@ -1,5 +1,8 @@
-/* The product story supplies scroll progress for this reversible wordmark. */
-export function initProductBrand(section, onSettled) {
+/* The PRIME-CAE wordmark: "Physics Reliability In Mechanical Engineering"
+   gathering into the logo. This module only lays the letters out and paints
+   a given progress (0 = full words, 1 = logo); the product story decides
+   when and how fast that progress moves. */
+export function initProductBrand(section) {
   const brand = section.querySelector('.mission-brand');
   if (!brand) return null;
 
@@ -13,22 +16,19 @@ export function initProductBrand(section, onSettled) {
   const suffix = meaning.querySelector('.mission-brand__suffix');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width:999px)');
-  const desktop = matchMedia('(min-width:1000px) and (min-height:600px)');
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
   let progress = 0;
-  let target = 0;
   let targets = [];
   let frame = 0;
-  let animationFrame = 0;
   let ready = false;
 
   function paint() {
     if (!ready) return;
     const gather = smooth((progress - .15) / .4);
-    const tailOpacity = 1 - smooth((progress - .05) / .2);
-    const suffixReveal = smooth((progress - .5) / .2);
-    const symbolReveal = smooth((progress - .72) / .28);
+    const tailOpacity = 1 - smooth((progress - .05) / .25);
+    const suffixReveal = smooth((progress - .5) / .25);
+    const symbolReveal = smooth((progress - .7) / .3);
     initials.forEach((initial, index) => {
       const { x, y } = targets[index];
       initial.style.transform = `translate3d(${x * gather}px,${y * gather}px,0)`;
@@ -41,7 +41,7 @@ export function initProductBrand(section, onSettled) {
 
   function prepare() {
     frame = 0;
-    if (desktop.matches && document.documentElement.classList.contains('mission-story-ready')) {
+    if (document.documentElement.classList.contains('mission-story-ready')) {
       const middle = (heading.getBoundingClientRect().bottom + headline.getBoundingClientRect().top) / 2;
       brand.style.setProperty('--brand-center', `${middle - stage.getBoundingClientRect().top}px`);
     } else {
@@ -50,18 +50,14 @@ export function initProductBrand(section, onSettled) {
 
     ready = false;
     brand.classList.remove('is-ready');
-    if (motion.matches || mobile.matches) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
-      progress = target;
-      return;
-    }
+    // Phones and reduced motion show the finished logo image instead.
+    if (motion.matches || mobile.matches) return;
+
     initials.forEach(initial => { initial.style.removeProperty('transform'); });
     meaning.style.removeProperty('font-size');
     brand.classList.add('is-ready');
 
-    // Fit once for this viewport. Scrolling only moves or fades these elements;
-    // it never changes a letter's font size, the symbol's size, or the layout.
+    // Fit once for this viewport; animation only moves and fades letters.
     const available = brand.clientWidth;
     const expandedWidth = meaning.getBoundingClientRect().width;
     if (expandedWidth > available) {
@@ -87,41 +83,22 @@ export function initProductBrand(section, onSettled) {
     paint();
   }
 
-  function schedule() {
+  function refresh() {
     if (!frame) frame = requestAnimationFrame(prepare);
   }
 
   (document.fonts?.ready || Promise.resolve()).then(() => {
-    const observer = new ResizeObserver(schedule);
+    const observer = new ResizeObserver(refresh);
     [stage, heading, headline, brand].forEach(element => observer.observe(element));
-    schedule();
+    refresh();
   });
-  window.addEventListener('resize', schedule);
-  motion.addEventListener('change', schedule);
-  mobile.addEventListener('change', schedule);
+  window.addEventListener('resize', refresh);
+  motion.addEventListener('change', refresh);
+  mobile.addEventListener('change', refresh);
   prepare();
 
   return {
-    element: brand,
-    get animated() { return !motion.matches && !mobile.matches; },
-    get progress() { return progress; },
-    setProgress(value) {
-      if (value === target) return;
-      target = value;
-      cancelAnimationFrame(animationFrame);
-      if (motion.matches || mobile.matches) { progress = target; paint(); return; }
-
-      const from = progress;
-      const started = performance.now();
-      const duration = Math.max(500, 1600 * Math.abs(target - from));
-      function step(time) {
-        const elapsed = clamp((time - started) / duration);
-        progress = elapsed === 1 ? target : from + (target - from) * smooth(elapsed);
-        paint();
-        if (elapsed < 1) animationFrame = requestAnimationFrame(step);
-        else { animationFrame = 0; onSettled?.(); }
-      }
-      animationFrame = requestAnimationFrame(step);
-    }
+    render(value) { progress = clamp(value); paint(); },
+    refresh,
   };
 }
