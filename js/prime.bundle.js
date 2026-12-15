@@ -2655,20 +2655,26 @@ function initProductBrand(section) {
 
    On desktop windows the section is one screen tall. When its top reaches
    the top of the window the page holds still and each scroll gesture plays
-   exactly one step, as a timed animation:
+   exactly one step:
 
      0  the full words "Physics Reliability In Mechanical Engineering"
      1  the words gather into the PRIME-CAE logo
-     2  the "What do we optimize?" panel arrives with its first figure
-     3, 4, 5  each next figure arrives as a whole card over the one before
+     2  "What do we optimize?" appears
+     3–6  one figure card each: the previous card disappears at once and the
+          next appears whole
 
-   Scrolling on after the last step, or back before the first, scrolls the
-   page normally. Scrolling the other way during a step turns it around at
-   once. Phones, short windows and reduced motion show everything stacked. */
+   One more scroll after the last figure moves the page down to the next
+   section. Scrolling up plays the steps back, and before the first step the
+   page scrolls up normally. Phones, short windows and reduced motion show
+   everything stacked. */
 
-const LAST = 5;
-const BRAND_STEP_MS = 1400;   // words gathering into the logo
-const CARD_STEP_MS = 900;     // a figure card fading in or out
+const STEP_LOGO = 1;
+const STEP_TITLE = 2;
+const STEP_FIRST_CARD = 3;
+const BRAND_MS = 1300;        // words gathering into the logo
+const TITLE_MS = 450;         // keep in step with the title's CSS transition
+const CARD_MS = 600;          // keep in step with the cards' CSS transition
+const LEAVE_MS = 800;         // the page moving on to the next section
 const GESTURE_GAP_MS = 160;   // a pause this long ends a scroll gesture
 
 function initMissions() {
@@ -2682,92 +2688,102 @@ function initMissions() {
   const visualTitle = section.querySelector('.mission-visual__title');
   const desktop = matchMedia('(min-width:1000px) and (min-height:600px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const LAST = STEP_FIRST_CARD + slides.length - 1;
   const clamp = value => Math.max(0, Math.min(1, value));
+  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
   let storyMode = false;
-  let shown = 0;          // what is on screen now, 0 … LAST, fractional mid-step
-  let target = 0;         // the step being shown or moved to
-  let anim = null;        // { from, to, start, duration, ease }
+  let step = 0;
+  let busyUntil = 0;      // the current step's animation ends at this time
+  let stepDirection = 0;
   let queued = 0;         // a same-direction gesture made during a step
+  let queueTimer = 0;
+  let leaving = false;    // the page is moving on to the next section
+  let settleTimer = 0;
   let lastInputAt = -Infinity;
 
-  // ---- drawing ----------------------------------------------------------
+  // ---- the logo ---------------------------------------------------------
 
-  function render() {
-    if (!storyMode) return;
-    brand?.render(shown);
-    const panel = clamp(shown - 1);
-    if (visualTitle) visualTitle.style.opacity = String(panel);
+  let brandShown = 0;
+  let brandAnim = null;
+  function animateBrand(to) {
+    if (!brand) return;
+    brandAnim = { from: brandShown, to, start: performance.now(),
+      duration: Math.max(250, BRAND_MS * Math.abs(to - brandShown)) };
+    requestAnimationFrame(brandTick);
+  }
+  function brandTick(time) {
+    if (!brandAnim) return;
+    const t = clamp((time - brandAnim.start) / brandAnim.duration);
+    brandShown = brandAnim.from + (brandAnim.to - brandAnim.from) * easeInOut(t);
+    brand.render(brandShown);
+    if (t < 1) requestAnimationFrame(brandTick); else brandAnim = null;
+  }
+
+  // ---- steps ------------------------------------------------------------
+
+  // Show a step. With animate false the change is immediate (used when the
+  // section is out of view).
+  function show(next, animate = true) {
+    const previous = step;
+    step = next;
+    const logo = next >= STEP_LOGO ? 1 : 0;
+    if (animate) animateBrand(logo);
+    else { brandAnim = null; brandShown = logo; brand?.render(logo); }
+    root.classList.toggle('mission-instant', !animate);
+    visualTitle?.classList.toggle('is-shown', next >= STEP_TITLE);
+    // The new card fades in over the previous one, which stays in place
+    // underneath until the new card is whole, so nothing flashes. Going back
+    // to the title, the last card fades away.
+    const active = next - STEP_FIRST_CARD;
+    const before = previous - STEP_FIRST_CARD;
+    clearTimeout(settleTimer);
     slides.forEach((slide, index) => {
-      // A card covers the one before it; scrolling back fades it away.
-      const opacity = clamp(shown - 1 - index);
-      slide.style.opacity = String(opacity);
-      slide.style.visibility = opacity > 0 ? 'visible' : 'hidden';
-      slide.style.zIndex = String(index + 1);
+      slide.classList.remove('is-under', 'is-fading');
+      if (animate && index === before && index !== active) {
+        slide.classList.add(active >= 0 ? 'is-under' : 'is-fading');
+      }
+      slide.classList.toggle('is-active', index === active);
     });
+    settleTimer = setTimeout(() => slides.forEach(slide => slide.classList.remove('is-under', 'is-fading')),
+      CARD_MS + 50);
+    if (!animate) { requestAnimationFrame(() => root.classList.remove('mission-instant')); return; }
+    const crossesLogo = (previous < STEP_LOGO) !== (next < STEP_LOGO);
+    const crossesTitle = (previous < STEP_TITLE) !== (next < STEP_TITLE);
+    const duration = crossesLogo ? BRAND_MS : crossesTitle ? TITLE_MS : CARD_MS;
+    busyUntil = performance.now() + duration;
+    stepDirection = Math.sign(next - previous);
+    clearTimeout(queueTimer);
+    queueTimer = setTimeout(playQueued, duration + 20);
   }
 
-  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
-  const easeOut = t => 1 - (1 - t) ** 3;
-
-  function stepDuration(from, to) {
-    const low = Math.min(from, to), high = Math.max(from, to);
-    const brandPart = Math.max(0, Math.min(high, 1) - low);
-    const cardPart = Math.max(0, high - Math.max(low, 1));
-    return Math.max(300, brandPart * BRAND_STEP_MS + cardPart * CARD_STEP_MS);
-  }
-
-  function animateTo(step, turning) {
-    target = step;
-    anim = {
-      from: shown, to: step, start: performance.now(),
-      duration: stepDuration(shown, step),
-      // A step turned around mid-way starts moving at once.
-      ease: turning ? easeOut : easeInOut,
-    };
-    requestAnimationFrame(tick);
-  }
-
-  function tick(time) {
-    if (!anim) return;
-    const t = clamp((time - anim.start) / anim.duration);
-    shown = anim.from + (anim.to - anim.from) * anim.ease(t);
-    render();
-    if (t < 1) { requestAnimationFrame(tick); return; }
-    shown = anim.to;
-    anim = null;
-    if (queued) {
-      const direction = queued;
-      queued = 0;
-      const next = target + direction;
-      if (next >= 0 && next <= LAST) animateTo(next, false);
-    }
-  }
-
-  function jumpTo(step) {
-    anim = null;
+  function playQueued() {
+    if (!queued) return;
+    const direction = queued;
     queued = 0;
-    target = shown = step;
-    render();
+    const next = step + direction;
+    if (next >= 0 && next <= LAST) show(next);
   }
 
-  // One gesture asks for one step. Returns false when the story has no step
-  // that way, so the page should scroll normally instead.
+  // One gesture asks for one step. Returns true when the story took it, so
+  // the page must not scroll; false lets the page scroll up normally.
   function requestStep(direction) {
-    const moving = anim ? Math.sign(anim.to - anim.from) : 0;
-    if (moving && direction === moving) {
-      if (target + direction < 0 || target + direction > LAST) return true;
-      queued = direction;
+    if (leaving) return true;
+    const busy = performance.now() < busyUntil;
+    if (busy && direction === stepDirection) {
+      // Another scroll the same way plays next, once this step is done.
+      if (step + direction >= 0 && step + direction <= LAST) queued = direction;
       return true;
     }
-    const next = target + direction;
-    if (next < 0 || next > LAST) return false;
     queued = 0;
-    animateTo(next, moving !== 0);
+    const next = step + direction;
+    if (next < 0) return false;
+    if (next > LAST) { leaveDown(); return true; }
+    show(next);
     return true;
   }
 
-  // ---- where the section is ---------------------------------------------
+  // ---- the page around the story ----------------------------------------
 
   const sectionTop = () => section.getBoundingClientRect().top;
   const pageTop = () => sectionTop() + window.scrollY;
@@ -2777,35 +2793,48 @@ function initMissions() {
     window.scrollTo({ top: pageTop(), behavior: 'instant' });
   }
 
+  function leaveDown() {
+    const next = section.nextElementSibling;
+    const from = window.scrollY;
+    const to = next ? next.getBoundingClientRect().top + window.scrollY : from + section.offsetHeight;
+    const start = performance.now();
+    leaving = true;
+    const move = time => {
+      const t = clamp((time - start) / LEAVE_MS);
+      window.scrollTo({ top: from + (to - from) * easeInOut(t), behavior: 'instant' });
+      if (t < 1) requestAnimationFrame(move);
+      else { leaving = false; lastScrollY = window.scrollY; }
+    };
+    requestAnimationFrame(move);
+  }
+
   // When the section is fully out of view, set it to the step a visitor will
   // meet first: the full words from above, the last figure from below.
   function resetOffscreen() {
-    if (anim) return;
+    if (leaving) return;
     const box = section.getBoundingClientRect();
-    if (box.top >= innerHeight && shown !== 0) jumpTo(0);
-    else if (box.bottom <= 0 && shown !== LAST) jumpTo(LAST);
+    if (box.top >= innerHeight && step !== 0) { queued = 0; show(0, false); }
+    else if (box.bottom <= 0 && step !== LAST) { queued = 0; show(LAST, false); }
   }
 
   // ---- gestures ---------------------------------------------------------
 
-  const gesture = { direction: 0, last: 0, start: 0, used: false, recent: [] };
+  const gesture = { direction: 0, last: 0, start: 0, used: false, peak: 0, peakAt: 0, low: 0 };
 
-  function beginGesture(direction, time) {
-    gesture.direction = direction;
-    gesture.start = time;
-    gesture.used = false;
-    gesture.recent = [];
-  }
-
-  // A pause, a change of direction, or a fresh push (trackpad momentum only
-  // ever fades, so a clearly stronger movement is a new swipe) starts a new
-  // gesture.
+  // A pause, a change of direction, or a fresh push starts a new gesture.
+  // A trackpad swipe glides on and fades; when it has faded well below its
+  // peak and the movement then grows clearly again, a new swipe has begun.
   function isNewGesture(direction, size, time) {
     const quiet = time - gesture.last > GESTURE_GAP_MS;
     const turned = direction !== gesture.direction;
-    const before = Math.max(0, ...gesture.recent);
-    const push = size >= 8 && size > before * 2 && time - gesture.start > 300;
+    const faded = gesture.low <= gesture.peak * .3 && time - gesture.peakAt >= 200;
+    const push = faded && size >= 8 && size >= gesture.low * 2.5 && time - gesture.start > 300;
     return quiet || turned || push;
+  }
+
+  function trackGesture(size, time) {
+    if (size >= gesture.peak) { gesture.peak = size; gesture.peakAt = time; gesture.low = size; }
+    else gesture.low = Math.min(gesture.low, size);
   }
 
   function onWheel(event) {
@@ -2816,10 +2845,16 @@ function initMissions() {
     const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
     const pixels = event.deltaY * scale;
     const time = performance.now();
-    if (isNewGesture(direction, Math.abs(pixels), time)) beginGesture(direction, time);
+    if (isNewGesture(direction, Math.abs(pixels), time)) {
+      gesture.direction = direction;
+      gesture.start = time;
+      gesture.used = false;
+      gesture.peak = 0;
+    }
     gesture.last = lastInputAt = time;
-    gesture.recent = [...gesture.recent.slice(-2), Math.abs(pixels)];
+    trackGesture(Math.abs(pixels), time);
 
+    if (leaving) { event.preventDefault(); return; }
     if (!atStory()) {
       // This movement would carry the page across the story: stop at it.
       const top = sectionTop();
@@ -2837,29 +2872,22 @@ function initMissions() {
 
   let touch = null;
   function onTouchStart(event) {
-    touch = event.touches.length === 1
-      ? { y: event.touches[0].clientY, used: false, direction: 0 } : null;
+    touch = event.touches.length === 1 ? { y: event.touches[0].clientY, used: false } : null;
     lastInputAt = performance.now();
   }
   function onTouchMove(event) {
     lastInputAt = performance.now();
-    if (!storyMode || !touch || !atStory()) return;
+    if (!storyMode || !touch) return;
+    if (leaving) { event.preventDefault(); return; }
+    if (!atStory()) return;
     const moved = touch.y - event.touches[0].clientY;
     const direction = Math.sign(moved);
     if (!direction) return;
-    if (touch.used) {
-      if (direction === touch.direction) { event.preventDefault(); return; }
-      touch = { y: event.touches[0].clientY, used: false, direction: 0 };
-      return;
-    }
-    // Keep the page still while the finger decides, unless the story has
-    // no step that way.
-    const next = target + direction;
-    if (next < 0 || next > LAST) return;
+    if (touch.used) { event.preventDefault(); return; }
+    if (direction < 0 && step === 0) return;   // before the story: scroll up
     event.preventDefault();
     if (Math.abs(moved) < 24) return;
     touch.used = true;
-    touch.direction = direction;
     requestStep(direction);
   }
 
@@ -2871,8 +2899,9 @@ function initMissions() {
     const direction = event.key === ' ' ? (event.shiftKey ? -1 : 1) : KEYS[event.key];
     if (!direction) return;
     lastInputAt = performance.now();
+    if (leaving) { event.preventDefault(); return; }
     if (!atStory()) return;
-    if (event.repeat) { if (target + direction >= 0 && target + direction <= LAST) event.preventDefault(); return; }
+    if (event.repeat) { if (!(direction < 0 && step === 0)) event.preventDefault(); return; }
     if (requestStep(direction)) event.preventDefault();
   }
 
@@ -2882,7 +2911,7 @@ function initMissions() {
   function onScroll() {
     const previousTop = pageTop() - lastScrollY;
     lastScrollY = window.scrollY;
-    if (!storyMode) return;
+    if (!storyMode || leaving) return;
     const top = sectionTop();
     const time = performance.now();
     if (time - lastInputAt < GESTURE_GAP_MS) {
@@ -2901,15 +2930,6 @@ function initMissions() {
 
   // ---- modes ------------------------------------------------------------
 
-  function clearStyles() {
-    if (visualTitle) visualTitle.style.removeProperty('opacity');
-    slides.forEach(slide => {
-      slide.style.removeProperty('opacity');
-      slide.style.removeProperty('visibility');
-      slide.style.removeProperty('z-index');
-    });
-  }
-
   let revealObserver = null;
   function setMode() {
     const story = desktop.matches && !reduced.matches && slides.length > 0;
@@ -2921,11 +2941,11 @@ function initMissions() {
       revealObserver = null;
       root.classList.remove('mission-stack-reveal');
       const box = section.getBoundingClientRect();
-      jumpTo(box.top > 1.5 ? 0 : box.bottom <= 0 ? LAST : target);
+      show(box.bottom <= 0 ? LAST : 0, false);
       return;
     }
-    anim = null;
-    clearStyles();
+    queued = 0;
+    brandAnim = null;
     brand?.render(1);
     // Stacked layout on phones: cards rise in as they come into view.
     const reveal = !reduced.matches && 'IntersectionObserver' in window;
@@ -2943,7 +2963,8 @@ function initMissions() {
   if ('IntersectionObserver' in window) {
     const preload = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
-      images.forEach(image => { image.loading = 'eager'; });
+      // Load and decode every figure early so none appears half drawn.
+      images.forEach(image => { image.loading = 'eager'; image.decode?.().catch(() => {}); });
       preload.disconnect();
     }, { rootMargin: '1200px' });
     preload.observe(section);
@@ -2955,7 +2976,6 @@ function initMissions() {
   window.addEventListener('touchend', () => { touch = null; }, { passive: true });
   window.addEventListener('keydown', onKey);
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { render(); });
   desktop.addEventListener('change', setMode);
   reduced.addEventListener('change', setMode);
   setMode();

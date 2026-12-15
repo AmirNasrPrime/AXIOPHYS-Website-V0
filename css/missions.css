@@ -66,6 +66,18 @@
   .mission-story-ready #products .mission-slide__art{display:flex;flex-direction:column;
     width:100%;height:100%}
   .mission-story-ready #products .mission-slide__copy{flex:1}
+  /* One step at a time: the title fades in; each card fades in whole over
+     the one before, which is removed once it is covered. */
+  .mission-story-ready #products .mission-visual__title{opacity:0;transform:translateY(8px);
+    transition:opacity .45s ease-out,transform .45s ease-out}
+  .mission-story-ready #products .mission-visual__title.is-shown{opacity:1;transform:none}
+  .mission-story-ready #products .mission-slide.is-under{opacity:1;visibility:visible;z-index:1}
+  .mission-story-ready #products .mission-slide.is-fading{visibility:visible;z-index:1;
+    transition:opacity .45s ease-in-out}
+  .mission-story-ready #products .mission-slide.is-active{opacity:1;visibility:visible;z-index:2;
+    transition:opacity .6s ease-in-out}
+  .mission-instant #products .mission-visual__title,
+  .mission-instant #products .mission-slide{transition:none}
 }
 @media (max-width:999px),(max-height:599px){.mission-slides{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:999px){.mission-brand__fallback{width:min(100%,250px)}}
@@ -84,4 +96,5 @@
     visibility:visible;opacity:1}
   .mission-story-ready #products .mission-slides{display:grid}
   .mission-story-ready #products .mission-slide{display:block;padding:0;border:0;background:none}
+  .mission-story-ready #products .mission-visual__title{opacity:1;transform:none}
 }
