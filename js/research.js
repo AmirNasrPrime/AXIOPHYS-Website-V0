@@ -1,8 +1,8 @@
 import { initNav } from './sections/nav.js';
+import { initGazetteSky } from './gazette-sky.js?v=5';
 initNav();
 
 const header = document.querySelector('#nav');
-const film = document.querySelector('#gazette-film');
 const toggle = document.querySelector('[data-gazette-toggle]');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [...document.querySelectorAll('[data-gazette-tab]')];
@@ -60,37 +60,36 @@ window.addEventListener('pageshow', () => {
   updateCategoryBar();
 });
 
+// Live hero scene: plays unless the reader prefers reduced motion, pauses off screen.
+const heroFrame = document.querySelector('.gazette-hero__frame');
+const source = document.querySelector('[data-gazette-source]');
+const sky = initGazetteSky(heroFrame, heroFrame.querySelector('.gazette-hero__sky'), {
+  onDate(day) {
+    const when = new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    source.querySelector('span').textContent = when; source.hidden = false;
+  },
+});
+if (!sky) { hero.classList.add('gazette-hero--still'); toggle.hidden = true; }
 function updatePlaybackLabel() {
-  const playing = !film.paused;
-  toggle.textContent = playing ? 'Pause animation' : 'Play animation';
+  toggle.textContent = sky?.playing ? 'Pause animation' : 'Play animation';
   toggle.setAttribute('aria-label', toggle.textContent);
 }
-async function syncPlayback() {
-  if (userPaused || motion.matches || !inView || document.hidden) {
-    film.pause();
-  } else {
-    try { await film.play(); } catch { /* Poster and manual play remain available. */ }
-  }
+function syncPlayback() {
+  if (!sky) return;
+  if (userPaused || motion.matches || !inView || document.hidden) sky.pause(); else sky.play();
   updatePlaybackLabel();
 }
-toggle.addEventListener('click', async () => {
-  if (film.paused) {
-    userPaused = false;
-    try { await film.play(); } catch { /* Browser may decline autoplay. */ }
-  } else {
-    userPaused = true;
-    film.pause();
-  }
+toggle.addEventListener('click', () => {
+  if (!sky) return;
+  if (sky.playing) { userPaused = true; sky.pause(); } else { userPaused = false; sky.play(); }
   updatePlaybackLabel();
 });
-film.addEventListener('play', updatePlaybackLabel);
-film.addEventListener('pause', updatePlaybackLabel);
 document.addEventListener('visibilitychange', syncPlayback);
 motion.addEventListener('change', syncPlayback);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   syncPlayback();
-}, { threshold: .05 }).observe(film);
+}, { threshold: .05 }).observe(heroFrame);
 syncPlayback();
 
 // Keep the existing interactive dispersion demonstration sized to its content.
