@@ -50,6 +50,16 @@
 .gazette-header__symbol{display:none}
 .gazette-page .nav__logo{width:clamp(240px,27vw,450px)}
 .gazette-header__identity .gazette-masthead__title{flex:none}
+@media(min-width:720px){
+  .gazette-header__identity{align-items:flex-end}
+  .gazette-header__identity .nav__brand{padding-block:0;min-height:0}
+  /* The SVG wordmark baseline is y=71.17, 34.83 units above its viewBox bottom.
+     Trim the title's font box to its alphabetic baseline to match visible letters. */
+  .gazette-header__identity .gazette-masthead__title{
+    text-box-trim:trim-both;text-box-edge:cap alphabetic;
+    margin-bottom:calc(clamp(240px,27vw,450px) * 34.83 / 809.27);
+  }
+}
 @media(max-width:1079px){.gazette-header__identity{flex:1}.gazette-page .nav__act{margin-left:auto}}
 @media(max-width:719px){
   .gazette-page .nav__in{gap:8px}
