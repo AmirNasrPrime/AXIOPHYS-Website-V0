@@ -54,6 +54,14 @@
     0 4px 0 #496c88,0 5px 0 #29465f,0 7px 5px rgba(0,6,17,.85),
     0 16px 24px rgba(0,5,16,.9),0 0 36px rgba(119,199,255,.2);
 }
+/* Original blue diagonal (g3) from the upper-right X leg in the AX SVG. */
+.gazette-masthead__initial{
+  display:inline-block;color:#1f5bff;
+  background:linear-gradient(45deg,#1f5bff 0%,#1cd8ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  text-shadow:none;
+  filter:drop-shadow(0 2px 0 #16489c) drop-shadow(0 4px 2px rgba(0,6,17,.85));
+}
 .gazette-masthead__title::before{
   content:"";position:absolute;z-index:-1;inset:-45% -18%;pointer-events:none;
   background:radial-gradient(ellipse,rgba(2,9,23,.6),rgba(2,9,23,0) 70%);
