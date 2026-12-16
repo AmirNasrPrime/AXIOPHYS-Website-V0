@@ -35,11 +35,6 @@
 @media(max-width:360px){.gazette-categories{left:14px;gap:6px;max-width:calc(100vw - 28px)}.gazette-categories a{font-size:.82rem}.gazette-categories--floating{left:14px}.gazette-categories--floating a{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.gazette-hero video{animation:none}}
 @media(max-width:420px){.gazette-intro h2,.gazette-article h2{font-size:clamp(1rem,4.4vw,1.2rem)}}
-/* Science Gazette logo (2026-12-15): the old logo in the film is static, so a cleaned background patch
-   covers it and the new vector lockup sits on top. Positions are fractions of the 1920x960 frame. */
-.gazette-hero__patch,.gazette-hero__logo{position:absolute;z-index:1;height:auto;pointer-events:none;user-select:none}
-.gazette-hero__patch{left:26.0417%;top:39.5833%;width:48.9583%}
-.gazette-hero__logo{left:27.2671%;top:47.6468%;width:45.4659%}
 /* Hero (2026-12-15, rebuilt): a live scene drawn in a canvas (js/gazette-sky.js). The frame is
    exactly the window below the header, edge to edge, at any size and shape; the scene lays itself
    out inside it, so nothing is cropped. The script publishes the logo position (--lx, --ly, --lw). */
@@ -48,22 +43,26 @@
 .gazette-hero__sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gazette-hero--still .gazette-hero__sky{visibility:hidden}
 .gazette-hero--still .gazette-hero__frame{background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat}
-.gazette-hero__logo{left:var(--lx,75%);top:calc(var(--ly,47%) + clamp(20px,4svh,40px));translate:-50% -50%;width:var(--lw,min(30vw,560px));z-index:2}
-/* Text-only publication masthead. Container units keep the two lines balanced
-   at every scene size, independently of the corporate navigation branding. */
-.gazette-hero__logo{container-type:inline-size;text-align:center;color:#f5f8fc;
-  padding-block:18px;text-shadow:0 2px 22px rgba(0,8,22,.6)}
-.gazette-masthead__publisher{display:block;width:80%;height:auto;margin:0 auto 5cqw}
+/* The publication identity sits beside the corporate wordmark in the header. */
+.gazette-page .nav__in{display:flex;gap:clamp(12px,2vw,28px)}
+.gazette-header__identity{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-width:0}
+.gazette-header__identity .nav__brand{flex:none}
+.gazette-page .nav__logo{width:clamp(240px,27vw,450px)}
+.gazette-header__identity .gazette-masthead__title{flex:none}
+@media(max-width:1079px){.gazette-header__identity{flex:1}.gazette-page .nav__act{margin-left:auto}}
+@media(max-width:719px){
+  .gazette-page .nav__in{gap:8px}
+  .gazette-header__identity{gap:clamp(8px,2vw,14px)}
+  .gazette-page .nav__logo{width:clamp(112px,34vw,180px);max-width:none}
+  .gazette-header__identity .gazette-masthead__title{font-size:clamp(15px,4.1vw,25px)}
+}
 /* Static gloss: a bright upper face, fine specular band, and cyan lower face. */
 .gazette-masthead__title{display:block;white-space:nowrap;color:#8ff4ff;
   background:linear-gradient(to bottom,#f2ffff 0%,#c5f6ff 20%,#76dcff 43%,#f5ffff 48%,#c9faff 51%,#43bfe9 56%,#72e7ff 78%,#dcffff 100%);
   -webkit-text-stroke:.25px rgba(220,252,255,.65);
   text-shadow:none;filter:drop-shadow(0 1px 1px #031326) drop-shadow(0 3px 4px rgba(0,8,22,.95)) drop-shadow(0 0 9px rgba(96,225,255,.38));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  font:400 11.5cqw/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
-.gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(calc(.62 * var(--lw,30vw)) calc(.24 * var(--lw,30vw)) at var(--lx,75%) var(--ly,47%),
-      rgba(2,7,18,.5),rgba(2,7,18,.2) 60%,rgba(2,7,18,0) 100%)}
+  font:400 clamp(24px,2.6vw,40px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-hero__source{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(8px,1.4vw,18px);z-index:2;margin:0;
   color:rgba(226,240,255,.72);font-size:.72rem;letter-spacing:.02em;text-shadow:0 1px 6px #000;pointer-events:none}
 /* sections menu: a column on the left of landscape windows, vertically centred in the hero */
