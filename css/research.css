@@ -62,12 +62,10 @@
     -webkit-text-fill-color:currentColor;-webkit-text-stroke:0;filter:none;text-shadow:none;
   }
 }
-/* Static gloss: a bright upper face, fine specular band, and cyan lower face. */
+/* Flat cyan publication title, shared by desktop and mobile. */
 .gazette-masthead__title{display:block;white-space:nowrap;color:#8ff4ff;
-  background:linear-gradient(to bottom,#f2ffff 0%,#c5f6ff 20%,#76dcff 43%,#f5ffff 48%,#c9faff 51%,#43bfe9 56%,#72e7ff 78%,#dcffff 100%);
-  -webkit-text-stroke:.25px rgba(220,252,255,.65);
-  text-shadow:none;filter:drop-shadow(0 1px 1px #031326) drop-shadow(0 3px 4px rgba(0,8,22,.95)) drop-shadow(0 0 9px rgba(96,225,255,.38));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;
+  text-shadow:none;filter:none;
   font:400 clamp(24px,2.6vw,40px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-hero__source{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(8px,1.4vw,18px);z-index:2;margin:0;
   color:rgba(226,240,255,.72);font-size:.72rem;letter-spacing:.02em;text-shadow:0 1px 6px #000;pointer-events:none}
