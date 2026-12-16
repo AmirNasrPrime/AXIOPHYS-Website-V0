@@ -47,14 +47,20 @@
 .gazette-page .nav__in{display:flex;gap:clamp(12px,2vw,28px)}
 .gazette-header__identity{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-width:0}
 .gazette-header__identity .nav__brand{flex:none}
+.gazette-header__symbol{display:none}
 .gazette-page .nav__logo{width:clamp(240px,27vw,450px)}
 .gazette-header__identity .gazette-masthead__title{flex:none}
 @media(max-width:1079px){.gazette-header__identity{flex:1}.gazette-page .nav__act{margin-left:auto}}
 @media(max-width:719px){
   .gazette-page .nav__in{gap:8px}
   .gazette-header__identity{gap:clamp(8px,2vw,14px)}
-  .gazette-page .nav__logo{width:clamp(112px,34vw,180px);max-width:none}
-  .gazette-header__identity .gazette-masthead__title{font-size:clamp(15px,4.1vw,25px)}
+  .gazette-page .nav__logo{display:none}
+  /* Same scale as the symbol within Home's 809.27-unit mobile lockup. */
+  .gazette-header__symbol{display:block;width:calc(clamp(200px,54vw,250px) * 296.43 / 809.27);height:auto}
+  .gazette-header__identity .gazette-masthead__title{
+    font-size:clamp(22px,6vw,32px);color:#8ff4ff;background:none;
+    -webkit-text-fill-color:currentColor;-webkit-text-stroke:0;filter:none;text-shadow:none;
+  }
 }
 /* Static gloss: a bright upper face, fine specular band, and cyan lower face. */
 .gazette-masthead__title{display:block;white-space:nowrap;color:#8ff4ff;
