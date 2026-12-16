@@ -48,14 +48,16 @@
 .gazette-hero__sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gazette-hero--still .gazette-hero__sky{visibility:hidden}
 .gazette-hero--still .gazette-hero__frame{background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat}
-.gazette-hero__logo{left:var(--lx,75%);top:var(--ly,47%);translate:-50% -50%;width:var(--lw,min(30vw,560px));z-index:2}
-/* The logo: the AXIOPHYS mark with "Science Gazette" as a newspaper masthead
-   beneath it, the same width as the word AXIOPHYS. Sizes are in units of the
-   logo's own width, so it scales as one piece. */
-.gazette-hero__logo{container-type:inline-size}
-.gazette-hero__logo img{display:block;width:100%;height:auto}
-.gazette-hero__logo span{display:block;margin:-3.34cqw 0 0 37.37%;white-space:nowrap;color:#fff;
-  font:400 10.13cqw/1 UnifrakturMaguntia,"Old English Text MT",serif}
+.gazette-hero__logo{left:var(--lx,75%);top:calc(var(--ly,47%) + clamp(20px,4svh,40px));translate:-50% -50%;width:var(--lw,min(30vw,560px));z-index:2}
+/* Text-only publication masthead. Container units keep the two lines balanced
+   at every scene size, independently of the corporate navigation branding. */
+.gazette-hero__logo{container-type:inline-size;text-align:center;color:#f5f8fc;
+  padding-block:18px;text-shadow:0 2px 22px rgba(0,8,22,.6)}
+.gazette-masthead__publisher{display:block;width:80%;height:auto;margin:0 auto 5cqw}
+.gazette-masthead__title{display:block;white-space:nowrap;
+  font:400 11.5cqw/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.gazette-masthead__rule{display:block;width:15%;height:1px;margin:5.8cqw auto 0;
+  background:#8ed4f5;opacity:.85}
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(calc(.62 * var(--lw,30vw)) calc(.24 * var(--lw,30vw)) at var(--lx,75%) var(--ly,47%),
       rgba(2,7,18,.5),rgba(2,7,18,.2) 60%,rgba(2,7,18,0) 100%)}
