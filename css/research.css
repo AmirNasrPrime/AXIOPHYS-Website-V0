@@ -54,7 +54,10 @@
 .gazette-hero__logo{container-type:inline-size;text-align:center;color:#f5f8fc;
   padding-block:18px;text-shadow:0 2px 22px rgba(0,8,22,.6)}
 .gazette-masthead__publisher{display:block;width:80%;height:auto;margin:0 auto 5cqw}
-.gazette-masthead__title{display:block;white-space:nowrap;color:#15d2f4;
+/* Match the original A triangle's g7 gradient (y=50–100; visible triangle y=57.5–100). */
+.gazette-masthead__title{display:block;white-space:nowrap;color:#20d2ff;
+  background:linear-gradient(to bottom,#1e8bff -17.6471%,#20d2ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   font:400 11.5cqw/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(calc(.62 * var(--lw,30vw)) calc(.24 * var(--lw,30vw)) at var(--lx,75%) var(--ly,47%),
