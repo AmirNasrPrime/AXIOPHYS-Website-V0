@@ -1,5 +1,5 @@
 import { initNav } from './sections/nav.js';
-import { initGazetteSky } from './gazette-sky.js?v=7';
+import { initGazetteSky } from './gazette-sky.js?v=8';
 initNav();
 
 const header = document.querySelector('#nav');

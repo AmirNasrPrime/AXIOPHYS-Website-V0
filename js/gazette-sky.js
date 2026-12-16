@@ -353,8 +353,8 @@ export function initGazetteSky(frame, canvas, { onDate } = {}) {
     cam = earthCamera(W, H, L.ex, L.ey, L.xs, L.ys);
     Q = skyOrientation(cam, W, H, L.gx, L.gy);
     canvas.layout = L;
-    // Move the masthead halfway from the hero centre toward the hemisphere's apex.
-    document.documentElement.style.setProperty('--gazette-title-y', `${(H * .5 + L.hy - L.hr) / 2}px`);
+    // Keep 75% of the previous halfway rise: 37.5% from centre toward the apex.
+    document.documentElement.style.setProperty('--gazette-title-y', `${H * .5 + (L.hy - L.hr - H * .5) * .375}px`);
     frame.style.setProperty('--lx', `${L.lx}px`); frame.style.setProperty('--ly', `${L.ly}px`);
     frame.style.setProperty('--lw', `${L.lw}px`);
     if (tex.sky) gl.deleteTexture(tex.sky); if (fbo) gl.deleteFramebuffer(fbo);
