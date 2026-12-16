@@ -54,7 +54,7 @@
 .gazette-hero__logo{container-type:inline-size;text-align:center;color:#f5f8fc;
   padding-block:18px;text-shadow:0 2px 22px rgba(0,8,22,.6)}
 .gazette-masthead__publisher{display:block;width:80%;height:auto;margin:0 auto 5cqw}
-.gazette-masthead__title{display:block;white-space:nowrap;
+.gazette-masthead__title{display:block;white-space:nowrap;color:#15d2f4;
   font:400 11.5cqw/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-masthead__rule{display:block;width:15%;height:1px;margin:5.8cqw auto 0;
   background:#8ed4f5;opacity:.85}
