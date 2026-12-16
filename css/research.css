@@ -56,10 +56,9 @@
     translate:none;font-size:clamp(14px,4vw,21px);
   }
 }
-/* White lettering with a fine outline in the existing AX palette blue. */
+/* Plain white publication lettering. */
 .gazette-masthead__title{display:block;white-space:nowrap;color:#fff;
-  background:none;-webkit-text-fill-color:#fff;
-  -webkit-text-stroke:clamp(.6px,.05vw,1px) #1e9aff;paint-order:stroke fill;
+  background:none;-webkit-text-fill-color:#fff;-webkit-text-stroke:0;
   text-shadow:none;filter:none;
   font:400 clamp(24px,2.6vw,40px)/1.08 "UnifrakturMaguntia","Old English Text MT",serif;letter-spacing:0}
 .gazette-hero__source{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(8px,1.4vw,18px);z-index:2;margin:0;
