@@ -43,32 +43,17 @@
 .gazette-hero__sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .gazette-hero--still .gazette-hero__sky{visibility:hidden}
 .gazette-hero--still .gazette-hero__frame{background:#030a14 url(../media/gazette/science-gazette-poster.jpg?v=gz3) center/cover no-repeat}
-/* The publication identity sits beside the corporate wordmark in the header. */
-.gazette-page .nav__in{display:flex;gap:clamp(12px,2vw,28px)}
-.gazette-header__identity{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-width:0}
-.gazette-header__identity .nav__brand{flex:none}
-.gazette-header__symbol{display:none}
-.gazette-page .nav__logo{width:clamp(240px,27vw,450px)}
-.gazette-header__identity .gazette-masthead__title{flex:none}
-@media(min-width:720px){
-  .gazette-header__identity{align-items:flex-end}
-  .gazette-header__identity .nav__brand{padding-block:0;min-height:0}
-  /* The SVG wordmark baseline is y=71.17, 34.83 units above its viewBox bottom.
-     Trim the title's font box to its alphabetic baseline to match visible letters. */
-  .gazette-header__identity .gazette-masthead__title{
-    text-box-trim:trim-both;text-box-edge:cap alphabetic;
-    margin-bottom:calc(clamp(240px,27vw,450px) * 34.83 / 809.27);
-  }
+/* Add the publication label without changing Home's shared logo box or header layout. */
+.gazette-header__brand{position:relative}
+.gazette-header__brand .gazette-masthead__title{
+  position:absolute;left:calc(100% + clamp(14px,2vw,30px));
+  top:calc(50% + var(--gazette-wordmark-baseline,14px));translate:0 -100%;
+  text-box-trim:trim-both;text-box-edge:cap alphabetic;
 }
-@media(max-width:1079px){.gazette-header__identity{flex:1}.gazette-page .nav__act{margin-left:auto}}
 @media(max-width:719px){
-  .gazette-page .nav__in{gap:8px}
-  .gazette-header__identity{gap:clamp(8px,2vw,14px)}
-  .gazette-page .nav__logo{display:none}
-  /* Same scale as the symbol within Home's 809.27-unit mobile lockup. */
-  .gazette-header__symbol{display:block;width:calc(clamp(200px,54vw,250px) * 296.43 / 809.27);height:auto}
-  .gazette-header__identity .gazette-masthead__title{
-    font-size:clamp(22px,6vw,32px);
+  .gazette-header__brand .gazette-masthead__title{
+    left:36.63%;top:calc(50% + var(--gazette-wordmark-baseline,9px) + 3px);
+    translate:none;font-size:clamp(14px,4vw,21px);
   }
 }
 /* Start at a brighter blue within the AX palette, shading upward-right to cyan. */
