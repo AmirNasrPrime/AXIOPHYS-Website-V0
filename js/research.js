@@ -14,11 +14,6 @@ let lastScroll = Math.max(0, scrollY);
 let categoryFrame = 0;
 
 function measureHeader() {
-  const logo = header.querySelector('.nav__logo');
-  if (logo) {
-    // SVG letters end at y=71.17; viewBox centre is y=36.85 (height 138.3).
-    header.style.setProperty('--gazette-wordmark-baseline', `${logo.getBoundingClientRect().height * 34.32 / 138.3}px`);
-  }
   document.documentElement.style.setProperty('--gazette-nav-h', `${Math.ceil(header.getBoundingClientRect().height)}px`);
   document.documentElement.style.setProperty('--gazette-category-h', `${Math.ceil(categoryBar.getBoundingClientRect().height)}px`);
 }
