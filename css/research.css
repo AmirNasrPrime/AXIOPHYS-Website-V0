@@ -61,9 +61,9 @@
     font-size:clamp(22px,6vw,32px);
   }
 }
-/* Match the AX symbol blue diagonal: original SVG g3 colors and upward-right shading. */
-.gazette-masthead__title{display:block;white-space:nowrap;color:#1f5bff;
-  background:linear-gradient(45deg,#1f5bff 0%,#1cd8ff 100%);
+/* Start at a brighter blue within the AX palette, shading upward-right to cyan. */
+.gazette-masthead__title{display:block;white-space:nowrap;color:#1e9aff;
+  background:linear-gradient(45deg,#1e9aff 0%,#1cd8ff 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;
   text-shadow:none;filter:none;
   font:400 clamp(24px,2.6vw,40px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
