@@ -54,10 +54,11 @@
 .gazette-hero__logo{container-type:inline-size;text-align:center;color:#f5f8fc;
   padding-block:18px;text-shadow:0 2px 22px rgba(0,8,22,.6)}
 .gazette-masthead__publisher{display:block;width:80%;height:auto;margin:0 auto 5cqw}
-/* Brighter blue–cyan tones keep the title legible against the celestial scene. */
+/* Static gloss: a bright upper face, fine specular band, and cyan lower face. */
 .gazette-masthead__title{display:block;white-space:nowrap;color:#8ff4ff;
-  background:linear-gradient(to bottom,#80d5ff 0%,#8ff4ff 100%);
-  text-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,8,22,.95)) drop-shadow(0 0 8px rgba(96,225,255,.32));
+  background:linear-gradient(to bottom,#f2ffff 0%,#c5f6ff 20%,#76dcff 43%,#f5ffff 48%,#c9faff 51%,#43bfe9 56%,#72e7ff 78%,#dcffff 100%);
+  -webkit-text-stroke:.25px rgba(220,252,255,.65);
+  text-shadow:none;filter:drop-shadow(0 1px 1px #031326) drop-shadow(0 3px 4px rgba(0,8,22,.95)) drop-shadow(0 0 9px rgba(96,225,255,.38));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   font:400 11.5cqw/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
