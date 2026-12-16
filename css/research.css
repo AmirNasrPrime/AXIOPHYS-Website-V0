@@ -58,13 +58,13 @@
   /* Same scale as the symbol within Home's 809.27-unit mobile lockup. */
   .gazette-header__symbol{display:block;width:calc(clamp(200px,54vw,250px) * 296.43 / 809.27);height:auto}
   .gazette-header__identity .gazette-masthead__title{
-    font-size:clamp(22px,6vw,32px);color:#8ff4ff;background:none;
-    -webkit-text-fill-color:currentColor;-webkit-text-stroke:0;filter:none;text-shadow:none;
+    font-size:clamp(22px,6vw,32px);
   }
 }
-/* Flat cyan publication title, shared by desktop and mobile. */
-.gazette-masthead__title{display:block;white-space:nowrap;color:#8ff4ff;
-  background:none;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;
+/* Match the AX symbol blue diagonal: original SVG g3 colors and upward-right shading. */
+.gazette-masthead__title{display:block;white-space:nowrap;color:#1f5bff;
+  background:linear-gradient(45deg,#1f5bff 0%,#1cd8ff 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;
   text-shadow:none;filter:none;
   font:400 clamp(24px,2.6vw,40px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
 .gazette-hero__source{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(8px,1.4vw,18px);z-index:2;margin:0;
