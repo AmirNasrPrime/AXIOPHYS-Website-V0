@@ -10,15 +10,6 @@
 }
 .whirl-hero {
   padding-block: calc(var(--nav-h) + clamp(22px, 3.5vw, 50px)) clamp(38px, 5vw, 76px);
-  background: #061426;
-  color: #f2f8ff;
-}
-.whirl-hero__masthead { margin-bottom: clamp(24px, 3.4vw, 48px); }
-.whirl-hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-  gap: clamp(24px, 4.6vw, 84px);
-  align-items: center;
 }
 .whirl-back {
   display: inline-flex;
@@ -35,19 +26,6 @@
   text-transform: uppercase;
   letter-spacing: .12em;
 }
-.whirl-hero h1 {
-  font: 500 clamp(2.45rem, 4.4vw, 4.65rem)/1.03 var(--font-sans);
-  letter-spacing: -.055em;
-  color: #f4f8ff;
-  margin: 0;
-  max-width: 17ch;
-  text-wrap: balance;
-}
-.whirl-hero__lede { color: #c8d9e8; font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.6 var(--font-text); margin: 20px 0 0; max-width: 50ch; }
-.whirl-byline { color: #b1d3e8; font: 500 .75rem/1.5 var(--font-text); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
-.whirl-cover { margin: 0; min-width: 0; }
-.whirl-cover img { display: block; width: 100%; height: auto; border: 1px solid #2c4c65; border-radius: 12px; }
-.whirl-cover figcaption { color: #adc7dc; font: 400 .78rem/1.55 var(--font-text); margin-top: 11px; }
 .whirl-summary { background: #ecf4fa; border-bottom: 1px solid #cbddea; }
 .whirl-summary__grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -124,14 +102,11 @@
 .gazette-demo-whirl__link { color: #075e90; font: 600 .93rem/1.5 var(--font-text); text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding-block: 5px; }
 .gazette-demo-whirl__image img { display: block; width: 100%; height: auto; border-radius: 8px; background: #061426; }
 @media (max-width: 850px) {
-  .whirl-hero__grid, .whirl-support { grid-template-columns: minmax(0,1fr); }
-  .whirl-hero h1 { max-width: 19ch; }
+  .whirl-support { grid-template-columns: minmax(0,1fr); }
   .whirl-section { grid-template-columns: minmax(0,1fr); }
   .whirl-section__index { padding-top: 0; margin-bottom: 10px; }
 }
 @media (max-width: 590px) {
-  .whirl-hero h1 { font-size: clamp(2.2rem, 8.7vw, 3.4rem); }
-  .whirl-hero__lede { margin-top: 16px; }
   .whirl-figures, .gazette-demo-whirl { grid-template-columns: minmax(0,1fr); }
   .gazette-demo-whirl__image { order: -1; }
   .whirl-summary__grid div { padding-inline: 8px; }

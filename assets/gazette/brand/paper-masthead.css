@@ -51,6 +51,80 @@
   text-decoration: none;
 }
 
+.gazette-paper-opening {
+  --gazette-opening-ink: #f4f8ff;
+  --gazette-opening-muted: #c8d9e8;
+  background: #061426;
+  color: var(--gazette-opening-ink);
+}
+
+.gazette-paper-opening__masthead { margin-bottom: clamp(24px, 3.4vw, 48px); }
+
+.gazette-paper-opening__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  align-items: start;
+  gap: clamp(24px, 4.6vw, 84px);
+}
+
+.gazette-paper-opening__title {
+  max-width: 17ch;
+  margin: 0;
+  color: var(--gazette-opening-ink);
+  font: 500 clamp(2.15rem, 4.4vw, 4.65rem)/1.03 var(--font-sans, "Space Grotesk", Arial, sans-serif);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.gazette-paper-opening__phrase { white-space: nowrap; }
+
+.gazette-paper-opening__meta {
+  margin: 0 0 12px;
+  color: #b1d3e8;
+  font: 500 .75rem/1.5 var(--font-text, Arial, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.gazette-paper-opening__summary {
+  max-width: 50ch;
+  margin: 20px 0 0;
+  color: var(--gazette-opening-muted);
+  font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.6 var(--font-text, Arial, sans-serif);
+}
+
+.gazette-paper-opening__figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gazette-paper-opening__figure img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid #2c4c65;
+  border-radius: 12px;
+}
+
+.gazette-paper-opening__figure figcaption {
+  margin-top: 11px;
+  color: #adc7dc;
+  font: 400 .78rem/1.55 var(--font-text, Arial, sans-serif);
+}
+
+@media screen and (max-width: 850px) {
+  .gazette-paper-opening__grid { grid-template-columns: minmax(0, 1fr); }
+  .gazette-paper-opening__title { max-width: 19ch; }
+}
+
+@media screen and (max-width: 590px) {
+  .gazette-paper-opening__title { font-size: clamp(2.05rem, 8.7vw, 3.4rem); }
+  .gazette-paper-opening__summary { margin-top: 16px; }
+}
+
 @media screen and (max-width: 540px) {
   .gazette-paper-masthead {
     flex-direction: column;
