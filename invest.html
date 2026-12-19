@@ -9,20 +9,20 @@
     />
     <title>Invest | AXIOPHYS</title>
     <meta
-      content="Explore PRIME-CAE, the AXIOPHYS engineering platform for simulation, intelligent computing and supervised AI. See the working prototype and recorded engineering results."
+      content="AXIOPHYS is developing PRIME-CAE, an AI-native platform for physical engineering. Explore the working prototype, verification evidence and path to commercial adoption."
       name="description"
     />
     <link href="https://axiophys.com/invest.html" rel="canonical" />
     <meta content="#030a14" name="theme-color" />
     <meta content="Invest | AXIOPHYS" property="og:title" />
     <meta
-      content="Explore PRIME-CAE, the AXIOPHYS engineering platform for simulation, intelligent computing and supervised AI. See the working prototype and recorded engineering results."
+      content="AXIOPHYS is developing PRIME-CAE, an AI-native platform for physical engineering. Explore the working prototype, verification evidence and path to commercial adoption."
       property="og:description"
     />
     <meta content="https://axiophys.com/invest.html" property="og:url" />
     <meta content="website" property="og:type" />
     <meta
-      content="https://axiophys.com/assets/invest/engine-mesh.webp"
+      content="https://axiophys.com/assets/invest/prototype-workspace.webp"
       property="og:image"
     />
     <link
@@ -69,6 +69,7 @@
     <link href="css/site-fixes.css?v=4" rel="stylesheet" />
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
     <link href="css/invest.css?v=thesis-callout" rel="stylesheet" />
+    <link href="css/invest-editorial.css?v=founder-restored" rel="stylesheet" />
   </head>
   <body class="invest-page" data-page-contents="">
     <header class="nav" data-env="navy" id="nav">
@@ -135,25 +136,21 @@
           <div class="invest-cover-layout">
             <div>
               <p class="invest-label">AXIOPHYS / PRIME-CAE</p>
-              <h1>AI-native engineering for the physical world.</h1>
+              <h1>
+                <span>Building the</span> <span>intelligence layer</span>
+                <span>for physical engineering.</span>
+              </h1>
               <p class="invest-lede" id="pitch-summary">
-                AXIOPHYS is building PRIME-CAE to bring engineering simulation,
-                intelligent computing and engineer-supervised AI into one
-                workspace.
+                AXIOPHYS is developing PRIME-CAE to bring physics simulation,
+                intelligent computing, engineering workflows and design
+                optimization into one environment.
               </p>
-              <p class="invest-stage">
-                Working prototype · Customer validation ahead
-              </p>
+              <p class="invest-stage">Pre-commercial · Working prototype</p>
               <div class="invest-actions">
                 <a class="invest-button" href="#product">Explore PRIME-CAE</a>
-                <button
-                  class="invest-action-secondary"
-                  data-open-demo="prime-copilot"
-                  aria-haspopup="dialog"
-                  type="button"
+                <a class="invest-action-secondary" href="#vision"
+                  >Discover the AXIOPHYS vision</a
                 >
-                  Watch product demo
-                </button>
               </div>
               <!-- AUTHORIZED_COVER -->
               <div
@@ -186,23 +183,27 @@
               </div>
             </div>
             <div class="invest-cover-visual">
-              <figure class="invest-cover-mesh">
+              <figure class="invest-hero-product">
                 <a
-                  aria-label="Enlarge figure: PRIME-CAE engine assembly mesh"
-                  data-enlarge-figure=""
-                  href="assets/invest/engine-mesh.webp"
-                  ><img
-                    alt="PRIME-CAE engine assembly mesh"
-                    height="760"
+                  aria-label="Enlarge the PRIME-CAE engineering workspace"
+                  data-enlarge-figure
+                  href="assets/invest/prototype-workspace.webp"
+                >
+                  <img
+                    alt="PRIME-CAE application workspace showing a real engineering volume mesh and the native controls"
                     fetchpriority="high"
-                    src="assets/invest/engine-mesh.webp"
-                    width="944"
-                /></a>
+                    decoding="async"
+                    src="assets/invest/prototype-workspace.webp"
+                    width="2200"
+                    height="1229"
+                  />
+                </a>
                 <figcaption>
-                  Actual PRIME-CAE generated engine mesh<a
+                  <span>PRIME-CAE · Working engineering workspace</span
+                  ><a
                     class="invest-figure-hint"
-                    href="assets/invest/engine-mesh.webp"
-                    >Click to enlarge</a
+                    href="assets/invest/prototype-workspace.webp"
+                    >Enlarge workspace</a
                   >
                 </figcaption>
               </figure>
@@ -226,16 +227,18 @@
               <dd>Internally accepted capability entries</dd>
             </div>
             <div>
-              <dt>3.84×</dt>
-              <dd>Speedup in one selected matched solver case</dd>
+              <dt>2.56M</dt>
+              <dd>Cells in one recorded CFD mesh</dd>
             </div>
           </dl>
         </div>
       </div>
       <nav class="invest-section-nav" aria-label="Investor overview sections">
         <div class="invest-wrap">
-          <a href="#product">Product</a>
           <a href="#evidence">Evidence</a>
+          <a href="#product">Product</a>
+          <a href="#engineering-economics">Engineering economics</a>
+          <a href="#benchmarks">Benchmarks</a>
           <a href="#commercial">Market &amp; strategy</a>
           <a href="#founder">Founder</a>
           <a href="#vision">Vision</a>
@@ -321,173 +324,41 @@
             </li>
           </ul>
         </aside>
-        <div class="invest-overview">
-          <section id="product" class="invest-chapter">
-            <p class="invest-label">01 / The engineering problem</p>
-            <h2>Every design change can restart the simulation cycle.</h2>
-            <p class="invest-section-lede">
-              Engineering teams spend time rebuilding models, moving between
-              tools, managing compute and checking the work again. Each repeat
-              adds cost and delays decisions, leaving less room to try a better
-              design.
-            </p>
-            <ol
-              class="invest-path"
-              aria-label="Typical engineering simulation cycle"
-            >
-              <li><b>Prepare</b><span>Rebuild or remesh</span></li>
-              <li><b>Configure</b><span>Recreate the study</span></li>
-              <li><b>Run</b><span>Allocate compute</span></li>
-              <li><b>Verify</b><span>Check and report</span></li>
-            </ol>
-            <p class="invest-pitch-thesis" id="pitch-thesis">
-              AXIOPHYS is building <b>PRIME-CAE</b> to overcome these
-              limitations through <span class="nowrap">AI-driven</span>
-              engineering and computational optimization,
-              <strong
-                >unlocking design possibilities and scientific discoveries
-                beyond the reach of today’s tools.</strong
-              >
-            </p>
-            <h3>Four optimization missions. One platform.</h3>
-            <dl class="invest-missions invest-deck-mission-grid">
+        <div class="invest-overview invest-editorial">
+          <section id="evidence" class="invest-chapter invest-evidence-lead">
+            <div class="invest-editorial-heading">
               <div>
-                <dt>
-                  <span class="invest-deck-index">01</span> Computational
-                  resource optimization
-                </dt>
-                <dd>
-                  Allocate cloud and customer computing resources
-                  intelligently.<strong
-                    >More useful work per compute dollar</strong
-                  >
-                </dd>
+                <p class="invest-label">Development evidence</p>
+                <h2>Built, not merely envisioned.</h2>
+              </div>
+              <p class="invest-section-lede">
+                The prototype already runs selected engineering workflows. The
+                next test is whether teams can use it to lower the cost of an
+                accepted study.
+              </p>
+            </div>
+            <dl class="invest-evidence-index">
+              <div>
+                <dt>62</dt>
+                <dd>Recorded UI demonstrations in November 2026</dd>
               </div>
               <div>
-                <dt>
-                  <span class="invest-deck-index">02</span> Engineering workflow
-                  optimization
-                </dt>
-                <dd>
-                  Reduce repetitive setup, execution and reporting with
-                  AI.<strong>More engineer time for decisions</strong>
-                </dd>
+                <dt>114</dt>
+                <dd>Internally accepted analysis capability entries</dd>
               </div>
               <div>
-                <dt>
-                  <span class="invest-deck-index">03</span> Numerical solver and
-                  Physics AI optimization
-                </dt>
-                <dd>
-                  Improve numerical efficiency and develop reliable,
-                  physics-based AI.<strong
-                    >More trusted results per dollar</strong
-                  >
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <span class="invest-deck-index">04</span> Engineering design
-                  and discovery optimization
-                </dt>
-                <dd>
-                  Explore more alternatives and identify better designs.<strong
-                    >More opportunities to innovate</strong
-                  >
-                </dd>
+                <dt>2,561,088</dt>
+                <dd>Cells in a recorded CFD mesh preparation workflow</dd>
               </div>
             </dl>
-            <p class="invest-keyline">
-              <strong>The first measure of customer value:</strong> lower cost
-              per accepted structural study, at agreed accuracy and reliability.
-            </p>
-          </section>
-          <section id="evidence" class="invest-chapter">
-            <p class="invest-label">02 / Demonstrated execution</p>
-            <h2>
-              From an August 2026 start to a working engineering platform.
-            </h2>
-            <p class="invest-section-lede">
-              Recorded engineering workflows, internal verification and selected
-              benchmarks make up the evidence. Commercial qualification and
-              customer validation are still ahead.
-            </p>
-            <div class="invest-proof-grid">
-              <article>
-                <h3>Modeling &amp; simulation</h3>
-                <p>
-                  Recorded meshes include 2,561,088 CFD cells and 736,920
-                  structural elements. PRIME-LAB ran a recorded cloud simulation
-                  on AWS.
-                </p>
-                <button
-                  data-open-demo="cfd-mesh"
-                  aria-haspopup="dialog"
-                  type="button"
-                >
-                  Explore the meshes
-                </button>
-              </article>
-              <article>
-                <h3>Supervised AI execution</h3>
-                <p>
-                  PRIME-COPILOT generated a 580,305-element mesh in a recorded
-                  example. A supervised workflow took 83.6 seconds; no human
-                  time comparison is claimed.
-                </p>
-                <button
-                  data-open-demo="prime-copilot"
-                  aria-haspopup="dialog"
-                  type="button"
-                >
-                  Watch PRIME-COPILOT
-                </button>
-              </article>
-              <article>
-                <h3>Computational efficiency</h3>
-                <p>
-                  3.84× faster in one selected matched solver case; 80.3% lower
-                  memory in a separate selected case. Neither figure is a
-                  general performance claim.
-                </p>
-                <button
-                  data-open-demo="cloud-simulation"
-                  aria-haspopup="dialog"
-                  type="button"
-                >
-                  Inspect the benchmarks
-                </button>
-              </article>
-              <article>
-                <h3>Physics-guided exploration</h3>
-                <p>
-                  Historical pylon test: 0.879 ms median warm CPU inference for
-                  20 frequencies and approximately 4.09% stored mean frequency
-                  error across 500 held-out designs in the earlier family.
-                </p>
-                <button
-                  data-open-demo="pylon-modes"
-                  aria-haspopup="dialog"
-                  type="button"
-                >
-                  Open the pylon modes
-                </button>
-              </article>
-            </div>
             <details class="invest-evidence-details">
-              <summary>Supporting evidence and scope</summary>
+              <summary>Development scope</summary>
               <p>
-                The founder reports approximately 1.4 million lines of code, including tests, and an August 2026 development start.
-                Code volume is context for effort and is not evidence of
-                software quality. The 62 recordings and 114 capability entries
-                reflect internal development and acceptance, not independent
-                verification.
-              </p>
-              <p>
-                Approximately 40,000 design realizations were reported across
-                pylon development campaigns. That count is separate from the
-                earlier held-out inference benchmark and the saved modal
-                visualization.
+                The founder reports an August 2026 development start and
+                approximately 1.4 million lines of code, including tests. The
+                activity counts describe development scope and internal
+                acceptance. Commercial qualification and customer validation are
+                planned.
               </p>
               <button
                 data-open-demo="verification"
@@ -498,132 +369,411 @@
               </button>
             </details>
           </section>
-          <section id="commercial" class="invest-chapter">
-            <p class="invest-label">03 / Commercial opportunity</p>
-            <h2>Start with repeatable structural studies.</h2>
+
+          <section id="product" class="invest-chapter invest-product-showcase">
+            <p class="invest-label">Flagship platform</p>
+            <h2>Follow a study from model to result.</h2>
             <p class="invest-section-lede">
-              The first evaluation will test whether engineering teams can spend
-              less per accepted study while preserving agreed accuracy,
-              verification and reliability criteria.
+              PRIME-CAE connects engineering work that often lives across
+              separate tools. The software is in active development.
             </p>
-            <div class="invest-market-ledger">
+            <figure class="invest-showcase-feature">
+              <a
+                data-enlarge-figure
+                href="assets/invest/cloud-displacement.webp"
+                aria-label="Enlarge PRIME-CAE structural displacement result"
+              >
+                <img
+                  src="assets/invest/cloud-displacement.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="3840"
+                  height="2160"
+                  alt="PRIME-CAE workspace showing displacement contours for the structural clevis computed on AWS"
+                />
+              </a>
+              <figcaption>
+                <span
+                  ><b>Cloud-computed structural result.</b> A recorded clevis
+                  case links a prepared model to a Code_Aster solve and a result
+                  that engineers can inspect in PRIME-CAE.</span
+                ><a
+                  class="invest-figure-hint"
+                  href="assets/invest/cloud-displacement.webp"
+                  >Enlarge result</a
+                >
+              </figcaption>
+            </figure>
+            <div
+              class="invest-showcase-links"
+              aria-label="Selected technical demonstrations"
+            >
+              <button
+                data-open-demo="platform"
+                aria-haspopup="dialog"
+                type="button"
+              >
+                <span>Model preparation</span
+                ><small>Geometry and simulation workspace</small>
+              </button>
+              <button
+                data-open-demo="cfd-mesh"
+                aria-haspopup="dialog"
+                type="button"
+              >
+                <span>Advanced meshing</span
+                ><small>Structural parts and CFD domains</small>
+              </button>
+              <button
+                data-open-demo="prime-copilot"
+                aria-haspopup="dialog"
+                type="button"
+              >
+                <span>Supervised execution</span
+                ><small>Recorded PRIME-COPILOT workflow</small>
+              </button>
+              <button
+                data-open-demo="pylon-modes"
+                aria-haspopup="dialog"
+                type="button"
+              >
+                <span>Physics-guided exploration</span
+                ><small
+                  >Saved pylon modes and historical prediction results</small
+                >
+              </button>
+            </div>
+          </section>
+
+          <section id="engineering-economics" class="invest-chapter">
+            <p class="invest-label">The economic problem</p>
+            <h2>Engineering intelligence is fragmented.</h2>
+            <p class="invest-section-lede">
+              A design change can send a team back through model preparation,
+              solver setup, compute scheduling and verification. Manual handoffs
+              absorb engineer time and make it harder to test another design.
+            </p>
+            <div
+              class="invest-workflow-comparison"
+              aria-label="Illustrative comparison of engineering workflows"
+            >
               <div>
-                <span>Global CAE market · 2026 estimate</span
-                ><strong>$14.2B</strong>
+                <h3>A workflow split across tools</h3>
+                <ol>
+                  <li>Rebuild the model</li>
+                  <li>Configure and run</li>
+                  <li>Move results</li>
+                  <li>Verify and decide</li>
+                </ol>
+                <p>
+                  Teams often repeat setup and assemble the evidence for each
+                  new iteration.
+                </p>
               </div>
               <div>
-                <span>Global CAE market · 2033 forecast</span
-                ><strong>$32.9B</strong>
-              </div>
-              <div>
-                <span>Estimated annual growth · 2026–33</span
-                ><strong>12.8%</strong>
+                <h3>The PRIME-CAE approach</h3>
+                <ol>
+                  <li>Model</li>
+                  <li>Simulate</li>
+                  <li>Learn</li>
+                  <li>Decide</li>
+                </ol>
+                <p>
+                  Connect the steps through a shared workflow with engineer
+                  review.
+                </p>
               </div>
             </div>
-            <p class="invest-note">
-              Broad industry estimates from
-              <a
-                href="https://www.grandviewresearch.com/industry-analysis/computer-aided-engineering-cae-market"
-                >Grand View Research</a
-              >. Elastic computing and emerging engineering AI make it practical
-              to test how much work can be automated under engineering
-              supervision. The initial serviceable segment is recurring
-              structural simulation and associated engineering workflows. The
-              near-term obtainable market is the set of accounts AXIOPHYS can
-              reach directly and qualify through pilots. Neither is sized yet.
-            </p>
-            <p class="invest-note">
-              Category investment signals:
-              <a
-                href="https://www.physicsx.ai/resources/physicsx-announces-300m-series-c-to-accelerate-physics-ai-for-industrial-engineering"
-                >PhysicsX announced a <b class="nowrap">$300M</b> Series C</a
+            <p class="invest-pitch-thesis" id="pitch-thesis">
+              AXIOPHYS is building <b>PRIME-CAE</b> to overcome these
+              limitations through <span class="nowrap">AI-driven</span>
+              engineering and computational optimization,
+              <strong
+                >unlocking design possibilities and scientific discoveries
+                beyond the reach of today’s tools.</strong
               >
-              and
-              <a
-                href="https://www.navier.ai/articles/2024-12-15-navier-raises-5-6m-seed-funding"
-                >Navier AI announced a <b class="nowrap">$5.6M</b> seed round</a
-              >. These are category signals, not valuation comparisons or
-              forecasts for AXIOPHYS.
             </p>
-            <h3>How we intend to win the first customers</h3>
-            <p>
-              Start with aerospace suppliers, advanced manufacturers,
-              engineering consultancies and industrial teams running repeat
-              structural studies. The first buyers are engineering directors,
-              simulation leads and CAE managers. PRIME-CAE can initially
-              complement their existing tools.
+          </section>
+
+          <section id="missions" class="invest-chapter invest-mission-chapter">
+            <p class="invest-label">Four optimization missions</p>
+            <h2>One economic objective.</h2>
+            <p class="invest-section-lede">
+              Reduce the cost and time of an accepted engineering decision.
             </p>
-            <ol
-              class="invest-path invest-path--commercial"
-              aria-label="Proposed customer acquisition path"
-            >
-              <li>
-                <b>Discover</b
-                ><span
-                  >Founder-led demos, workflow interviews and a baseline
-                  study.</span
-                >
-              </li>
-              <li>
-                <b>Evaluate</b
-                ><span
-                  >Design partners and controlled trials against agreed
-                  criteria.</span
-                >
-              </li>
-              <li>
-                <b>Convert</b
-                ><span
-                  >Paid pilot opportunities, recurring contracts, then team
-                  expansion.</span
-                >
-              </li>
-            </ol>
-            <p class="invest-note">
-              Proposed sequence. No customer, pilot or revenue is claimed. A
-              useful pilot measures engineer time, compute spend, rework and the
-              share of studies meeting acceptance criteria.
-            </p>
-            <h3>One platform. Multiple recurring revenue opportunities.</h3>
-            <dl class="invest-value-list">
+            <dl class="invest-mission-map">
               <div>
-                <dt>Platform subscriptions</dt>
+                <dt>Computational resources</dt>
                 <dd>
-                  Annual software licensing for individual engineers and teams.
+                  Choose where and how to run a study to target lower compute
+                  expense.
                 </dd>
               </div>
               <div>
-                <dt>Intelligent computing</dt>
-                <dd>Usage-based compute and cloud simulation.</dd>
-              </div>
-              <div>
-                <dt>Physics AI and automation</dt>
+                <dt>Engineering workflows</dt>
                 <dd>
-                  Specialized models and advanced engineering workflow
-                  automation.
+                  Reduce repetitive setup, execution, and reporting with
+                  supervised automation.
                 </dd>
               </div>
               <div>
-                <dt>Enterprise solutions</dt>
+                <dt>Numerics and physics AI</dt>
                 <dd>
-                  Private deployments, integrations, governance and support.
+                  Improve numerical efficiency and research faster predictions
+                  with agreed accuracy checks.
+                </dd>
+              </div>
+              <div>
+                <dt>Engineering design</dt>
+                <dd>
+                  Evaluate more alternatives against cost, performance and
+                  reliability constraints.
                 </dd>
               </div>
             </dl>
             <p class="invest-note">
-              These are proposed revenue streams. Packaging and willingness to
-              pay will be tested with customers.
+              The first commercial target is a lower cost per accepted
+              structural study at agreed accuracy and reliability.
             </p>
+          </section>
+
+          <section id="architecture" class="invest-chapter invest-architecture">
+            <div class="invest-editorial-heading">
+              <div>
+                <p class="invest-label">Technical differentiation</p>
+                <h2>Beyond prediction. Toward engineering intelligence.</h2>
+              </div>
+              <p class="invest-section-lede">
+                A prediction becomes useful when it fits the study, survives
+                verification and helps an engineer decide what to do next.
+              </p>
+            </div>
+            <div class="invest-architecture-layout">
+              <dl
+                class="invest-layer-stack"
+                aria-label="Conceptual platform architecture"
+              >
+                <div>
+                  <dt>Engineering applications</dt>
+                  <dd>Model preparation, results and design-study decisions</dd>
+                </div>
+                <div>
+                  <dt>Workflow orchestration</dt>
+                  <dd>Study execution, evidence and engineer approvals</dd>
+                </div>
+                <div>
+                  <dt>Physics</dt>
+                  <dd>Numerical simulation and physics-embedded models</dd>
+                </div>
+                <div>
+                  <dt>Computing</dt>
+                  <dd>Select resources, run jobs and record results</dd>
+                </div>
+              </dl>
+              <div class="invest-architecture-note">
+                <h3>Where defensibility could develop</h3>
+                <p>
+                  Bringing the layers together could build reusable workflow and
+                  verification knowledge. AXIOPHYS is developing the
+                  orchestration and investigating physics-embedded models
+                  alongside standard numerical tools.
+                </p>
+                <p class="invest-note">
+                  Conceptual architecture. Demonstrated components and future
+                  integration are documented separately.
+                </p>
+                <a href="https://arxiv.org/abs/2611.07059"
+                  >Read the physics-embedded AI preprint</a
+                >
+              </div>
+            </div>
+          </section>
+
+          <section id="benchmarks" class="invest-chapter">
+            <div class="invest-editorial-heading">
+              <div>
+                <p class="invest-label">Measured performance</p>
+                <h2>Faster solves. Less memory.</h2>
+              </div>
+              <p class="invest-section-lede">
+                AXIOPHYS tested alternative solvers on the same structural
+                problems to see where PRIME-CAE could cut computation while
+                keeping results close to a direct-solve reference.
+              </p>
+            </div>
+            <div class="invest-benchmark-spread">
+              <article>
+                <p class="invest-label">Less time waiting for a solve</p>
+                <h3>Same structural problem, faster computation</h3>
+                <p class="invest-benchmark-value">3.84×</p>
+                <p>
+                  PETSc CG with GAMG took <strong>7.31 s</strong> versus
+                  <strong>28.03 s</strong> for the MUMPS direct baseline on the
+                  same 1.07-million-degree-of-freedom model.
+                </p>
+                <details class="invest-evidence-details">
+                  <summary>What was measured</summary>
+                  <p>
+                    Total time includes assembly, solver setup and the solve.
+                    Both configurations ran on AWS EC2 c7i.8xlarge with 16 MPI
+                    ranks. The iterative run met a true relative residual of
+                    10<sup>−8</sup>; its relative solution difference from the
+                    direct reference was about 1.0 × 10<sup>−9</sup>.
+                  </p>
+                </details>
+              </article>
+              <article>
+                <p class="invest-label">Less memory for a large study</p>
+                <h3>Same structural problem, smaller memory footprint</h3>
+                <p class="invest-benchmark-value">80.3%</p>
+                <p>
+                  Lower peak host memory with PETSc CG and hypre BoomerAMG:
+                  <strong>7.47 GB</strong> versus <strong>37.87 GB</strong> for
+                  MUMPS on a separate 2.81-million-degree-of-freedom model.
+                </p>
+                <details class="invest-evidence-details">
+                  <summary>What was measured</summary>
+                  <p>
+                    Memory is the sum of peak resident memory across the MPI
+                    ranks. Both runs used AWS EC2 c7i.8xlarge with 16 MPI ranks.
+                    The hypre run met a true relative residual of
+                    10<sup>−8</sup>, with a relative solution difference of
+                    about 1.7 × 10<sup>−10</sup> versus the direct reference.
+                  </p>
+                </details>
+              </article>
+            </div>
+            <p class="invest-note">
+              These are separate matched solver research tests on PRIME-CAE
+              engineering models. They inform solver selection and do not
+              measure full application speed or customer savings.
+            </p>
+            <details class="invest-evidence-details invest-benchmark-context">
+              <summary>PRIME-CAE verification and AI workflow evidence</summary>
+              <dl class="invest-value-list">
+                <div>
+                  <dt>Structural verification</dt>
+                  <dd>
+                    PRIME-CAE’s built-in solver returned 16,714 psi peak stress
+                    in one plate-with-a-hole test, within 0.15% of the 16,736
+                    psi analytical estimate. A refined run returned 17,100 psi,
+                    about 2.2% above that estimate. These results describe one
+                    load case.
+                  </dd>
+                </div>
+                <div>
+                  <dt>83.6-second supervised workflow</dt>
+                  <dd>
+                    A PRIME-COPILOT recording shows a structural workflow with
+                    engineer oversight. This is the duration of the
+                    demonstration. A separate recorded meshing task generated
+                    580,305 elements.
+                  </dd>
+                </div>
+                <div>
+                  <dt>0.879 ms for pylon frequency inference</dt>
+                  <dd>
+                    Median warm CPU inference for 20 frequencies. Stored mean
+                    frequency error was about 4.09% against finite-element
+                    references across 500 held-out designs in an earlier model
+                    family. Timing covers inference only.
+                  </dd>
+                </div>
+              </dl>
+              <div class="invest-source-links">
+                <button
+                  data-open-demo="cloud-simulation"
+                  aria-haspopup="dialog"
+                  type="button"
+                >
+                  Open the recorded simulation and solver benchmarks
+                </button>
+                <button
+                  data-open-demo="prime-copilot"
+                  aria-haspopup="dialog"
+                  type="button"
+                >
+                  Watch the supervised workflow
+                </button>
+                <button
+                  data-open-demo="pylon-modes"
+                  aria-haspopup="dialog"
+                  type="button"
+                >
+                  Explore the pylon results
+                </button>
+              </div>
+            </details>
+          </section>
+
+          <section id="commercial" class="invest-chapter">
+            <p class="invest-label">Market opportunity</p>
+            <h2>Start with repeatable structural studies.</h2>
+            <p class="invest-section-lede">
+              The initial focus is aerospace suppliers, advanced manufacturing,
+              computational engineering groups and engineering R&amp;D teams
+              with repeat structural work.
+            </p>
+            <dl class="invest-market-ledger">
+              <div>
+                <dt>Global CAE market · 2026 estimate</dt>
+                <dd>$14.2B</dd>
+              </div>
+              <div>
+                <dt>Global CAE market · 2033 forecast</dt>
+                <dd>$32.9B</dd>
+              </div>
+              <div>
+                <dt>Forecast annual growth · 2026–33</dt>
+                <dd>12.8%</dd>
+              </div>
+            </dl>
+            <p class="invest-note">
+              Broad CAE estimates from
+              <a
+                href="https://www.grandviewresearch.com/industry-analysis/computer-aided-engineering-cae-market"
+                >Grand View Research</a
+              >. AXIOPHYS has not sized its initial addressable segment.
+            </p>
+            <ol
+              class="invest-market-rings"
+              aria-label="Potential market expansion"
+            >
+              <li>
+                <b>Initial focus</b><span>Repeatable structural workflows</span>
+              </li>
+              <li>
+                <b>Adjacent applications</b
+                ><span>Other engineering teams and physical simulations</span>
+              </li>
+              <li>
+                <b>Longer-term directions</b
+                ><span>Civil systems, robotics and scientific computing</span>
+              </li>
+            </ol>
+            <details class="invest-evidence-details">
+              <summary>Category financing announcements</summary>
+              <p>
+                <a
+                  href="https://www.physicsx.ai/resources/physicsx-announces-300m-series-c-to-accelerate-physics-ai-for-industrial-engineering"
+                  >PhysicsX announced a $300M Series C</a
+                >
+                and
+                <a
+                  href="https://www.navier.ai/articles/2024-12-15-navier-raises-5-6m-seed-funding"
+                  >Navier AI announced a $5.6M seed round</a
+                >. These financings provide sector context.
+              </p>
+            </details>
             <details class="invest-evidence-details" id="competition">
               <summary>
                 Competitive landscape · six platforms and where they overlap
               </summary>
               <p>
-                Model preparation, simulation, compute orchestration, physics
-                AI, assisted execution, solver optimization, traceability,
-                design exploration and deployment are all relevant. The examples
-                below describe documented strengths; an omitted capability is
-                not a judgment that it is absent.
+                The landscape includes established engineering suites, cloud
+                simulation, Physics AI and compute orchestration. AXIOPHYS
+                proposes to compete on verified economics within a structural
+                workflow.
               </p>
               <dl class="invest-value-list">
                 <div>
@@ -692,8 +842,64 @@
               </p>
             </details>
           </section>
+
+          <section id="adoption" class="invest-chapter">
+            <p class="invest-label">Commercialization strategy</p>
+            <h2>From demonstrated technology to commercial adoption.</h2>
+            <div class="invest-adoption-grid">
+              <ol
+                class="invest-adoption-steps"
+                aria-label="Proposed commercialization sequence"
+              >
+                <li>
+                  <span>Demonstrated</span><b>Technical capabilities</b>
+                  <p>
+                    Recorded modeling, meshing, structural solves and supervised
+                    AI workflows.
+                  </p>
+                </li>
+                <li>
+                  <span>Planned</span><b>Controlled evaluations</b>
+                  <p>
+                    Run a repeatable structural case against the customer's
+                    existing workflow and agreed acceptance criteria.
+                  </p>
+                </li>
+                <li>
+                  <span>Targeted</span
+                  ><b>Design-partner engagement and paid pilots</b>
+                  <p>
+                    Measure engineer hours, compute expense, rework and the
+                    share of studies that pass review.
+                  </p>
+                </li>
+                <li>
+                  <span>Longer term</span
+                  ><b>Recurring deployment and expansion</b>
+                  <p>
+                    Expand to more workflows and engineering teams after
+                    validation.
+                  </p>
+                </li>
+              </ol>
+              <div class="invest-adoption-note">
+                <h3>Proposed business model</h3>
+                <ul>
+                  <li>Enterprise software licensing or subscriptions</li>
+                  <li>Usage-based computing where appropriate</li>
+                  <li>Specialized engineering modules</li>
+                  <li>Integration and private deployment</li>
+                </ul>
+                <p>
+                  AXIOPHYS plans to validate packaging and willingness to pay
+                  during customer evaluations.
+                </p>
+              </div>
+            </div>
+          </section>
+
           <section id="founder" class="invest-chapter">
-            <p class="invest-label">04 / Founder &amp; research</p>
+            <p class="invest-label">Founder &amp; research</p>
             <h2>Built by an engineer. Designed for engineers.</h2>
             <p class="invest-founder-name">
               Amir Nasrollahi, Ph.D. <span>Founder, President &amp; CEO</span>
@@ -711,7 +917,7 @@
                   Ph.D. in Civil and Environmental Engineering, University of
                   Pittsburgh, focused on structures; postdoctoral research at
                   <a
-                    href="https://engineering.pitt.edu/news/2020/staying-on-track/"
+                    href="https://sacl.stanford.edu/people/amir-nasrollahi"
                     >Pittsburgh and Stanford</a
                   >, with Aeronautics and Astronautics at Stanford.
                 </dd>
@@ -746,37 +952,89 @@
               </div>
             </dl>
           </section>
-          <section id="vision" class="invest-chapter">
-            <p class="invest-label">05 / Long-term vision</p>
-            <h2>One engineering foundation, with room to expand.</h2>
-            <p>
-              PRIME-CAE is the commercialization priority. PRIME-STRUCT,
-              PRIME-ROBOTICS and PRIME-SCIENCE are longer-term directions for
-              civil and structural engineering, robotics, and scientific
-              computing and discovery.
+          <section id="journey" class="invest-chapter">
+            <p class="invest-label">Development journey</p>
+            <h2>From first build to commercial validation.</h2>
+            <ol class="invest-journey">
+              <li>
+                <time datetime="2026-08">Aug 2026</time><b>Development began</b
+                ><span>Founder-led development of PRIME-CAE.</span>
+              </li>
+              <li>
+                <time datetime="2026-11">Nov 2026</time
+                ><b>Recorded engineering workflows</b
+                ><span
+                  >UI demonstrations, structural and CFD meshes, and internal
+                  capability acceptance.</span
+                >
+              </li>
+              <li>
+                <time datetime="2026-12">Dec 2026</time
+                ><b>Evidence documented</b
+                ><span
+                  >The engineering demonstrations and selected benchmark
+                  evidence were assembled for review.</span
+                >
+              </li>
+              <li>
+                <span class="invest-target-date">2027 target</span
+                ><b>Commercial validation</b
+                ><span
+                  >Controlled evaluations and opportunities for paid
+                  pilots.</span
+                >
+              </li>
+            </ol>
+          </section>
+
+          <section id="vision" class="invest-chapter invest-vision-feature">
+            <p class="invest-label">Long-term AXIOPHYS vision</p>
+            <h2>One foundation for physical and scientific intelligence.</h2>
+            <p class="invest-section-lede">
+              AXIOPHYS is building shared infrastructure for physics simulation,
+              scientific computing and AI. PRIME-CAE is the immediate
+              commercialization priority.
             </p>
+            <div class="invest-ecosystem">
+              <div>
+                <span>Flagship · Under development</span><b>PRIME-CAE</b>
+                <p>
+                  AI-native engineering simulation and workflow orchestration.
+                </p>
+              </div>
+              <dl>
+                <div>
+                  <dt>PRIME-STRUCT</dt>
+                  <dd>Future civil and structural engineering direction</dd>
+                </div>
+                <div>
+                  <dt>PRIME-ROBOTICS</dt>
+                  <dd>
+                    Future robotics and intelligent physical systems direction
+                  </dd>
+                </div>
+                <div>
+                  <dt>PRIME-SCIENCE</dt>
+                  <dd>
+                    Future scientific AI and computational discovery direction
+                  </dd>
+                </div>
+              </dl>
+            </div>
             <details class="invest-evidence-details">
-              <summary>PRIME-CAE roadmap and potential defensibility</summary>
+              <summary>Explore the PRIME-CAE module roadmap</summary>
               <p>
-                <strong>Demonstrated examples:</strong> PRIME-COPILOT supervised
-                workflows and PRIME-LIFE guided-wave research. The module
-                roadmap also includes PRIME-DESIGN, AI Factory, PRIME-WORKFLOW
-                and Simulation Team Centers. A demonstration is not a product
-                release.
-              </p>
-              <p>
-                Potential defensibility comes from integrated workflows,
-                numerical optimization, physics-embedded models, and accumulated
-                verification and workflow knowledge. Any proprietary datasets
-                and models depend on data rights, ownership and licensing. No
-                patent or exclusivity claim is made.
+                PRIME-COPILOT supervised workflows and PRIME-LIFE guided-wave
+                research have been demonstrated. The development roadmap
+                includes PRIME-DESIGN, AI Factory, PRIME-WORKFLOW and Simulation
+                Team Centers.
               </p>
               <button
                 data-open-demo="platform"
                 aria-haspopup="dialog"
                 type="button"
               >
-                Explore the platform roadmap
+                Open the platform demo
               </button>
             </details>
           </section>
@@ -1581,14 +1839,14 @@
           <article class="invest-deck-slide" data-deck-slide="11">
             <h3>Faster computation. Lower resource demand.</h3>
             <p class="invest-section-lede">
-              Selected internal matched benchmarks demonstrate gains in solver
-              efficiency.
+              Two matched research cases on PRIME-CAE structural models show
+              where solver selection reduced computation time or memory use.
             </p>
             <div class="invest-pair">
               <div class="invest-callout">
                 <strong class="invest-deck-number">3.84×</strong>
                 <h4>Computational speedup</h4>
-                <p>74% less computation time</p>
+                <p>7.31 s with PETSc CG + GAMG vs. 28.03 s with MUMPS</p>
                 <h5>Relative computation time</h5>
                 <dl class="invest-deck-bars">
                   <div>
@@ -1607,7 +1865,10 @@
               <div class="invest-callout">
                 <strong class="invest-deck-number">80.3%</strong>
                 <h4>Lower memory usage</h4>
-                <p>In a separate benchmark case</p>
+                <p>
+                  7.47 GB with PETSc CG + hypre BoomerAMG vs. 37.87 GB with
+                  MUMPS
+                </p>
                 <h5>Relative memory usage</h5>
                 <dl class="invest-deck-bars">
                   <div>
@@ -1632,8 +1893,13 @@
             <details class="invest-deck-notes">
               <summary>Technical notes</summary>
               <p>
-                Separate selected cases. 3.84x computational speedup and 80.3%
-                memory reduction are not simultaneous or universal outcomes.
+                Each solver is compared with MUMPS on the same model in its own
+                case. The timing case used 1.07 million degrees of freedom and
+                includes assembly, setup and solve. The memory case used 2.81
+                million degrees of freedom and sums peak resident host memory
+                across MPI ranks. Both cases ran on AWS EC2 c7i.8xlarge with 16
+                MPI ranks. These were solver research benchmarks. The cloud
+                workflow above is a separate end-to-end demonstration.
               </p>
             </details>
           </article>
@@ -1748,7 +2014,8 @@
             </p>
             <div class="invest-deck-media">
               <p class="invest-viewer-hint" id="invest-pylon-hint">
-                Select a mode, drag to rotate the model, and use the layer controls to inspect the pylon connections.
+                Select a mode, drag to rotate the model, and use the layer
+                controls to inspect the pylon connections.
               </p>
               <figure class="invest-mode-viewer">
                 <iframe
@@ -1758,7 +2025,9 @@
                   title="PRIME-CAE engine-pylon modal results"
                 ></iframe>
                 <figcaption>
-                  Saved PRIME-CAE results for the T2 pylon, including its support links, rigid ties, attachment points, frames and channels. Mode shapes use an illustrative displacement scale.
+                  Saved PRIME-CAE results for the T2 pylon, including its
+                  support links, rigid ties, attachment points, frames and
+                  channels. Mode shapes use an illustrative displacement scale.
                 </figcaption>
               </figure>
             </div>
