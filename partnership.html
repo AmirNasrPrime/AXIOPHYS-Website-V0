@@ -55,7 +55,7 @@
     <link href="css/axiophys.css?v=svg-brand-v2-10" rel="stylesheet" />
     <link href="css/site-fixes.css?v=4" rel="stylesheet" />
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
-    <link href="css/partnership.css?v=editorial-1" rel="stylesheet" />
+    <link href="css/partnership.css?v=required-labels" rel="stylesheet" />
   </head>
   <body class="part-page" data-page-contents="">
     <a class="part-skip" href="#part-main">Skip to content</a>
@@ -2147,14 +2147,14 @@
           <input name="subject" type="hidden" value="Partnership inquiry" />
           <div class="part-form-fields">
             <label
-              >Full name<input
+              ><span>Full name <span class="contact-form__required">(required)</span></span><input
                 autocomplete="name"
                 maxlength="120"
                 name="name"
                 required=""
             /></label>
             <label
-              >Professional email<input
+              ><span>Professional email <span class="contact-form__required">(required)</span></span><input
                 autocomplete="email"
                 maxlength="254"
                 name="email"
@@ -2162,14 +2162,14 @@
                 type="email"
             /></label>
             <label
-              >Organization<input
+              ><span>Organization <span class="contact-form__required">(required)</span></span><input
                 autocomplete="organization"
                 maxlength="120"
                 name="organization"
                 required=""
             /></label>
             <label
-              >Organization type<select name="organization_type" required="">
+              ><span>Organization type <span class="contact-form__required">(required)</span></span><select name="organization_type" required="">
                 <option value="">Select a type</option>
                 <option>Industrial company</option>
                 <option>University</option>
@@ -2268,7 +2268,7 @@
             </fieldset>
           </details>
           <label
-            >Brief project description<textarea
+            ><span>Brief project description <span class="contact-form__required">(required)</span></span><textarea
               maxlength="3500"
               minlength="10"
               name="message"

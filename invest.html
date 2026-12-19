@@ -68,7 +68,7 @@
     <link href="css/axiophys.css?v=svg-brand-v2-10" rel="stylesheet" />
     <link href="css/site-fixes.css?v=4" rel="stylesheet" />
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
-    <link href="css/partnership.css?v=investor-inquiry" rel="stylesheet" />
+    <link href="css/partnership.css?v=required-labels" rel="stylesheet" />
     <link href="css/invest.css?v=investor-note-contrast" rel="stylesheet" />
     <link href="css/invest-editorial.css?v=founder-restored" rel="stylesheet" />
   </head>
@@ -1080,14 +1080,14 @@
               <input name="subject" type="hidden" value="Investor inquiry" />
               <div class="part-form-fields">
                 <label
-                  >Full name<input
+                  ><span>Full name <span class="contact-form__required">(required)</span></span><input
                     autocomplete="name"
                     maxlength="120"
                     name="name"
                     required=""
                 /></label>
                 <label
-                  >Professional email<input
+                  ><span>Professional email <span class="contact-form__required">(required)</span></span><input
                     autocomplete="email"
                     maxlength="254"
                     name="email"
@@ -1101,7 +1101,7 @@
                     name="organization"
                 /></label>
                 <label
-                  >Investor type<select name="organization_type" required="">
+                  ><span>Investor type <span class="contact-form__required">(required)</span></span><select name="organization_type" required="">
                     <option value="">Select a type</option>
                     <option>Venture capital</option>
                     <option>Corporate or strategic investor</option>
@@ -1131,7 +1131,7 @@
                 </fieldset>
               </details>
               <label
-                >Brief inquiry<textarea
+                ><span>Brief inquiry <span class="contact-form__required">(required)</span></span><textarea
                   maxlength="3500"
                   minlength="10"
                   name="message"
