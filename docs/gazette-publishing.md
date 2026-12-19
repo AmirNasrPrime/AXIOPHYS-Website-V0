@@ -2,6 +2,12 @@
 
 Research is served from `research.html`. Demo, Papers and PRIME-CAE Manuals are distinct categories selected by URL fragments (`#demo`, `#papers`, `#manuals`). Existing demonstrations remain at their original asset and article URLs.
 
+## Publish a new entry
+
+- Add each new publication as the first item in the Demo section, immediately below its section introduction. Keep previous Demo entries below it in reverse publication order. A formal paper can also be listed in Papers.
+- Put the approved PRIME-CAE wordmark at the top left of every publication plot, including responsive, thumbnail, and PDF figure variants. Use the official color wordmark on light plots and the matching white wordmark on dark plots.
+- Give the entry a permanent article URL, include it in the sitemap, and verify the live Demo listing after release. Keep public wording and graphics within the approved disclosure scope.
+
 ## Add a paper
 
 1. Obtain approval for public release and confirm authors, affiliations, date, abstract, results, references, and PDF rights.
