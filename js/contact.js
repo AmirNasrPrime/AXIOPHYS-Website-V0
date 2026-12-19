@@ -3,6 +3,9 @@
   const inquiry = new URLSearchParams(location.search).get('inquiry');
 
   for (const form of document.querySelectorAll('[data-contact-form]')) {
+    // Authorized investor pages may also load this script through their template.
+    if (form.hasAttribute('data-contact-ready')) continue;
+    form.setAttribute('data-contact-ready', '');
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('[role="status"]');
     const inquiryField = form.elements.namedItem('inquiry');
@@ -12,18 +15,20 @@
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (button.disabled || !form.reportValidity()) return;
 
       const fields = new FormData(form);
       const payload = Object.fromEntries(fields.entries());
       const partnership = form.hasAttribute('data-partnership-form');
-      const buttonLabel = partnership ? 'Send partnership inquiry' : 'Send message';
-      if (partnership) {
+      const investor = form.hasAttribute('data-investor-form');
+      const buttonContent = [...button.childNodes];
+      if (investor) payload.organization = String(payload.organization || '').trim() || 'Independent';
+      if (partnership || investor) {
         const interests = fields.getAll('interest');
         const description = String(fields.get('message') || '').trim();
         payload.message = [
-          'Organization type: ' + fields.get('organization_type'),
-          'Collaboration interests: ' + (interests.length ? interests.join(', ') : 'Open to discussion'),
+          (investor ? 'Investor type: ' : 'Organization type: ') + fields.get('organization_type'),
+          (investor ? 'Investment interests: ' : 'Collaboration interests: ') + (interests.length ? interests.join(', ') : 'Open to discussion'),
           'Introductory meeting requested: ' + (fields.get('meeting') === 'yes' ? 'Yes' : 'No'),
           '',
           description,
@@ -52,7 +57,7 @@
         status.classList.add('contact-form__status--error');
       } finally {
         button.disabled = false;
-        button.textContent = buttonLabel;
+        button.replaceChildren(...buttonContent);
       }
     });
   }

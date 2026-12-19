@@ -1008,3 +1008,36 @@
 @media (prefers-reduced-motion: reduce) {
   html:has(.invest-page) { scroll-behavior: auto; }
 }
+
+/* Investor inquiry uses the same form components as Partnership. */
+.invest-contact-section .part-form {
+  margin-top: 18px;
+  color: var(--part-text);
+}
+.invest-contact-section .part-form .part-note {
+  color: #aebfcc;
+  font-size: 0.84rem;
+}
+.invest-contact-section .part-form .part-inline {
+  color: var(--part-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.invest-contact-section .part-form .part-button:hover {
+  background: #c9edff;
+}
+.invest-contact-section .part-form .part-status:not(:empty) {
+  margin-top: 8px;
+  color: var(--part-blue);
+}
+.invest-contact-section .part-form .contact-form__status--error:not(:empty) {
+  color: #ffd1c9;
+}
+
+.invest-contact-section .part-status:empty {
+  margin: 0;
+}
+.invest-contact-section .part-form :is(input, select, textarea, summary, button, a):focus-visible {
+  outline: 2px solid var(--part-blue);
+  outline-offset: 4px;
+}

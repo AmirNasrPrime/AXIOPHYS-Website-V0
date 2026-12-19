@@ -68,7 +68,8 @@
     <link href="css/axiophys.css?v=svg-brand-v2-10" rel="stylesheet" />
     <link href="css/site-fixes.css?v=4" rel="stylesheet" />
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
-    <link href="css/invest.css?v=thesis-callout" rel="stylesheet" />
+    <link href="css/partnership.css?v=investor-inquiry" rel="stylesheet" />
+    <link href="css/invest.css?v=investor-inquiry" rel="stylesheet" />
     <link href="css/invest-editorial.css?v=founder-restored" rel="stylesheet" />
   </head>
   <body class="invest-page" data-page-contents="">
@@ -1065,17 +1066,114 @@
             aria-labelledby="investor-contact-title"
           >
             <!-- CONTACT_START -->
-            <div class="invest-contact">
-              <div>
-                <h2 id="investor-contact-title">Contact AXIOPHYS</h2>
-                <p>Discuss PRIME-CAE or request a product demonstration.</p>
+            <h2 id="investor-contact-title">Contact AXIOPHYS</h2>
+            <p>Discuss PRIME-CAE or request a product demonstration.</p>
+            <form
+              action="contact.html?inquiry=corporate"
+              aria-describedby="invest-privacy"
+              class="part-form"
+              data-contact-form=""
+              data-investor-form=""
+              method="post"
+            >
+              <input name="inquiry" type="hidden" value="corporate" />
+              <input name="subject" type="hidden" value="Investor inquiry" />
+              <div class="part-form-fields">
+                <label
+                  >Full name<input
+                    autocomplete="name"
+                    maxlength="120"
+                    name="name"
+                    required=""
+                /></label>
+                <label
+                  >Professional email<input
+                    autocomplete="email"
+                    maxlength="254"
+                    name="email"
+                    required=""
+                    type="email"
+                /></label>
+                <label
+                  >Organization (optional)<input
+                    autocomplete="organization"
+                    maxlength="120"
+                    name="organization"
+                /></label>
+                <label
+                  >Investor type<select name="organization_type" required="">
+                    <option value="">Select a type</option>
+                    <option>Venture capital</option>
+                    <option>Corporate or strategic investor</option>
+                    <option>Family office</option>
+                    <option>Angel or individual investor</option>
+                    <option>Other</option>
+                  </select></label
+                >
               </div>
-              <a class="invest-button" href="contact.html?inquiry=corporate"
-                target="_blank"
-                rel="noopener"
-                >Corporate contact</a
+              <details class="part-interest-details">
+                <summary>
+                  Investment interests
+                  <span>(optional)</span>
+                </summary>
+                <fieldset>
+                  <legend class="part-visually-hidden">
+                    Investment interests <span>Choose any that apply</span>
+                  </legend>
+                  <div class="part-form-interests">
+                    <label><input name="interest" type="checkbox" value="Company and investment overview" />
+                      <span>Company and investment overview</span></label>
+                    <label><input name="interest" type="checkbox" value="Product demonstration" />
+                      <span>Product demonstration</span></label>
+                    <label><input name="interest" type="checkbox" value="Technical diligence" />
+                      <span>Technical diligence</span></label>
+                  </div>
+                </fieldset>
+              </details>
+              <label
+                >Brief inquiry<textarea
+                  maxlength="3500"
+                  minlength="10"
+                  name="message"
+                  placeholder="What would you like to discuss with AXIOPHYS?"
+                  required=""
+                  rows="4"
+                ></textarea>
+              </label>
+              <label class="part-check"
+                ><input name="meeting" type="checkbox" value="yes" /> Request an
+                introductory meeting</label
               >
-            </div>
+              <div aria-hidden="true" class="contact-form__trap">
+                <label
+                  >Leave this field empty<input
+                    autocomplete="off"
+                    name="website"
+                    tabindex="-1"
+                /></label>
+              </div>
+              <p class="part-note" id="invest-privacy">
+                AXIOPHYS uses these details to respond to your inquiry. Please share
+                a non-confidential summary and keep sensitive, proprietary,
+                classified or export-controlled material out of this form.
+              </p>
+              <div class="part-actions">
+                <button class="part-button" type="submit">
+                  Send investor inquiry <span aria-hidden="true">↗</span></button
+                ><a class="part-inline" href="contact.html?inquiry=corporate"
+                  >Corporate contact ↗</a
+                >
+              </div>
+              <p aria-live="polite" class="part-status" role="status"></p>
+              <noscript
+                ><p>
+                  <a class="part-inline" href="contact.html?inquiry=corporate"
+                    >Use the corporate contact page</a
+                  >
+                  to continue with your normal contact method.
+                </p></noscript
+              >
+            </form>
             <!-- CONTACT_END -->
           </section>
           <details class="invest-evidence-details" id="sources">
@@ -2363,6 +2461,7 @@
       </div>
     </footer>
     <script src="js/site-page.js?v=invest-scroll" type="module"></script>
+    <script defer src="js/contact.js?v=investor-inquiry"></script>
     <script defer src="js/dispersion-frame.js?v=invest"></script>
     <script defer="" src="js/invest.js?v=thesis-callout"></script>
   </body>
