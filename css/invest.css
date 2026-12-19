@@ -713,6 +713,11 @@
 }
 .invest-contact-section {
   margin-top: 28px;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--invest-line);
+  border-radius: 8px;
+  background: var(--invest-tint);
+  color: var(--invest-ink);
   scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 20px);
 }
 .invest-contact-section h2 {
@@ -1011,7 +1016,7 @@
 
 /* Investor inquiry uses the same form components as Partnership. */
 .invest-contact-section .part-form {
-  --part-panel: var(--invest-tint);
+  --part-panel: #fff;
   --part-line: var(--invest-line);
   --part-text: var(--invest-ink);
   --part-muted: var(--invest-copy);
