@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  src: url("UnifrakturMaguntia-gazette.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.gazette-paper-masthead {
+  --masthead-ink: #122a44;
+  --masthead-divider: #a9bdcd;
+  --masthead-rule: #cbdae5;
+  --masthead-accent: #147ba8;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.1vw, 29px);
+  box-sizing: border-box;
+  width: 100%;
+  padding-block: 0 clamp(10px, 1.4vw, 19px);
+  color: var(--masthead-ink);
+  background:
+    linear-gradient(90deg, var(--masthead-accent) 0 48px, var(--masthead-rule) 48px)
+    left bottom / 100% 1px no-repeat;
+}
+
+.gazette-paper-masthead--dark {
+  --masthead-ink: #f0f7ff;
+  --masthead-divider: #517088;
+  --masthead-rule: #304a60;
+  --masthead-accent: #76d9ff;
+}
+
+.gazette-paper-masthead__company {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 15vw, 175px);
+}
+
+.gazette-paper-masthead__company img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gazette-paper-masthead__wordmark {
+  display: block;
+  border-inline-start: 1px solid var(--masthead-divider);
+  padding-inline-start: clamp(10px, 2.1vw, 29px);
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(26px, 6.8vw, 48px)/1.14 "UnifrakturMaguntia", "Old English Text MT", serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.gazette-paper-masthead a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 360px) {
+  .gazette-paper-masthead { gap: 8px; }
+  .gazette-paper-masthead__company { width: 70px; }
+  .gazette-paper-masthead__wordmark { padding-inline-start: 8px; font-size: 21px; }
+}

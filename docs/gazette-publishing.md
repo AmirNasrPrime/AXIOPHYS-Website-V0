@@ -8,6 +8,12 @@ Research is served from `research.html`. Demo, Papers and PRIME-CAE Manuals are 
 - Put the approved PRIME-CAE wordmark at the top left of every publication plot, including responsive, thumbnail, and PDF figure variants. Use the official color wordmark on light plots and the matching white wordmark on dark plots.
 - Give the entry a permanent article URL, include it in the sitemap, and verify the live Demo listing after release. Keep public wording and graphics within the approved disclosure scope.
 
+## Publication masthead
+
+- Use both the official AXIOPHYS logo and the **Science Gazette** wordmark at the top of each public paper or demonstration. Apply the masthead to the article page and to its downloadable PDF, including revised editions of existing publications.
+- Set **Science Gazette** in **UnifrakturMaguntia**, the face used on the [Research page](https://axiophys.com/research.html). Use the official light- or dark-background AXIOPHYS asset and the shared `assets/gazette/brand/paper-masthead.css` on the article page.
+- Check the masthead on mobile and desktop and review the printed pages for legible marks, intact spacing, and searchable article text.
+
 ## Add a paper
 
 1. Obtain approval for public release and confirm authors, affiliations, date, abstract, results, references, and PDF rights.
