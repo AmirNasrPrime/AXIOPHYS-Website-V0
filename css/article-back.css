@@ -1,0 +1,36 @@
+/* The floating link sits in a dedicated rail outside the reading area. */
+body:has(> .article-back) {
+  --article-back-size: 44px;
+  --article-back-inset: calc(env(safe-area-inset-left, 0px) + 6px);
+  --article-back-rail: calc(var(--article-back-inset) + var(--article-back-size) + 6px);
+}
+
+body:has(> .article-back) > :is(main, footer) {
+  padding-left: var(--article-back-rail);
+}
+
+.article-back {
+  position: fixed;
+  left: var(--article-back-inset);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: var(--article-back-size);
+  height: var(--article-back-size);
+  border: 1px solid #376086;
+  border-radius: 50%;
+  background: #12325b;
+  color: #fff;
+  font: 600 1.35rem/1 var(--font-sans);
+  text-decoration: none;
+}
+
+.article-back:hover {
+  background: #1b538b;
+}
+
+.article-back:focus-visible {
+  outline: 2px solid #368ad1;
+  outline-offset: 3px;
+}
