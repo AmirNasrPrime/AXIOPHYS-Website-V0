@@ -1,4 +1,5 @@
-.part-page {
+.part-page,
+.part-form {
   --part-bg: #080e17;
   --part-band: #0b1521;
   --part-panel: #101c29;
@@ -7,6 +8,8 @@
   --part-muted: #b9c8d5;
   --part-blue: #8bd8ff;
   --part-accent: #56bdf2;
+}
+.part-page {
   background: var(--part-bg);
   color: var(--part-text);
   font: 400 1rem/1.65 var(--font-text);

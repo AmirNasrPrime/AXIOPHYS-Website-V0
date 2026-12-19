@@ -1014,6 +1014,15 @@
   margin-top: 18px;
   color: var(--part-text);
 }
+[data-investor-form] :is(input:not([type="checkbox"]), select, textarea) {
+  background: #fff;
+  border-color: #8b9cad;
+  color: #142536;
+  color-scheme: light;
+}
+[data-investor-form] textarea::placeholder {
+  color: #526579;
+}
 .invest-contact-section .part-form .part-note {
   color: #aebfcc;
   font-size: 0.84rem;
@@ -1023,7 +1032,19 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.invest-contact-section .part-form .part-button:hover {
+.invest-contact-section button.part-button {
+  min-height: 48px;
+  padding-inline: 20px;
+  background: #8bd8ff;
+  border-color: #8bd8ff;
+  color: #071724;
+  text-decoration: none;
+}
+.invest-contact-section button.part-button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+.invest-contact-section button.part-button:hover:not(:disabled) {
   background: #c9edff;
 }
 .invest-contact-section .part-form .part-status:not(:empty) {
