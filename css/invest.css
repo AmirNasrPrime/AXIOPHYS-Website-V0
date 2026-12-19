@@ -1011,8 +1011,17 @@
 
 /* Investor inquiry uses the same form components as Partnership. */
 .invest-contact-section .part-form {
+  --part-panel: var(--invest-tint);
+  --part-line: var(--invest-line);
+  --part-text: var(--invest-ink);
+  --part-muted: var(--invest-copy);
+  --part-blue: var(--invest-accent);
   margin-top: 18px;
   color: var(--part-text);
+}
+.invest-contact-section .part-form-interests label:has(input:checked) {
+  background: #e4f2fc;
+  color: var(--invest-ink);
 }
 [data-investor-form] :is(input:not([type="checkbox"]), select, textarea) {
   background: #fff;
@@ -1026,7 +1035,7 @@
 .invest-contact-section .part-form .part-note {
   padding: 12px 14px;
   border-radius: 3px;
-  background: #f1f5fa;
+  background: #fff;
   color: #000;
   font-size: 0.84rem;
 }
@@ -1055,7 +1064,7 @@
   color: var(--part-blue);
 }
 .invest-contact-section .part-form .contact-form__status--error:not(:empty) {
-  color: #ffd1c9;
+  color: #9b1f23;
 }
 
 .invest-contact-section .part-status:empty {
