@@ -16,6 +16,22 @@
 
       const fields = new FormData(form);
       const payload = Object.fromEntries(fields.entries());
+      const partnership = form.hasAttribute('data-partnership-form');
+      const buttonLabel = partnership ? 'Send partnership inquiry' : 'Send message';
+      if (partnership) {
+        const interests = fields.getAll('interest');
+        const description = String(fields.get('message') || '').trim();
+        payload.message = [
+          'Organization type: ' + fields.get('organization_type'),
+          'Collaboration interests: ' + (interests.length ? interests.join(', ') : 'Open to discussion'),
+          'Introductory meeting requested: ' + (fields.get('meeting') === 'yes' ? 'Yes' : 'No'),
+          '',
+          description,
+        ].join('\n');
+        delete payload.organization_type;
+        delete payload.interest;
+        delete payload.meeting;
+      }
       button.disabled = true;
       button.textContent = 'Sending…';
       status.textContent = '';
@@ -36,7 +52,7 @@
         status.classList.add('contact-form__status--error');
       } finally {
         button.disabled = false;
-        button.textContent = 'Send message';
+        button.textContent = buttonLabel;
       }
     });
   }
