@@ -2,6 +2,10 @@
 
 Research is served from `research.html`. Demo, Papers and PRIME-CAE Manuals are distinct categories selected by URL fragments (`#demo`, `#papers`, `#manuals`). Existing demonstrations remain at their original asset and article URLs.
 
+## Start from the publication template
+
+Use the [reusable web and PDF template](gazette-template/README.md) for new publications. The article HTML is also the source for the downloadable PDF.
+
 ## Publish a new entry
 
 - Add each new publication as the first item in the Demo section, immediately below its section introduction. Keep previous Demo entries below it in reverse publication order. A formal paper can also be listed in Papers.

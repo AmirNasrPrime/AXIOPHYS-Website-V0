@@ -1,0 +1,81 @@
+@page {
+  size: letter;
+  margin: .8in .59in .56in;
+
+  @top-left {
+    content: "Science Gazette";
+    font: 400 19pt/1.1 "UnifrakturMaguntia", Georgia, serif;
+    color: #122a44;
+  }
+
+  @top-right {
+    content: "";
+    width: 1.39in;
+    background: url("../../assets/brand/AXIOPHYS-logo-on-light.svg") right center / 1.27in auto no-repeat;
+  }
+
+  @bottom-right {
+    content: counter(page);
+    font: 9pt Arial, sans-serif;
+    color: #3b617b;
+  }
+}
+
+@page :first {
+  margin: 0 0 .56in;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-right { padding-right: .59in; }
+}
+
+@media print {
+  html { background: #fff; }
+
+  body.whirl-page {
+    margin: 0;
+    background: #fff;
+    color: #15283a;
+    print-color-adjust: exact;
+  }
+
+  .whirl-page > :is(.nav, .menu, .foot),
+  .whirl-page :is(.article-back-rail, .article-media-hint, .article-media-dialog, .gazette-paper-download) {
+    display: none !important;
+  }
+
+  body.whirl-page > main { padding: 0; }
+
+  .whirl-page .shell {
+    width: auto;
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .whirl-page .gazette-paper-opening {
+    display: flex;
+    flex-direction: column;
+    min-height: 5.5in;
+    padding: .39in .59in .38in;
+    break-inside: avoid;
+  }
+
+  .gazette-paper-opening .gazette-paper-opening__masthead { margin: 0 0 .29in; }
+  .gazette-paper-opening .gazette-paper-opening__grid { flex: 1; align-content: center; gap: .30in; margin: 0; }
+  .gazette-paper-opening .gazette-paper-opening__title { max-width: none; font-size: 27.5pt; }
+  .gazette-paper-opening .gazette-paper-opening__meta { font-size: 8pt; }
+  .gazette-paper-opening .gazette-paper-opening__summary { margin-top: .16in; font-size: 10pt; }
+  .gazette-paper-opening .gazette-paper-opening__figure figcaption { font-size: 8pt; }
+  .gazette-paper-opening .gazette-paper-masthead { gap: .27in; padding: .13in .22in .15in; }
+  .gazette-paper-opening .gazette-paper-masthead__wordmark { font-size: 37pt; }
+  .gazette-paper-opening .gazette-paper-masthead__company img { width: 1.57in; }
+
+  .whirl-page .whirl-article { width: min(7.32in, 100%); }
+  .whirl-page .whirl-section { display: block; padding: .17in 0; }
+  .whirl-section .whirl-section__index { display: none; }
+  .whirl-section h2 { margin-bottom: .09in; font-size: 16pt; break-after: avoid; }
+  .whirl-section :is(p, li) { max-width: none; font: 10.5pt/1.46 Georgia, serif; }
+  .whirl-section p { margin-bottom: .09in; }
+  .whirl-section figure { margin: .12in 0; break-inside: avoid; }
+  .whirl-section figure img { max-height: 2.45in; object-fit: contain; }
+  .whirl-section table { break-inside: avoid; }
+}
