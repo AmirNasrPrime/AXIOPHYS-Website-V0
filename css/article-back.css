@@ -1,18 +1,29 @@
 /* The floating link sits in a dedicated rail outside the reading area. */
-body:has(> .article-back) {
+body:has(.article-back-rail) {
   --article-back-size: 44px;
   --article-back-inset: calc(env(safe-area-inset-left, 0px) + 6px);
   --article-back-rail: calc(var(--article-back-inset) + var(--article-back-size) + 6px);
 }
 
-body:has(> .article-back) > :is(main, footer) {
+body:has(.article-back-rail) > main {
+  position: relative;
   padding-left: var(--article-back-rail);
 }
 
+.article-back-rail {
+  position: absolute;
+  inset: 0 auto 0 var(--article-back-inset);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+  pointer-events: none;
+}
+
 .article-back {
-  position: fixed;
-  left: var(--article-back-inset);
+  position: sticky;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  pointer-events: auto;
   z-index: 20;
   display: grid;
   place-items: center;
