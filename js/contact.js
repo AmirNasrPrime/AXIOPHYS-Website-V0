@@ -1,9 +1,14 @@
 (() => {
   const endpoint = 'https://cezmcskxx2.execute-api.us-east-1.amazonaws.com/contact';
+  const inquiry = new URLSearchParams(location.search).get('inquiry');
 
   for (const form of document.querySelectorAll('[data-contact-form]')) {
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('[role="status"]');
+    const inquiryField = form.elements.namedItem('inquiry');
+    if (inquiry === 'corporate' && inquiryField && !inquiryField.value) {
+      inquiryField.value = inquiry;
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();

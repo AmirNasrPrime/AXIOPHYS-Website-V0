@@ -3,7 +3,7 @@
    ========================================================================== */
 import { $, $$, on, clamp, scrollToSection } from '../core/dom.js';
 
-export function initNav() {
+export function initNav({ autoHide = true, offsetAnchors = true } = {}) {
   const nav = $('#nav'), bar = $('#progressBar'), ind = $('#navInd');
   const links = $$('#navLinks .nav__a');
   const burger = $('#burger'), menu = $('#menu');
@@ -64,7 +64,7 @@ export function initNav() {
       // Ignore elastic scrolling past either end of the page.
       const sy = clamp(window.scrollY, 0, max);
       if (bar) bar.style.width = `${clamp(sy / Math.max(max, 1), 0, 1) * 100}%`;
-      if (sy === 0 || sy < previousY || menu?.classList.contains('open')) {
+      if (!autoHide || sy === 0 || sy < previousY || menu?.classList.contains('open')) {
         nav?.classList.remove('nav--hidden');
       } else if (sy > previousY) {
         nav?.classList.add('nav--hidden');
@@ -91,6 +91,7 @@ export function initNav() {
   onScroll();
 
   /* ------------------------------------------- offset anchor scrolling --- */
+  if (!offsetAnchors) return;
   on(document, 'click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.hasAttribute('data-open-access')) return;

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PRIME-CAE | Pylon Modes Demo</title>
+    <link rel="stylesheet" href="../../css/invest-pylon.css?v=connections-1" />
+    <script src="../../js/invest-pylon.js?v=connections-1" defer></script>
+  </head>
+  <body>
+    <header class="pylon-bar">
+      <div class="pylon-brand">
+        <img
+          src="../prime-cae-lockup-color.png"
+          alt="PRIME-CAE"
+          width="1584"
+          height="344"
+        />
+        <span>Modal analysis</span>
+      </div>
+      <div class="pylon-mode">
+        <label for="pylon-mode-select">Vibration mode</label>
+        <select id="pylon-mode-select" disabled>
+          <option>Mode 3 · 12.672 Hz</option>
+        </select>
+      </div>
+    </header>
+    <fieldset class="pylon-layers">
+      <legend class="pylon-sr-only">Pylon display layers</legend>
+      <label><input id="pylon-connections" type="checkbox" checked> Connections</label>
+      <label><input id="pylon-interior" type="checkbox" checked> Internal structure</label>
+    </fieldset>
+    <div class="pylon-viewport">
+      <canvas
+        tabindex="0"
+        aria-label="Pylon mode shape. Drag or use arrow keys to rotate. Plus and minus zoom; Home resets the view."
+      ></canvas>
+      <p class="pylon-status" role="status" id="pylon-status">
+        Loading pylon model…
+      </p>
+      <div
+        class="pylon-legend"
+        aria-label="Normalized displacement, scale 0 to 1"
+      >
+        <span>Normalized<br />displacement</span>
+        <div>
+          <i></i>
+          <div class="pylon-scale"><span>1</span><span>0</span></div>
+        </div>
+      </div>
+      <ul class="pylon-details" aria-label="Connection and structure colors">
+        <li class="pylon-link-key">Support links and anchors</li>
+        <li class="pylon-tie-key">Rigid ties and attachment points</li>
+        <li class="pylon-frame-key">Frames and channels</li>
+      </ul>
+    </div>
+  </body>
+</html>
