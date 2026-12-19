@@ -10,10 +10,10 @@
 }
 .whirl-hero {
   padding-block: calc(var(--nav-h) + clamp(22px, 3.5vw, 50px)) clamp(38px, 5vw, 76px);
-  background: radial-gradient(ellipse at 90% 0%, #11324a 0%, transparent 52%), #061426;
+  background: #061426;
   color: #f2f8ff;
 }
-.whirl-hero__masthead { margin-bottom: clamp(25px, 4vw, 58px); }
+.whirl-hero__masthead { margin-bottom: clamp(24px, 3.4vw, 48px); }
 .whirl-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
@@ -44,7 +44,7 @@
   text-wrap: balance;
 }
 .whirl-hero__lede { color: #c8d9e8; font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.6 var(--font-text); margin: 20px 0 0; max-width: 50ch; }
-.whirl-byline { color: #9db6cb; font: 500 .82rem/1.5 var(--font-text); margin-top: 21px; }
+.whirl-byline { color: #b1d3e8; font: 500 .75rem/1.5 var(--font-text); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
 .whirl-cover { margin: 0; min-width: 0; }
 .whirl-cover img { display: block; width: 100%; height: auto; border: 1px solid #2c4c65; border-radius: 12px; }
 .whirl-cover figcaption { color: #adc7dc; font: 400 .78rem/1.55 var(--font-text); margin-top: 11px; }
@@ -132,7 +132,6 @@
 @media (max-width: 590px) {
   .whirl-hero h1 { font-size: clamp(2.2rem, 8.7vw, 3.4rem); }
   .whirl-hero__lede { margin-top: 16px; }
-  .whirl-byline { margin-top: 14px; }
   .whirl-figures, .gazette-demo-whirl { grid-template-columns: minmax(0,1fr); }
   .gazette-demo-whirl__image { order: -1; }
   .whirl-summary__grid div { padding-inline: 8px; }

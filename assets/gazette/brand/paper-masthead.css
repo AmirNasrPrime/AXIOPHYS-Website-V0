@@ -7,50 +7,43 @@
 }
 
 .gazette-paper-masthead {
-  --masthead-ink: #122a44;
-  --masthead-divider: #a9bdcd;
-  --masthead-rule: #cbdae5;
-  --masthead-accent: #147ba8;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2.1vw, 29px);
+  justify-content: space-between;
+  gap: clamp(16px, 4vw, 52px);
   box-sizing: border-box;
   width: 100%;
-  padding-block: 0 clamp(10px, 1.4vw, 19px);
-  color: var(--masthead-ink);
+  padding: clamp(17px, 2.3vw, 34px) clamp(18px, 3.2vw, 46px);
+  border: 1px solid #2b4a62;
+  border-bottom: 0;
+  color: #f5faff;
   background:
-    linear-gradient(90deg, var(--masthead-accent) 0 48px, var(--masthead-rule) 48px)
-    left bottom / 100% 1px no-repeat;
-}
-
-.gazette-paper-masthead--dark {
-  --masthead-ink: #f0f7ff;
-  --masthead-divider: #517088;
-  --masthead-rule: #304a60;
-  --masthead-accent: #76d9ff;
+    linear-gradient(90deg, #8adcf9, #399ec8 35%, #245173 77%, #345873) left bottom / 100% 2px no-repeat,
+    radial-gradient(ellipse at 100% 105%, #27729445, transparent 70%) right / 75% 100% no-repeat,
+    repeating-radial-gradient(ellipse at 102% 112%, transparent 0 16px, #91cced20 17px, transparent 18px 29px)
+      right / 56% 100% no-repeat,
+    linear-gradient(105deg, #091d35 22%, #153853 100%);
 }
 
 .gazette-paper-masthead__company {
   display: block;
   flex: 0 0 auto;
-  width: clamp(88px, 15vw, 175px);
+  padding: 5px 0 5px clamp(14px, 2.3vw, 34px);
+  border-inline-start: 1px solid #b5daef55;
 }
 
 .gazette-paper-masthead__company img {
   display: block;
-  width: 100%;
+  width: clamp(95px, 15vw, 178px);
   height: auto;
 }
 
 .gazette-paper-masthead__wordmark {
   display: block;
-  border-inline-start: 1px solid var(--masthead-divider);
-  padding-inline-start: clamp(10px, 2.1vw, 29px);
   margin: 0;
   color: inherit;
-  font: 400 clamp(26px, 6.8vw, 48px)/1.14 "UnifrakturMaguntia", "Old English Text MT", serif;
+  font: 400 clamp(30px, 6.2vw, 69px)/1.05 "UnifrakturMaguntia", "Old English Text MT", serif;
   letter-spacing: 0;
-  white-space: nowrap;
 }
 
 .gazette-paper-masthead a {
@@ -58,8 +51,19 @@
   text-decoration: none;
 }
 
-@media (max-width: 360px) {
-  .gazette-paper-masthead { gap: 8px; }
-  .gazette-paper-masthead__company { width: 70px; }
-  .gazette-paper-masthead__wordmark { padding-inline-start: 8px; font-size: 21px; }
+@media screen and (max-width: 540px) {
+  .gazette-paper-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .gazette-paper-masthead__company {
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid #b5daef55;
+  }
+
+  .gazette-paper-masthead__company img { width: 104px; }
+  .gazette-paper-masthead__wordmark { font-size: clamp(29px, 8vw, 42px); }
 }
