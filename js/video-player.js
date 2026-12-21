@@ -1,4 +1,4 @@
-/* One control strip for inline films, linked previews, and enlarged views.
+/* Shared on-video controls for inline films, previews and enlarged views.
    The scroll controller owns autoplay. Native controls stay available without JS or CSS. */
 (function initVideoPlayers() {
   // WebKit may run deferred scripts before the last stylesheet is applied.
@@ -16,7 +16,12 @@
   const speaker = '<path d="M3 9h4l5-4v14l-5-4H3z"/>';
   const silent = svg(speaker + '<path d="m16 9 6 6m0-6-6 6"/>');
   const sound = svg(speaker + '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>');
-  const more = svg('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.6"/>');
+  const skip = forward => svg(
+    '<path ' + (forward ? 'transform="translate(24 0) scale(-1 1)"' : '') +
+    ' d="M7.8 6.2a8.35 8.35 0 1 1-3.5 4.2M8.1 2.1v4.2h4.2" stroke-width="1.65"/>' +
+    '<path d="m7.3 12 1.9-1.65V16m5.1-5.65c-2.7 0-2.7 5.65 0 5.65s2.7-5.65 0-5.65z" stroke-width="1.35"/>'
+  );
+  const settings = svg('<path d="M10 2h4l.6 2.5 2 .9 2.2-1.3 2.9 3-1.3 2.1.8 2.1 2.3.7v3.6l-2.4.7-.8 2.1 1.1 2-2.9 2.8-2.1-1.2-2.1.9-.5 2.4h-4l-.6-2.4-2.1-.9-2.1 1.2-2.9-2.8 1.2-2-.9-2.1-2.3-.7V12l2.3-.7.9-2.1L2 7.1l2.9-3 2.2 1.3 2.1-.9z" transform="translate(1.85 .38) scale(.86)" stroke-width="1.9"/><circle cx="12" cy="12" r="3.6"/>');
   const download = svg('<path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/>');
   const pip = svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path fill="currentColor" d="M12 12h6v4h-6z"/>');
   const label = (button, text) => {
@@ -33,13 +38,15 @@
   function attach(video) {
     if (video.closest('.ax-player') || video.classList.contains('hero__vid')) return;
     const preview = video.closest('.hero-film');
+    // Each preview already has an Explore link alongside it. Leave that link
+    // intact and reserve taps on the picture itself for playback.
     const link = video.closest('a');
+    if (preview && link) link.replaceWith(video);
     const player = preview || document.createElement('div');
     player.classList.add('ax-player');
     if (!preview) {
-      const visual = link || video;
-      visual.replaceWith(player);
-      player.append(visual);
+      video.replaceWith(player);
+      player.append(video);
     }
 
     const bar = document.createElement('div');
@@ -47,14 +54,20 @@
     bar.setAttribute('role', 'group');
     const optionsId = 'film-options-' + ++count;
     bar.innerHTML = `
-      <div class="ax-row">
-        <button type="button" class="ax-play"></button>
-        <span class="ax-clock"><time>0:00</time><span> / <time>–:––</time></span></span>
-        <button type="button" class="ax-sound"></button>
-        <button type="button" class="ax-full"></button>
-        <button type="button" class="ax-more" aria-label="Video options" title="Video options" aria-controls="${optionsId}" aria-expanded="false">${more}</button>
+      <div class="ax-transport">
+        <button type="button" class="ax-back" aria-label="Back 10 seconds" title="Back 10 seconds (J)" aria-keyshortcuts="J">${skip(false)}</button>
+        <button type="button" class="ax-play" aria-keyshortcuts="K"></button>
+        <button type="button" class="ax-forward" aria-label="Forward 10 seconds" title="Forward 10 seconds (L)" aria-keyshortcuts="L">${skip(true)}</button>
       </div>
-      <input class="ax-seek" type="range" min="0" max="1" step="0.01" value="0" disabled aria-label="Seek video">
+      <div class="ax-bottom">
+        <input class="ax-seek" type="range" min="0" max="1" step="0.01" value="0" disabled aria-label="Seek video">
+        <div class="ax-row">
+          <button type="button" class="ax-sound"></button>
+          <span class="ax-clock"><time>0:00</time><span> / <time>–:––</time></span></span>
+          <button type="button" class="ax-more" aria-label="Video settings" title="Video settings" aria-controls="${optionsId}" aria-expanded="false">${settings}</button>
+          <button type="button" class="ax-full" aria-keyshortcuts="F"></button>
+        </div>
+      </div>
       <div class="ax-status" role="status"></div>
       <div id="${optionsId}" class="ax-options" hidden>
         <strong>Playback speed</strong>
@@ -69,6 +82,7 @@
     player.append(bar);
     const get = s => bar.querySelector('.ax-' + s);
     const toggle = get('play'), mute = get('sound'), full = get('full');
+    const back = get('back'), forward = get('forward');
     const menu = get('options'), options = get('more'), pop = get('pip');
     const seek = get('seek'), status = get('status');
     const [elapsed, total] = bar.querySelectorAll('time');
@@ -77,16 +91,67 @@
       seek.id = 'intro-progress';
     }
 
+    // Keep paused frames, keyboard operation and open settings accessible.
+    // Only the controls fade. The video never changes dimensions or opacity.
+    let idleTimer, dragging = false, keyboard = false;
+    function reveal() {
+      clearTimeout(idleTimer);
+      player.classList.remove('ax-idle');
+      if (!video.paused && !video.ended && !dragging && !keyboard && menu.hidden) {
+        idleTimer = setTimeout(hide, 2200);
+      }
+    }
+    function hide() {
+      if (dragging || keyboard || !menu.hidden) return;
+      player.classList.add('ax-idle');
+    }
+    player.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') reveal();
+    });
+    player.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse') hide();
+    });
+    player.addEventListener('pointerdown', e => {
+      keyboard = false;
+      if (e.target !== video) reveal();
+    });
+    bar.addEventListener('focusin', e => {
+      keyboard = e.target.matches(':focus-visible');
+      reveal();
+    });
+    bar.addEventListener('focusout', e => {
+      if (!bar.contains(e.relatedTarget)) {
+        keyboard = false;
+        reveal();
+      }
+    });
+    seek.addEventListener('pointerdown', () => {
+      // Let the browser handle the native range drag, including WebKit.
+      dragging = true;
+      reveal();
+      function finishDrag() {
+        dragging = false;
+        window.removeEventListener('pointerup', finishDrag, true);
+        window.removeEventListener('pointercancel', finishDrag, true);
+        window.removeEventListener('blur', finishDrag);
+        reveal();
+      }
+      window.addEventListener('pointerup', finishDrag, true);
+      window.addEventListener('pointercancel', finishDrag, true);
+      window.addEventListener('blur', finishDrag);
+    });
+
     function renderPlayback() {
       const action = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
       label(toggle, action + (preview ? ' opening animation' : ' video'));
       toggle.innerHTML = video.ended ? replay : video.paused ? play : pause;
+      reveal();
     }
     function renderPosition() {
       const t = video.currentTime;
       const duration = video.duration;
       const known = Number.isFinite(duration) && duration > 0;
-      seek.disabled = !known;
+      seek.disabled = back.disabled = forward.disabled = !known;
       seek.max = known ? duration : 1;
       seek.value = known ? t : 0;
       seek.style.setProperty('--played', (known ? 100 * t / duration : 0) + '%');
@@ -131,12 +196,40 @@
         renderPlayback();
       });
     }
+    function jump(seconds) {
+      if (!Number.isFinite(video.duration)) return;
+      video.currentTime = Math.min(video.duration, Math.max(0, video.currentTime + seconds));
+      renderPosition();
+      renderPlayback();
+    }
     toggle.onclick = togglePlayback;
-    // Keep links to the full study and the article's click-to-enlarge behavior.
-    video.addEventListener('click', event => {
-      if (event.defaultPrevented || (link && !document.fullscreenElement)) return;
-      event.preventDefault();
-      togglePlayback();
+    back.onclick = () => jump(-10);
+    forward.onclick = () => jump(10);
+
+    // On touch, a tap reveals the controls without interrupting playback.
+    // A second tap on either side jumps ten seconds in the same direction.
+    let touch = false, wasHidden = false, lastTap = 0, lastSide = 0;
+    video.addEventListener('pointerdown', e => {
+      touch = e.pointerType === 'touch';
+      // A focus change during a tap may reveal controls before the click arrives.
+      wasHidden = player.classList.contains('ax-idle');
+    });
+    video.addEventListener('click', e => {
+      if (e.defaultPrevented) return;
+      if (!touch) toggle.focus({preventScroll:true});
+      keyboard = false;
+      if (!touch) return togglePlayback();
+      const rect = video.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const side = x < .35 ? -1 : x > .65 ? 1 : 0;
+      if (side && lastSide === side && e.timeStamp - lastTap < 350) {
+        lastTap = 0;
+        return jump(10 * side);
+      }
+      lastSide = side;
+      lastTap = e.timeStamp;
+      if (wasHidden) reveal();
+      else hide();
     });
     mute.onclick = () => {
       video.muted = !video.muted && !!video.volume;
@@ -146,22 +239,25 @@
       video.currentTime = seek.valueAsNumber;
       renderPosition();
     };
-    seek.onkeydown = event => {
-      const skip = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (skip) {
-        event.preventDefault();
-        video.currentTime = Math.min(video.duration, Math.max(0, video.currentTime + skip));
-      } else if (event.key === ' ') {
-        event.preventDefault();
-        togglePlayback();
-      }
-    };
+    bar.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || !menu.hidden) return;
+      keyboard = true;
+      reveal();
+      const key = e.key.toLowerCase();
+      if (key === 'j' || key === 'l') jump(key === 'j' ? -10 : 10);
+      else if (key === 'arrowright' || key === 'arrowleft') jump(key === 'arrowleft' ? -5 : 5);
+      else if (key === 'k' || (key === ' ' && e.target === seek)) togglePlayback();
+      else if (key === 'f' && !full.hidden) full.click();
+      else return;
+      e.preventDefault();
+    });
 
     function closeOptions(focus = false) {
       menu.hidden = true;
       options.setAttribute('aria-expanded', 'false');
       if (openOptions?.bar === bar) openOptions = null;
       if (focus) options.focus({preventScroll:true});
+      reveal();
     }
     options.onclick = () => {
       if (!menu.hidden) return closeOptions(true);
@@ -169,6 +265,7 @@
       openOptions = {bar, menu, options, close:closeOptions};
       renderOptions();
       menu.hidden = false;
+      reveal();
       options.setAttribute('aria-expanded', 'true');
       menu.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
       // In a shallow demo dialog the top of the menu can be above the viewport.
@@ -203,7 +300,7 @@
         else video.webkitEnterFullscreen();
       } catch { status.textContent = 'Fullscreen is unavailable.'; }
     };
-    player.addEventListener('fullscreenchange', renderFull);
+    player.addEventListener('fullscreenchange', () => { renderFull(); reveal(); });
     video.addEventListener('loadedmetadata', renderFull);
     for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, renderPlayback);
     for (const event of ['timeupdate', 'seeking', 'seeked', 'durationchange']) video.addEventListener(event, renderPosition);

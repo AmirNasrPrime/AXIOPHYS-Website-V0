@@ -90,8 +90,8 @@
 
     if (item instanceof HTMLVideoElement) {
       item.addEventListener('click', event => {
-        if (dialog.open || document.fullscreenElement) return;
-        // Leave the inline player's bottom control strip available for playback.
+        // Enhanced players own the video surface. The caption button enlarges it.
+        if (dialog.open || document.fullscreenElement || item.closest('.ax-player')) return;
         if (item.controls && event.clientY >= item.getBoundingClientRect().bottom - 52) return;
         event.preventDefault();
         open(item, hint);

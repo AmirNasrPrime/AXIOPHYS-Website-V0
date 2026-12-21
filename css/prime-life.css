@@ -328,7 +328,7 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
   --inset: calc(var(--intro) + env(safe-area-inset-top));
   --space: clamp(10px, 2.2dvh, 32px);
   --links: 100px;
-  --film-room: calc(100dvh - var(--inset) - var(--links) - 3 * var(--space) - 64px);
+  --film-room: calc(100dvh - var(--inset) - var(--links) - 3 * var(--space) - 2px);
   padding-top: var(--inset);
 }
 .life-embedded .life-intro { --inset: 0px; --links: 64px; }
