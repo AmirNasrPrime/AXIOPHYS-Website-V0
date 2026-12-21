@@ -3,7 +3,7 @@
 .life-page .nav__a[aria-current=page]{color:var(--sky)}
 .life-page main{--intro:var(--nav-h);overflow:clip}
 /* Invest provides its own navigation and close control around the same study. */
-.life-embedded :is(.nav,.menu,.return,.foot,.close a[href="invest.html"]){display:none}
+.life-embedded :is(.nav,.menu,.return,.foot,.close a[href="about.html"]){display:none}
 .life-embedded main{--intro:0px;--nav-h:0px}
 /* Direct chapter links should land immediately, without playing clips on the way. */
 html:has(.life-chapter:target){scroll-behavior:auto}
