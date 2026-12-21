@@ -1,31 +1,36 @@
-/* Inline demonstration videos. The two crossfading homepage buffers have
-   their own player in hero/film.js. */
+/* All inline videos share this player. The two homepage background buffers
+   crossfade as one film under the control of hero/film.js. */
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const players = new Map();
+  const selector = 'video:not(.hero__vid)';
   let hidden = document.hidden;
 
   function sync(video, state) {
-    // A demo dialog can open above the partnership detail dialog.
-    const openDialogs = document.querySelectorAll('dialog[open]');
-    const modal = openDialogs[openDialogs.length - 1];
+    // A second demo can open over the Partnerships capability dialog.
+    const modal = Array.from(document.querySelectorAll('dialog[open]')).pop();
     const visible = state.inView && (!modal || modal.contains(video)) &&
       !video.closest('[hidden], dialog:not([open])');
 
     if (!visible || hidden) {
-      // Keep a manual pause through tab changes. A new scroll visit plays again.
       if (!visible || !video.paused) state.visited = false;
+      state.blocked = false;
+      state.attempt = null;
       if (!video.paused) video.pause();
       return;
     }
+    // Don't override Pause on a scroll within the same visit.
     if (state.visited || motion.matches || navigator.connection?.saveData) return;
     state.visited = true;
     if (!video.paused) return;
     if (video.ended) video.currentTime = 0;
     video.muted = true;
-    video.play().catch(() => {
-      // An interrupted request is normal on a fast scroll. Manual controls
-      // remain available when the browser declines muted playback.
+    const attempt = video.play();
+    state.attempt = attempt;
+    attempt.catch(error => {
+      // A quick scroll, source change or manual pause can cancel an older play.
+      if (state.attempt !== attempt || players.get(video) !== state) return;
+      state.blocked = error.name === 'NotAllowedError';
     });
   }
 
@@ -33,11 +38,11 @@
     for (const entry of entries) {
       const state = players.get(entry.target);
       if (!state) continue;
-      // Two thresholds keep small scroll movements from toggling playback.
-      state.inView = entry.intersectionRatio >= (state.inView ? 0.05 : 0.25);
+      // Ignore an edge touching the viewport with no visible pixels.
+      state.inView = entry.isIntersecting && entry.intersectionRatio >= 0.001;
       sync(entry.target, state);
     }
-  }, {threshold: [0, 0.05, 0.25]});
+  }, {threshold: 0.001});
 
   function refresh() {
     for (const [video, state] of players) sync(video, state);
@@ -50,33 +55,61 @@
       observer.unobserve(video);
       players.delete(video);
     }
-    for (const video of document.querySelectorAll('video:not(.hero__vid)')) {
+    for (const video of document.querySelectorAll(selector)) {
       const dialog = video.closest('dialog');
       const state = players.get(video);
       if (state && state.dialog === dialog) continue;
-      // Enlargement moves the same player between the page and a dialog.
-      // Re-observe it even if the visible fraction stays exactly the same.
+      // Enlargement moves the same video into and out of a dialog.
       if (state) observer.unobserve(video);
       else {
         video.playsInline = true;
         video.muted = true;
-        // Start a fresh page at zero, even when the browser restores media.
         video.addEventListener('loadedmetadata', () => {
           if (video.currentTime > 0) video.currentTime = 0;
         }, {once: true});
       }
-      players.set(video, {inView: false, visited: false, dialog});
+      players.set(video, {inView: false, visited: false, blocked: false, dialog});
       observer.observe(video);
     }
     refresh();
   }
 
   discover();
-  // The article viewer moves media and the partnership viewer inserts clips.
-  const dialogs = new MutationObserver(discover);
-  for (const dialog of document.querySelectorAll('dialog')) {
-    dialogs.observe(dialog, {attributes: true, attributeFilter: ['open'], childList: true, subtree: true});
+  // Filter out frequent readout and animation changes. Only media and
+  // visibility changes require a scan, including clips added after page load.
+  const changes = new MutationObserver(records => {
+    let dialogChanged = false;
+    for (const record of records) {
+      if (record.type === 'attributes') {
+        if (record.target.matches('dialog')) dialogChanged = true;
+        continue;
+      }
+      for (const node of [...record.addedNodes, ...record.removedNodes]) {
+        if (node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector))) return discover();
+      }
+    }
+    if (dialogChanged) refresh();
+  });
+  changes.observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['open']});
+
+  // Some browsers require a gesture even for a muted video. Only retry
+  // permission failures, never a clip that the visitor paused or finished.
+  function retryBlocked(event) {
+    if (!event.isTrusted) return;
+    for (const [video, state] of players) {
+      if (!state.blocked || !video.paused || video.ended) continue;
+      state.blocked = false;
+      state.visited = false;
+      sync(video, state);
+    }
   }
+  document.addEventListener('click', retryBlocked);
+  document.addEventListener('keydown', retryBlocked);
+  document.addEventListener('play', event => {
+    const state = players.get(event.target);
+    if (state) state.blocked = false;
+  }, true);
+
   function setHidden(value) {
     hidden = value;
     refresh();
@@ -85,12 +118,11 @@
   window.addEventListener('pagehide', () => setHidden(true));
   window.addEventListener('pageshow', () => setHidden(document.hidden));
   motion.addEventListener('change', () => {
-    if (motion.matches) {
-      for (const [video, state] of players) {
-        if (video.paused) continue;
-        state.visited = false;
-        video.pause();
-      }
-    } else refresh();
+    if (!motion.matches) return refresh();
+    for (const [video, state] of players) {
+      if (video.paused) continue;
+      state.visited = false;
+      video.pause();
+    }
   });
 })();

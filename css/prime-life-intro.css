@@ -1,4 +1,4 @@
-/* Shared by the PRIME-Life demo and the preview on the AXIOPHYS homepage. */
+/* Shared by the PRIME-Life study and the inline previews across the site. */
 .life-intro{
   --sky:#87cdff;--muted:#adc4d9;--env-wash:none;
   position:relative;color:#f2f8ff;font-size:16px;line-height:1.55;
@@ -14,7 +14,7 @@
 .life-intro :is(button,a){touch-action:manipulation}
 .life-intro .intro-title{font-family:var(--font-sans);font-weight:550;text-wrap:balance;
   font-size:clamp(53px,5.6vw,93px);line-height:1.015;letter-spacing:-.061em}
-.life-intro .intro-controls[hidden]{display:none}
+.hero-film .intro-controls[hidden]{display:none}
 .life-width{width:min(1480px,90%);margin-inline:auto}
 .intro-split{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);gap:5%;padding:clamp(22px,4.1vh,70px) 0 clamp(42px,6.4vh,88px)}
 .life-mark{width:clamp(180px,16vw,255px);height:auto;margin-bottom:clamp(23px,2.6vw,46px)}
@@ -38,6 +38,14 @@
 .intro-controls progress::-webkit-progress-bar{background:#213849}
 .intro-controls progress::-webkit-progress-value{background:var(--sky)}
 .intro-controls progress::-moz-progress-bar{background:var(--sky)}
+.gazette-demo-whirl .hero-film{
+  --sky:#87cdff;--muted:#adc4d9;min-width:0;width:100%;max-width:none;justify-self:stretch;
+  border-radius:8px;box-shadow:none
+}
+.gazette-demo-whirl .hero-film>a{display:block}
+.gazette-demo-whirl .hero-film :focus-visible{outline:2px solid #efaa43;outline-offset:-3px}
+.gazette-demo-whirl .intro-controls{padding-inline:12px;gap:10px}
+.gazette-demo-whirl .intro-controls button{min-height:40px}
 @media(min-width:1080px) and (max-height:870px){
  .intro-split{padding-top:10px;padding-bottom:32px;grid-template-columns:1fr minmax(0,1.18fr)}
  .hero-film{width:min(100%,calc(89svh - 100px));justify-self:end}

@@ -161,110 +161,99 @@ function pickSource(entry) {
 
 function mountHeroFilm({ hero, entry }) {
   const a = $('#heroVidA'), b = $('#heroVidB');
-  const poster = $('.hero__poster', hero);
   if (!a || !b || !entry) {
     return { begin() { hero && hero.setAttribute('data-autoplay', 'blocked'); } };
   }
 
-  /* Data Saver means the visitor has asked not to be sent a film. Honour it:
-     the poster is already a frame of the same solution, so the hero still
-     reads — it simply does not move. */
-  if (navigator.connection && navigator.connection.saveData) {
-    hero.setAttribute('data-autoplay', 'poster');
-    if (poster) poster.style.opacity = '1';
-    return { begin() {} };
-  }
-
   const src = pickSource(entry);
   const fade = entry.crossfade || 1.1;
-  let front = a, back = b, started = false, handing = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = navigator.connection?.saveData;
+  let requested = false;
+  let front = a, back = b, inView = false, handing = false;
+  const canPlay = () => inView && !document.hidden && (requested || (!saveData && !motion.matches));
 
   [a, b].forEach(v => {
     v.muted = true; v.playsInline = true; v.loop = false;
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     v.preload = v === a ? 'auto' : 'metadata';
   });
-  a.src = src;
-  b.src = src;
-
   on(a, 'error', fallback);
   on(b, 'error', fallback);
 
   function fallback() {
     hero.setAttribute('data-autoplay', 'blocked');
     hero.classList.remove('playing');
-    if (poster) poster.style.opacity = '1';
+  }
+
+  function syncPlayback() {
+    if (!canPlay()) {
+      front.pause();
+      back.pause();
+      if (!requested && (motion.matches || saveData)) {
+        hero.setAttribute('data-autoplay', saveData ? 'poster' : 'still');
+      }
+      return;
+    }
+    // Never fetch either buffer for a deep link until the hero is visible.
+    if (!a.hasAttribute('src')) {
+      a.src = src;
+      b.src = src;
+    }
+    const video = front;
+    video.play().catch(error => {
+      // Leaving the viewport can interrupt play() before the first frame.
+      if (error.name !== 'AbortError' && video === front && canPlay()) fallback();
+    });
   }
 
   /* ---------------------------------------------------- crossfade handover */
   function watch(v) {
+    on(v, 'playing', () => {
+      if (v !== front || !canPlay()) return;
+      v.classList.add('live');
+      hero.classList.add('playing');
+      hero.setAttribute('data-autoplay', 'playing');
+    });
     on(v, 'timeupdate', () => {
-      if (v !== front || handing || !isFinite(v.duration)) return;
+      if (v !== front || handing || v.paused || !canPlay() || !isFinite(v.duration)) return;
       if (v.duration - v.currentTime > fade) return;
       handing = true;
       back.currentTime = 0;
       const p = back.play();
       const swap = () => {
+        if (!canPlay() || back.paused) { handing = false; return; }
         back.classList.add('live');
         front.classList.remove('live');
         const old = front; front = back; back = old;
         setTimeout(() => { try { back.pause(); } catch (e) {} handing = false; }, fade * 1000);
       };
-      p && p.then ? p.then(swap).catch(() => { handing = false; v.loop = true; }) : swap();
+      p.then(swap).catch(error => {
+        handing = false;
+        if (error.name !== 'AbortError') v.loop = true;
+      });
     });
     /* if a browser gives no duration, fall back to a plain loop */
     on(v, 'ended', () => {
-      if (v !== front) return;
+      if (v !== front || !canPlay()) return;
       v.currentTime = 0;
-      v.play().catch(() => {});
+      syncPlayback();
     });
   }
   watch(a); watch(b);
 
+  const io = new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].intersectionRatio >= .001;
+    syncPlayback();
+  }, { threshold: .001 });
+  on(document, 'visibilitychange', syncPlayback);
+  on(window, 'pageshow', syncPlayback);
+  on(motion, 'change', () => { requested = false; syncPlayback(); });
+  on($('#heroPlay'), 'click', () => { requested = true; syncPlayback(); });
+
   function begin() {
-    if (started) return;
-    started = true;
-    if (reduced()) {
-      /* honour the setting: hold a single solved frame instead of motion */
-      a.classList.add('live');
-      hero.classList.add('playing');
-      a.pause();
-      try { a.currentTime = 3.2; } catch (e) {}
-      hero.setAttribute('data-autoplay', 'still');
-      return;
-    }
-    const p = a.play();
-    const ok = () => {
-      a.classList.add('live');
-      hero.classList.add('playing');
-      hero.setAttribute('data-autoplay', 'playing');
-    };
-    if (p && p.then) p.then(ok).catch(() => fallback());
-    else ok();
+    io.observe(hero);
   }
-
-  /* manual start when autoplay is refused */
-  on($('#heroPlay'), 'click', () => {
-    a.play().then(() => {
-      a.classList.add('live');
-      hero.classList.add('playing');
-      hero.setAttribute('data-autoplay', 'playing');
-    }).catch(() => {});
-  });
-
-  /* never burn frames on a hero nobody is looking at */
-  const io = new IntersectionObserver(es => {
-    if (!started || reduced()) return;
-    if (es[0].isIntersecting) { front.play().catch(() => {}); }
-    else { try { front.pause(); back.pause(); } catch (e) {} }
-  }, { threshold: .02 });
-  io.observe(hero);
-
-  on(document, 'visibilitychange', () => {
-    if (!started || reduced()) return;
-    if (document.hidden) { try { front.pause(); } catch (e) {} }
-    else front.play().catch(() => {});
-  });
 
   return { begin };
 }
@@ -387,7 +376,7 @@ function initStory() {
    PRIME-CAE · navigation, scroll progress, anchor handling
    ========================================================================== */
 
-function initNav() {
+function initNav({ autoHide = true, offsetAnchors = true } = {}) {
   const nav = $('#nav'), bar = $('#progressBar'), ind = $('#navInd');
   const links = $$('#navLinks .nav__a');
   const burger = $('#burger'), menu = $('#menu');
@@ -448,7 +437,7 @@ function initNav() {
       // Ignore elastic scrolling past either end of the page.
       const sy = clamp(window.scrollY, 0, max);
       if (bar) bar.style.width = `${clamp(sy / Math.max(max, 1), 0, 1) * 100}%`;
-      if (sy === 0 || sy < previousY || menu?.classList.contains('open')) {
+      if (!autoHide || sy === 0 || sy < previousY || menu?.classList.contains('open')) {
         nav?.classList.remove('nav--hidden');
       } else if (sy > previousY) {
         nav?.classList.add('nav--hidden');
@@ -475,6 +464,7 @@ function initNav() {
   onScroll();
 
   /* ------------------------------------------- offset anchor scrolling --- */
+  if (!offsetAnchors) return;
   on(document, 'click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.hasAttribute('data-open-access')) return;

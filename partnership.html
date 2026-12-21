@@ -57,6 +57,8 @@
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
     <link href="css/gazette-whirl.css?v=1" rel="stylesheet" />
     <link href="css/partnership.css?v=prime-life-1" rel="stylesheet" />
+    <link href="css/prime-life-intro.css?v=3" rel="stylesheet" />
+    <script defer src="js/prime-life-intro.js?v=2"></script>
   </head>
   <body class="part-page" data-page-contents="">
     <a class="part-skip" href="#part-main">Skip to content</a>
@@ -1042,7 +1044,7 @@
                     </button>
                   </div>
                   <div data-part-panel="Wave material" id="wave-composite">
-                    <video
+                    <video muted
                       aria-label="Composite laminate 150 kHz guided-wave simulation"
                       controls=""
                       playsinline=""
@@ -1061,7 +1063,7 @@
                     </div>
                   </div>
                   <div data-part-panel="Wave material" id="wave-al">
-                    <video
+                    <video muted
                       aria-label="Aluminum plate 150 kHz guided-wave simulation"
                       controls=""
                       playsinline=""
@@ -1165,7 +1167,7 @@
               id="study-copilot"
             >
               <div class="part-exhibit-media">
-                <video
+                <video muted
                   aria-label="Recorded supervised PRIME-COPILOT plate workflow"
                   controls=""
                   playsinline=""
@@ -1322,9 +1324,17 @@
             <a class="gazette-demo-whirl__link" href="prime-life.html">Explore the interactive demo <span aria-hidden="true">→</span></a>
             <div><a class="gazette-demo-whirl__link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=health-1" download>Download the executive brief (PDF)</a></div>
           </div>
-          <a class="gazette-demo-whirl__image" href="prime-life.html" aria-label="Explore the PRIME-Life demo">
-            <img src="assets/gazette/prime-life/media/hero.webp?v=opening-1" width="1440" height="1080" loading="lazy" decoding="async" alt="Simulated stress on a clevis with a fixed close-up of a growing crack at the bore">
-          </a>
+          <div class="gazette-demo-whirl__image hero-film">
+            <a href="prime-life.html" aria-label="Explore the PRIME-Life demo">
+              <video muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
+                src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="Simulated crack growth at the clevis bore and the updated remaining flight estimate"></video>
+            </a>
+            <div class="intro-controls" hidden>
+              <button type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span><span class="play-label">Play</span></button>
+              <progress max="20" value="0" aria-label="Opening animation"></progress>
+              <span>20 s</span>
+            </div>
+          </div>
         </article>
       </section>
       <div class="part-evidence-band">
@@ -2402,7 +2412,7 @@
     </footer>
     <script src="js/site-page.js?v=partnership" type="module"></script>
     <script defer="" src="js/contact.js?v=partnership"></script>
-    <script defer="" src="js/partnership.js?v=editorial-1"></script>
-    <script defer src="js/scroll-video.js?v=1"></script>
+    <script defer="" src="js/partnership.js?v=scroll-2"></script>
+    <script defer src="js/scroll-video.js?v=2"></script>
   </body>
 </html>

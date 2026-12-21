@@ -110,7 +110,7 @@
 
 .hero__manual{position:absolute;z-index:calc(var(--z-hero-ui) + 1);left:50%;top:44%;
   transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:16px}
-.hero[data-autoplay="blocked"] .hero__manual{display:flex}
+.hero:is([data-autoplay="blocked"],[data-autoplay="still"],[data-autoplay="poster"]) .hero__manual{display:flex}
 .hero__manual button{width:84px;height:84px;border-radius:50%;
   border:var(--lw-2) solid var(--env-accent-edge);background:rgba(6,17,32,.66);
   backdrop-filter:blur(8px);color:var(--prime-lift);display:grid;place-items:center}

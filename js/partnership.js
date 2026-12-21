@@ -203,6 +203,7 @@
       } else {
         const video = document.createElement("video");
         video.controls = true;
+        video.muted = true;
         video.playsInline = true;
         video.preload = "metadata";
         video.setAttribute("aria-label", title.textContent);
