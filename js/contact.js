@@ -3,7 +3,6 @@
   const inquiry = new URLSearchParams(location.search).get('inquiry');
 
   for (const form of document.querySelectorAll('[data-contact-form]')) {
-    // Authorized investor pages may also load this script through their template.
     if (form.hasAttribute('data-contact-ready')) continue;
     form.setAttribute('data-contact-ready', '');
     const button = form.querySelector('button[type="submit"]');
@@ -26,15 +25,15 @@
       const fields = new FormData(form);
       const payload = Object.fromEntries(fields.entries());
       const partnership = form.hasAttribute('data-partnership-form');
-      const investor = form.hasAttribute('data-investor-form');
+      const corporate = form.hasAttribute('data-corporate-form');
       const buttonContent = [...button.childNodes];
-      if (investor) payload.organization = String(payload.organization || '').trim() || 'Independent';
-      if (partnership || investor) {
+      if (corporate) payload.organization = String(payload.organization || '').trim() || 'Independent';
+      if (partnership) {
         const interests = fields.getAll('interest');
         const description = String(fields.get('message') || '').trim();
         payload.message = [
-          (investor ? 'Investor type: ' : 'Organization type: ') + fields.get('organization_type'),
-          (investor ? 'Investment interests: ' : 'Collaboration interests: ') + (interests.length ? interests.join(', ') : 'Open to discussion'),
+          'Organization type: ' + fields.get('organization_type'),
+          'Collaboration interests: ' + (interests.length ? interests.join(', ') : 'Open to discussion'),
           'Introductory meeting requested: ' + (fields.get('meeting') === 'yes' ? 'Yes' : 'No'),
           '',
           description,

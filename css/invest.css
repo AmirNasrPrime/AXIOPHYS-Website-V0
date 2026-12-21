@@ -1014,7 +1014,7 @@
   html:has(.invest-page) { scroll-behavior: auto; }
 }
 
-/* Investor inquiry uses the same form components as Partnership. */
+/* Corporate inquiries share the Partnerships form components. */
 .invest-contact-section .part-form {
   --part-panel: #fff;
   --part-line: var(--invest-line);
