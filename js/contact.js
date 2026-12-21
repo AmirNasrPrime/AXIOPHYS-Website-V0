@@ -9,8 +9,14 @@
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('[role="status"]');
     const inquiryField = form.elements.namedItem('inquiry');
-    if (inquiry === 'corporate' && inquiryField && !inquiryField.value) {
+    if (['corporate', 'technical'].includes(inquiry) && inquiryField && !inquiryField.value) {
       inquiryField.value = inquiry;
+    }
+
+    const topic = new URLSearchParams(location.search).get('topic');
+    const subject = form.elements.namedItem('subject');
+    if (subject && !subject.value && topic === 'prime-life') {
+      subject.value = inquiry === 'technical' ? 'PRIME-Life private demonstration' : 'PRIME-Life partnership';
     }
 
     form.addEventListener('submit', async (event) => {

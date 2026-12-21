@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PRIME-Life | Crack growth and remaining life demo | AXIOPHYS</title>
+<meta name="description" content="Explore a simulated clevis and wing panel. See how strain readings and a visual inspection change the forecast of remaining flights in PRIME-Life.">
+<link rel="canonical" href="https://axiophys.com/prime-life.html">
+<meta name="theme-color" content="#071420">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/axiophys-icon-32.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AXIOPHYS">
+<meta property="og:title" content="PRIME-Life | How many flights remain?">
+<meta property="og:description" content="A hands-on structural health monitoring demonstration for two simulated aerospace components.">
+<meta property="og:url" content="https://axiophys.com/prime-life.html">
+<meta property="og:image" content="https://axiophys.com/assets/gazette/prime-life/media/hero.webp">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/hero.css?v=mobile-scroll-header-1">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
+<link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
+<link rel="stylesheet" href="css/site-fixes.css?v=4"><link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
+<link rel="stylesheet" href="css/prime-life.css">
+<link rel="preload" as="image" href="assets/gazette/prime-life/media/hero.webp">
+<script type="module" src="js/site-page.js"></script>
+<script defer src="js/prime-life.js"></script>
+</head>
+<body class="life-page">
+<a href="#replay" class="life-skip">Skip to the interactive replay</a>
+<header class="nav" id="nav" data-env="navy">
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  <div class="shell nav__in">
+    <a class="nav__brand" href="index.html" aria-label="AXIOPHYS home" target="_self">
+      <img class="nav__logo axiophys-logo" src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a class="nav__a" href="index.html" target="_self">Home</a>
+      <a class="nav__a" href="news.html" target="_self">News</a>
+      <a class="nav__a" href="research.html" aria-current="page" target="_self">Research</a>
+      <a class="nav__a" href="invest.html" target="_self">Invest</a>
+      <a class="nav__a" href="partnership.html" target="_self">Partnerships</a>
+      <a class="nav__a" href="contact.html" target="_self">Contact</a>
+      <span class="nav__ind" id="navInd" aria-hidden="true"></span>
+    </nav>
+
+    <div class="nav__act">
+      <button class="nav__icon nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" data-env="navy">
+  <a href="index.html" target="_self">Home</a>
+  <a href="news.html" target="_self">News</a>
+  <a href="research.html" aria-current="page" target="_self">Research</a>
+  <a href="invest.html" target="_self">Invest</a>
+  <a href="partnership.html" target="_self">Partnerships</a>
+  <a href="contact.html" target="_self">Contact</a>
+</div>
+<main id="top">
+<section class="life-intro">
+  <div class="life-width">
+    <a class="return" href="research.html#demo"><span aria-hidden="true">←</span> Science Gazette &nbsp;/&nbsp; Demo</a>
+    <div class="intro-split">
+      <div>
+        <img class="life-mark" src="assets/wm-life.png" width="900" height="73" alt="PRIME-Life">
+        <h1>How many <br>flights <em>remain?</em></h1>
+        <p>PRIME-Life combines structural simulation with strain readings and inspections to forecast how a crack will grow and when it will reach a chosen size.</p>
+        <div class="life-actions">
+          <a class="life-button" href="#replay">Explore the demo <span aria-hidden="true">↓</span></a>
+          <a class="life-link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf" download>Executive brief <span>PDF ↓</span></a>
+        </div>
+      </div>
+      <div class="hero-film">
+        <video id="intro-film" muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp"
+          data-src="assets/gazette/prime-life/media/hero.mp4" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
+        <div class="intro-controls">
+          <button id="intro-play" type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span> Play</button>
+          <progress max="20" value="0" id="intro-progress" aria-label="Opening animation"></progress>
+          <span>20 s</span>
+        </div>
+      </div>
+    </div>
+    <nav class="chapter-nav" aria-label="On this page">
+      <a href="#replay">01 &nbsp; Replay</a><a href="#inspection">02 &nbsp; Inspection</a><a href="#method">03 &nbsp; Workflow</a><a href="#validation">04 &nbsp; Evidence</a><a href="#films">05 &nbsp; Videos</a>
+    </nav>
+  </div>
+</section>
+<section class="life-chapter" id="replay">
+  <div class="life-width">
+    <div class="life-heading">
+      <div><p class="overline">01 &nbsp; / &nbsp; Interactive replay</p><h2>Follow the crack.</h2></div>
+      <p>Two parts can fly the same number of missions and accumulate different damage. Choose a simulated part, then step through the readings to see how its forecast changes.</p>
+    </div>
+    <noscript><p>Turn on JavaScript to use the replay. The executive brief and the <a href="assets/gazette/prime-life/media/clevis-forecast.mp4">clevis</a> and <a href="assets/gazette/prime-life/media/plate-forecast.mp4">plate</a> videos are also available directly.</p></noscript>
+    <div class="studio" id="studio" role="region" aria-label="PRIME-Life simulation player">
+      <div class="studio-head">
+        <img width="1584" height="344" src="assets/prime-cae-lockup.png" alt="PRIME-CAE">
+        <div class="switch" aria-label="Study" role="group"><button data-study="clevis" aria-pressed="true">3D clevis</button><button data-study="plate" aria-pressed="false">2D plate</button></div>
+        <span class="tag">Synthetic replay</span>
+        <button class="square" id="expand" aria-label="Enter fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+      </div>
+      <div class="controls">
+        <div class="playback">
+          <button class="square" id="restart" aria-label="Restart at flight zero" title="Restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+          <button class="square" id="prev" aria-label="Previous checkpoint" title="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="play">Play</button>
+          <button class="square" id="next" aria-label="Next checkpoint" title="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="seek"><input type="range" min="0" max="11" value="8" step="1" id="position" aria-label="Selected measurement checkpoint"><output for="position" id="step">9 / 12</output></div>
+        <select id="pace" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <button id="jump">Inspection at 3,000</button>
+      </div>
+      <div class="readouts">
+        <div><span>Flight</span><strong id="flight"></strong><small id="event"></small></div>
+        <div><span>Simulated crack</span><strong id="length"></strong><small id="reading"></small></div>
+        <div><span>Median crack</span><strong id="median"></strong><small id="mean"></small></div>
+        <div><span>Median remaining life</span><strong id="rul"></strong><small id="actual"></small></div>
+        <div><span>95% life interval</span><strong id="bounds"></strong><small>Flights remaining</small></div>
+      </div>
+      <div class="options">
+        <label>Contour <select id="quantity"><option value="mises">von Mises stress</option><option value="strain">Axial strain</option><option value="stress">Axial stress</option><option value="displacement">Displacement</option></select></label>
+        <label id="camera-control">View <select id="camera"><option value="full">Isometric</option><option value="left">Left</option><option value="front">Front</option><option value="side">Side</option><option value="rear">Rear</option></select></label>
+        <label>Detail deformation <input id="factor" type="range" min="0" max="2" value="0" step="1"><output id="scale" for="factor">0×</output></label>
+        <span class="colorbar">Low <i></i> High</span>
+      </div>
+      <div class="boards">
+        <section class="tile model"><h3 id="model-title">Full clevis</h3><button class="zoom" data-open="full"><img id="full" alt="Full part overview" width="960" height="672"></button></section>
+        <section class="tile closeup"><h3 id="tip-title">Bore detail</h3><button class="zoom" data-open="tip"><img id="tip" alt="Close-up in fixed coordinates" width="720" height="504"></button></section>
+        <section class="tile crack">
+          <h3>Crack length <span>in</span></h3>
+          <div class="legend"><span class="blue">Median</span><span class="mint dash">Mean</span><span class="orange dash">Inferred</span><span class="observation-key" id="dot-name">Inspections</span><span class="shade">95%</span></div>
+          <button class="zoom" data-open="crack"><img id="crack" width="1440" height="600" alt="Crack trajectory and forecast"></button>
+          <p id="length-band"></p>
+        </section>
+        <section class="tile life">
+          <h3>Remaining life <span>flights</span></h3>
+          <div class="legend"><span class="blue">Median</span><span class="dash">Simulated actual</span><span class="shade">95%</span></div>
+          <button class="zoom" data-open="life"><img id="life" width="1440" height="600" alt="Issued forecasts and simulated remaining life"></button>
+          <p>Number of flights</p>
+        </section>
+        <section class="tile error">
+          <h3>Prediction error <span>flights</span></h3>
+          <div class="legend"><span class="mint">Predicted − actual</span><span class="dash">Zero</span><span class="shade">95%</span></div>
+          <button class="zoom" data-open="error"><img id="error" width="1440" height="600" alt="Signed prediction error in flights"></button>
+          <p id="error-now"></p>
+        </section>
+        <section class="tile percent">
+          <h3>Relative error <span>%</span></h3>
+          <div class="legend"><span class="mint">Error / actual</span><span class="dash">Zero</span><span class="shade">95%</span></div>
+          <button class="zoom" data-open="percent"><img id="percent" width="1440" height="600" alt="Relative prediction error on a signed logarithmic scale"></button>
+          <p id="percent-now"></p>
+        </section>
+      </div>
+      <div class="studio-foot"><span>Horizontal axes · Number of flights</span><span id="explain"></span></div>
+      <div id="status" class="sr-only" role="status"></div>
+      <dialog class="image-dialog" id="magnify" aria-labelledby="figure-name">
+        <div class="dialog-row"><h3 id="figure-name"></h3><button type="button" class="exit" aria-label="Close enlarged view">Close ×</button></div>
+        <div class="big"><img id="large" alt=""></div><div id="big-caption"></div>
+        <div class="dialog-row"><button id="minus">− Zoom</button><button id="reset-zoom">Fit</button><button id="plus">+ Zoom</button><button id="back">Previous</button><button id="forward">Next</button></div>
+      </dialog>
+    </div>
+    <div class="read-guide">
+      <p><b>Reading the plots.</b> Select any view to enlarge it. The timeline samples 12 checkpoints at unequal flight intervals. The clevis replay continues past an inspection alert to compare the forecast with the simulated outcome. The orange line shows the trajectory inferred from the available readings. The shaded band is a 95% model interval. The inferred line, mean and median may overlap.</p>
+      <details><summary>What do the colors, dots and errors mean?</summary><p>The contours show relative field values at a reference load. Blue indicates low values and red indicates high values within each field. Both views use the simulated crack. Deformation changes only the detail view. With the slider at zero, the part stays still.</p>
+      <p>The orange line uses strain alone on the clevis. The dots represent selected visual readings on the clevis and strain-based estimates on the plate. The plate has no visual inspections. Gray areas on the plate lie outside the exported field. At the branch change the nearest available field is shown on each side.</p>
+      <p>Positive error means the median forecast overestimated the remaining flights. The percentage plot uses a signed logarithmic scale. Relative error is undefined when actual life reaches zero. The crack forecast extends ahead of the latest reading and its band ends where both bounds are available.</p></details>
+    </div>
+  </div>
+</section>
+<section class="life-chapter compare" id="inspection">
+ <div class="life-width compare-grid">
+  <div>
+    <p class="overline">02 &nbsp; / &nbsp; Clevis · Flight 3,000</p>
+    <h2>One inspection.<br>74 fewer flights.</h2>
+    <p>The estimated crack length was 0.0462 in. A simulated visual inspection measured 0.0468 in. Add that reading and watch the forecast change without advancing a single flight.</p>
+    <div class="switch" role="group" aria-label="Inspection at flight 3000"><button data-check="before" aria-pressed="true">Before inspection</button><button data-check="after" aria-pressed="false">Add inspection</button></div>
+    <a class="life-link" id="inspect-jump" href="#replay">View this update on all four plots <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="estimate">
+    <p class="overline" id="comparison-label">Before inspection</p>
+    <strong id="comparison-life">15,177</strong> <span>flights remaining</span>
+    <div class="intervals">
+      <div class="interval" id="interval-a"><span>Before inspection</span><span>14,241 – 16,165</span><div class="ruler"><i></i><b></b></div></div>
+      <div class="interval" id="interval-b"><span>After inspection</span><span>14,205 – 16,048</span><div class="ruler"><i></i><b></b></div></div>
+      <div class="ticks"><span>14,000</span><span>15,200</span><span>16,400</span></div>
+    </div>
+    <div class="legend"><span class="shade">95% interval</span><span class="observation-key">Median</span></div>
+    <p id="inspection-caption" role="status"></p>
+  </div>
+ </div>
+</section>
+<section class="life-chapter" id="method">
+ <div class="life-width">
+  <div class="life-heading">
+   <div><p class="overline">03 &nbsp; / &nbsp; Monitoring workflow</p><h2>From part to prediction.</h2></div>
+   <p>Flight counts alone miss differences in load history. A structural model links each strain signal to a location on the part. An inspection adds a direct observation of the crack.</p>
+  </div>
+  <div class="flow" id="flow">
+   <div class="flow-input">
+    <button data-flow="engineering" aria-pressed="true"><strong>Engineering inputs</strong><span>Geometry, materials and structural simulations</span></button>
+    <button data-flow="operation" aria-pressed="false"><strong>Flight history</strong><span>Operational loads and strain measurements</span></button>
+    <button data-flow="inspection" aria-pressed="false"><strong>Inspection records</strong><span>Visual readings and maintenance history</span></button>
+   </div>
+   <div class="route" aria-hidden="true"><i></i></div>
+   <div class="engine"><img src="assets/wm-life.png" alt="PRIME-Life"><span>Proprietary forecast engine</span></div>
+   <div class="route" aria-hidden="true"><i></i></div>
+   <div class="outcome"><span class="overline">Decision support</span><strong id="output-title"></strong><p id="output-copy"></p></div>
+  </div>
+  <div class="flow-note"><p id="flow-description" role="status"></p><button class="life-link" id="run-flow">Play workflow ▷</button></div>
+ </div>
+</section>
+<section class="life-chapter evidence" id="validation">
+ <div class="life-width">
+  <div class="life-heading">
+   <div><p class="overline">04 &nbsp; / &nbsp; Synthetic validation</p><h2>How often did the interval<br>include the crossing?</h2></div>
+   <p>We checked how often the simulated crack reached the study limit within the forecast’s 95% interval. Each part carried equal weight. We scored clevis forecasts in flights and wing panel forecasts in elapsed time.</p>
+  </div>
+  <div class="findings">
+    <article><span>Clevis · Both flanks</span><strong>95.75%</strong><p>Interval coverage for the combined gauge and inspection forecast across 100 paired specimens per flank.</p></article>
+    <article><span>Wing panel · 99 parts</span><strong>95.18%</strong><p>Time interval coverage on panels held out from training. Two early alarms on intact panels remain in the score.</p></article>
+    <article><span>Clevis · Timing error</span><strong>491 <i>→</i> 251</strong><p>Mean absolute error in remaining flights fell compared with the earlier model. The average interval widened from 760 to 1,336 flights.</p></article>
+  </div>
+  <p class="scope"><b>Scope of evidence.</b> Coverage measures how often the interval contained the outcome. Individual forecasts can still miss. Repeated forecasts on one part share information. The clevis starts with an assumed flaw and the plate uses a conditional onset scenario. Remaining life counts flights to a study threshold of 0.400 in for the clevis or 4.7244 in for the plate. These simulated results do not establish structural failure, airworthiness or an approved inspection interval.</p>
+ </div>
+</section>
+<section id="films" class="life-chapter films">
+ <div class="life-width">
+  <div class="life-heading">
+    <div><p class="overline">05 &nbsp; / &nbsp; Video gallery</p><h2>Watch both studies.</h2></div>
+    <p>Compare the full part with the growing crack in a fixed field of view. The forecast videos pair the same views with the measurement history and all four plots.</p>
+  </div>
+  <div class="cinema">
+    <div class="theater">
+     <div class="cinema-bar"><img src="assets/prime-cae-lockup.png" width="1584" height="344" alt="PRIME-CAE"><span id="movie-title">3D clevis · Stress contours</span><span id="movie-flight"></span></div>
+     <video id="movie" controls playsinline preload="none" poster="assets/gazette/prime-life/media/clevis.webp" aria-describedby="film-caption" src="assets/gazette/prime-life/media/clevis.mp4"></video>
+     <div id="film-caption"></div>
+     <a id="film-file" href="assets/gazette/prime-life/media/clevis.mp4" download>Download video · MP4 ↓</a>
+    </div>
+    <div class="playlist" role="group" aria-label="Choose a video">
+      <button data-movie="clevis" aria-pressed="true">Clevis contours <span>20 s</span></button>
+      <button data-movie="plate" aria-pressed="false">Plate contours <span>20 s</span></button>
+      <button data-movie="clevis-forecast" aria-pressed="false">Clevis forecast <span>24 s</span></button>
+      <button data-movie="plate-forecast" aria-pressed="false">Plate forecast <span>24 s</span></button>
+    </div>
+  </div>
+ </div>
+</section>
+<section class="life-chapter close">
+ <div class="life-width">
+  <div class="life-heading">
+   <div><p class="overline">Industrial partnerships</p><h2>Bring your part<br>to a private demo.</h2></div>
+   <div><p>A pilot could compare forecasts with your inspection records and test whether earlier warning helps plan maintenance, reserve spares or reduce unscheduled downtime.</p>
+   <p>We welcome conversations with aircraft operators, manufacturers and investors exploring condition-based maintenance in aerospace, defense, rotorcraft, uncrewed aircraft, space systems and industrial fleets.</p></div>
+  </div>
+  <div class="life-actions">
+    <a class="life-button" href="contact.html?inquiry=technical&amp;topic=prime-life">Request a private demo <span aria-hidden="true">↗</span></a>
+    <a class="life-link" href="contact.html?inquiry=corporate&amp;topic=prime-life">Discuss a partnership ↗</a>
+    <a class="life-link" href="invest.html">Investor information ↗</a>
+    <a class="life-link" href="contact.html">Contact our team ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="foot env" id="company" data-env="navy">
+  <div class="shell foot__in">
+    <div>
+      <img class="foot__logo axiophys-logo" src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
+      <p class="t-micro" style="margin-top:var(--s-4)">PRIME-CAE is a product of AXIOPHYS Inc.</p>
+    </div>
+    <nav class="foot__links" aria-label="Footer"><a href="index.html#about" target="_self">About</a> <a href="index.html#layer" target="_self">PRIME-CAE</a> <a href="news.html" target="_self">News</a> <a href="research.html" target="_self">Research</a> <a href="invest.html" target="_self">Invest</a> <a href="partnership.html" target="_self">Partnerships</a> <a href="contact.html" target="_self">Contact</a></nav>
+    <span class="t-micro">© <span id="year">2026</span> AXIOPHYS Inc.</span>
+  </div>
+</footer>
+</body>
+</html>
