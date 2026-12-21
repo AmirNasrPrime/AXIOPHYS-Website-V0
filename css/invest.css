@@ -1028,13 +1028,13 @@
   background: #e4f2fc;
   color: var(--invest-ink);
 }
-[data-investor-form] :is(input:not([type="checkbox"]), select, textarea) {
+.invest-contact-section .part-form :is(input:not([type="checkbox"]), select, textarea) {
   background: #fff;
   border-color: #8b9cad;
   color: #142536;
   color-scheme: light;
 }
-[data-investor-form] textarea::placeholder {
+.invest-contact-section .part-form textarea::placeholder {
   color: #526579;
 }
 .invest-contact-section .part-form .part-note {
