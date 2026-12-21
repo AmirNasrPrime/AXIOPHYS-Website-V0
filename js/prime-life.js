@@ -45,6 +45,11 @@ const prefix = 'assets/gazette/prime-life/';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const charts = ['crack','life','error','percent'];
 const dialog = el('magnify');
+const embedded = window.frameElement?.hasAttribute('data-life-study');
+if (embedded) {
+  document.body.classList.add('life-embedded');
+  for (const link of all('.close a')) link.target = '_top';
+}
 const hero = el('intro-film');
 const film = el('movie');
 const scale = [1,30,65];
@@ -250,6 +255,8 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();seek(position+(e.key==='ArrowRight'?1:-1));
   } else if (!dialog.open && e.key==='Escape' && el('studio').classList.contains('is-wide')){
     el('studio').classList.remove('is-wide');updateExpand();
+  } else if (embedded && e.key==='Escape' && !dialog.open && !document.fullscreenElement) {
+    window.parent.postMessage({type:'axiophys-demo-close'}, location.origin);
   }
 });
 

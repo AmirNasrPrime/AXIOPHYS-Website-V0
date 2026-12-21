@@ -46,6 +46,7 @@
   const tabList = demoDialog.querySelector('[role="tablist"]');
   const tabs = [...tabList.querySelectorAll('[role="tab"]')];
   const viewport = demoDialog.querySelector('.invest-demo-viewport');
+  const studyPanel = document.getElementById('invest-demo-prime-life');
   const narrow = matchMedia('(max-width: 760px)');
   let demoOpener;
 
@@ -59,6 +60,13 @@
     }
   }
 
+  // Removing the frame stops the replay without a blank entry in browser history.
+  function showStudy(visible) {
+    const frame = studyPanel.querySelector('iframe');
+    if (!visible) frame?.remove();
+    else if (!frame) studyPanel.append(studyPanel.querySelector('template').content.cloneNode(true));
+  }
+
   function selectTab(activeTab) {
     pauseVideos();
     for (const tab of tabs) {
@@ -67,6 +75,7 @@
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
       panel.hidden = !selected;
+      if (panel === studyPanel) showStudy(selected);
       if (selected) {
         const frame = panel.querySelector('iframe[data-src]');
         if (frame && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
@@ -74,9 +83,7 @@
     }
     viewport.scrollTop = 0;
     activeTab.focus({ preventScroll: true });
-    if (narrow.matches) {
-      activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    activeTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
   updateTabOrientation();
@@ -122,6 +129,7 @@
   });
   demoDialog.addEventListener('close', () => {
     pauseVideos();
+    showStudy(false);
     demoOpener?.focus({ preventScroll: true });
   });
 })();

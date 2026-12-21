@@ -98,6 +98,33 @@
 }
 .invest-showcase-feature figcaption span { flex: 1 1 44ch; }
 .invest-showcase-feature .invest-figure-hint { color: var(--invest-editorial-light); margin: 0; }
+.invest-life {
+  gap: clamp(20px, 2.5vw, 40px);
+  padding: clamp(18px, 2.25vw, 34px);
+  margin-bottom: 0;
+}
+.invest-life-mark { width: clamp(142px, 13vw, 186px); height: auto; margin-bottom: 22px; }
+.invest-editorial .invest-life h2 { font-size: clamp(1.78rem, 2.85vw, 2.82rem); line-height: 1.06; }
+.invest-life p { font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+.invest-life-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 20px; font-size: .92rem; font-weight: 600; }
+.invest-life-actions a { display: inline-flex; align-items: center; min-height: 42px; }
+.invest-life-actions .invest-button { padding: 10px 15px; gap: 12px; }
+@media (max-width: 972px) and (min-width: 761px), (max-width: 680px) {
+  .invest-life { grid-template-columns: minmax(0, 1fr); }
+  .invest-life .gazette-demo-whirl__image { order: 0; }
+}
+@media (max-width: 1120px) {
+  .invest-life-actions { font-size: .86rem; gap: 3px 14px; }
+  .invest-life-actions .invest-button { padding-inline: 12px; gap: 7px; }
+}
+
+/* Let the embedded study own the scroll area, including on phones. */
+.invest-life-page { display: none; color: #a5dafa; font-size: .9rem; margin: 0 14px 0 auto; }
+.invest-life-page:hover { text-decoration: underline; }
+.invest-demo-dialog:has(#invest-tab-prime-life[aria-selected="true"]) .invest-life-page { display: block; }
+.invest-demo-viewport:has(> #invest-demo-prime-life:not([hidden])) { padding: 0; overflow: hidden; background: #071420; }
+#invest-demo-prime-life { height: 100%; }
+#invest-demo-prime-life iframe { display: block; width: 100%; height: 100%; border: 0; }
 .invest-showcase-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(12px, 4vw, 42px); margin-top: 12px; }
 .invest-showcase-links button {
   display: flex;

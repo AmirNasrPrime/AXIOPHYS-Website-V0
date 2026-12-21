@@ -70,7 +70,8 @@
     <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
     <link href="css/partnership.css?v=required-labels" rel="stylesheet" />
     <link href="css/invest.css?v=investor-contact-panel" rel="stylesheet" />
-    <link href="css/invest-editorial.css?v=founder-restored" rel="stylesheet" />
+    <link href="css/gazette-whirl.css?v=1" rel="stylesheet" />
+    <link href="css/invest-editorial.css?v=prime-life-1" rel="stylesheet" />
   </head>
   <body class="invest-page" data-page-contents="">
     <header class="nav" data-env="navy" id="nav">
@@ -238,6 +239,7 @@
         <div class="invest-wrap">
           <a href="#evidence">Evidence</a>
           <a href="#product">Product</a>
+          <a href="#prime-life">PRIME-Life</a>
           <a href="#engineering-economics">Engineering economics</a>
           <a href="#benchmarks">Benchmarks</a>
           <a href="#commercial">Market &amp; strategy</a>
@@ -267,6 +269,15 @@
                 type="button"
               >
                 PRIME-CAE platform
+              </button>
+            </li>
+            <li>
+              <button
+                aria-haspopup="dialog"
+                data-open-demo="prime-life"
+                type="button"
+              >
+                PRIME-Life
               </button>
             </li>
             <li>
@@ -320,7 +331,7 @@
                 data-open-demo="guided-waves"
                 type="button"
               >
-                PRIME-Life
+                Guided waves
               </button>
             </li>
           </ul>
@@ -443,6 +454,28 @@
                   >Saved pylon modes and historical prediction results</small
                 >
               </button>
+            </div>
+          </section>
+
+          <section id="prime-life" class="invest-chapter" aria-labelledby="invest-life-title">
+            <div class="gazette-demo-whirl invest-life">
+              <div>
+                <img class="invest-life-mark" src="assets/wm-life-color.png" alt="PRIME-Life" width="900" height="73" />
+                <h2 id="invest-life-title">Intelligent component health management</h2>
+                <p>
+                  PRIME-Life brings structural simulation into maintenance
+                  planning. Strain readings and visual inspections update the
+                  forecast of how many flights remain before a crack reaches a
+                  chosen size.
+                </p>
+                <div class="invest-life-actions">
+                  <a class="invest-button" href="prime-life.html">Explore the demo <span aria-hidden="true">→</span></a>
+                  <a href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=health-1" download>Executive brief (PDF)</a>
+                </div>
+              </div>
+              <a class="gazette-demo-whirl__image" href="prime-life.html" aria-label="Explore the PRIME-Life demo">
+                <img src="assets/gazette/prime-life/media/hero.webp?v=opening-1" width="1440" height="1080" loading="lazy" decoding="async" alt="Simulated clevis at flight 15,000 with a close-up of the crack at the bore and a forecast of 3,139 remaining flights" />
+              </a>
             </div>
           </section>
 
@@ -1041,8 +1074,9 @@
             <details class="invest-evidence-details">
               <summary>Explore the PRIME-CAE module roadmap</summary>
               <p>
-                PRIME-COPILOT supervised workflows and PRIME-LIFE guided-wave
-                research have been demonstrated. The development roadmap
+                Demonstrations include supervised PRIME-COPILOT workflows,
+                PRIME-Life crack growth forecasts and guided-wave research.
+                The development roadmap
                 includes PRIME-DESIGN, AI Factory, PRIME-WORKFLOW and Simulation
                 Team Centers.
               </p>
@@ -1193,6 +1227,9 @@
     >
       <header class="invest-demo-header">
         <h2 id="invest-demo-dialog-title">Demos</h2>
+        <a class="invest-life-page" href="prime-life.html" target="_blank" rel="noopener">
+          Open full study <span aria-hidden="true">↗</span>
+        </a>
         <form method="dialog">
           <button aria-label="Close demo" type="submit">×</button>
         </form>
@@ -1221,6 +1258,15 @@
           type="button"
         >
           PRIME-CAE platform</button
+        ><button
+          aria-controls="invest-demo-prime-life"
+          aria-selected="false"
+          id="invest-tab-prime-life"
+          role="tab"
+          tabindex="-1"
+          type="button"
+        >
+          PRIME-Life</button
         ><button
           aria-controls="invest-demo-verification"
           aria-selected="false"
@@ -1275,7 +1321,7 @@
           tabindex="-1"
           type="button"
         >
-          PRIME-Life
+          Guided waves
         </button>
       </div>
       <div class="invest-demo-viewport invest-main">
@@ -1477,9 +1523,9 @@
                 </dd>
               </div>
               <div>
-                <dt>PRIME-LIFE</dt>
+                <dt>PRIME-Life</dt>
                 <dd>
-                  <strong>Planned</strong>Health monitoring and digital twins
+                  <strong>Research demo</strong>Crack growth and remaining life forecasts
                 </dd>
               </div>
             </dl>
@@ -1494,9 +1540,8 @@
               <summary>Technical notes</summary>
               <p>
                 Shared infrastructure and UI across distinct future products is
-                the long-term vision, not a launch commitment. PRIME-LIFE,
-                PRIME-STRUCT, PRIME-ROBOTICS and PRIME-SCIENCE remain future
-                directions.
+                the long-term vision. PRIME-Life demonstrates simulated cases.
+                Field validation and commercial deployment remain future milestones.
               </p>
             </details>
           </article>
@@ -1555,6 +1600,22 @@
               </p>
             </details>
           </article>
+        </section>
+        <section
+          aria-labelledby="invest-tab-prime-life"
+          hidden
+          id="invest-demo-prime-life"
+          role="tabpanel"
+          tabindex="0"
+        >
+          <template>
+            <iframe
+              title="PRIME-Life interactive study of a 3D clevis and a 2D wing panel"
+              src="prime-life.html"
+              data-life-study
+              allowfullscreen
+            ></iframe>
+          </template>
         </section>
         <section
           aria-labelledby="invest-tab-verification"
@@ -2350,24 +2411,24 @@
           <article class="invest-deck-slide" data-deck-slide="15">
             <h3>From simulation to asset health intelligence</h3>
             <p class="invest-section-lede">
-              PRIME-LIFE: AI-enabled monitoring and physics-informed digital
-              twins for efficient diagnosis, prognosis, and risk management.
+              Guided waves could give PRIME-Life another way to detect changes
+              in a component between visual inspections.
             </p>
             <div class="invest-pair invest-deck-pylon">
               <figure>
                 <a
-                  aria-label="Enlarge figure: PRIME-LIFE research figure showing simulated guided-wave sensor histories"
+                  aria-label="Enlarge simulated guided-wave sensor histories"
                   data-enlarge-figure=""
                   href="assets/invest/sensor-histories.webp"
                   ><img
-                    alt="PRIME-LIFE research figure showing simulated guided-wave sensor histories"
+                    alt="Simulated guided-wave sensor histories"
                     height="2250"
                     loading="lazy"
                     src="assets/invest/sensor-histories.webp"
                     width="3999"
                 /></a>
                 <figcaption>
-                  Actual simulated sensor histories • research evidence
+                  Simulated sensor histories • research evidence
                   <a
                     class="invest-figure-hint"
                     href="assets/invest/sensor-histories.webp"
@@ -2411,10 +2472,9 @@
             <details class="invest-deck-notes">
               <summary>Technical notes</summary>
               <p>
-                PRIME-LIFE is a planned product module. Sensor integration,
-                experimental validation and field deployment remain future
-                milestones. Explore potential NDE/SHM applications without
-                claiming production readiness.
+                The <a href="prime-life.html">PRIME-Life demo</a> uses simulated
+                strain readings and visual inspections. Integrating guided-wave
+                sensors would require separate experimental validation.
               </p>
             </details>
           </article>
@@ -2460,6 +2520,7 @@
     <script src="js/site-page.js?v=invest-scroll" type="module"></script>
     <script defer src="js/contact.js?v=investor-inquiry"></script>
     <script defer src="js/dispersion-frame.js?v=invest"></script>
-    <script defer="" src="js/invest.js?v=thesis-callout"></script>
+    <script defer="" src="js/invest.js?v=prime-life-1"></script>
+    <script defer src="js/scroll-video.js?v=1"></script>
   </body>
 </html>

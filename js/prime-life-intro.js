@@ -3,7 +3,6 @@
   const video = document.getElementById('intro-film');
   const button = document.getElementById('intro-play');
   const progress = document.getElementById('intro-progress');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const controls = document.querySelector('.intro-controls');
   let started = false;
 
@@ -22,12 +21,14 @@
   button.addEventListener('click', () => video.paused ? play() : video.pause());
   for (const event of ['play', 'pause', 'ended']) video.addEventListener(event, updateLabel);
   video.addEventListener('timeupdate', () => { progress.value = video.currentTime; });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
-  reduced.addEventListener('change', () => { if (reduced.matches) video.pause(); });
   video.controls = false;
   controls.hidden = false;
 
-  // Wait until the preview is in view. Never restart after a visitor pauses it.
+  // Keep the standalone preview working on pages without the shared player.
+  if (document.querySelector('script[src^="js/scroll-video.js"]')) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+  reduced.addEventListener('change', () => { if (reduced.matches) video.pause(); });
   const visibility = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) video.pause();
     if (entry.intersectionRatio >= 0.4 && !started && !document.hidden &&

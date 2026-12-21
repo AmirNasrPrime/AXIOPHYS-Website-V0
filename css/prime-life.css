@@ -2,6 +2,12 @@
 .life-page{--sea:#68dfd1;--sky:#87cdff;--muted:#adc4d9;--line:#2b4256;--glass:#0e2031;--base:#071420;--plot:#09131e;--section:clamp(60px,6.3vw,116px);background:var(--base);color:#f2f8ff;font-size:16px;line-height:1.55}
 .life-page .nav__a[aria-current=page]{color:var(--sky)}
 .life-page main{--intro:var(--nav-h);overflow:clip}
+/* Invest provides its own navigation and close control around the same study. */
+.life-embedded :is(.nav,.menu,.return,.foot,.close a[href="invest.html"]){display:none}
+.life-embedded main{--intro:0px;--nav-h:0px}
+.life-embedded .life-intro .intro-split{padding-top:12px}
+/* Direct chapter links should land immediately, without playing clips on the way. */
+html:has(.life-chapter:target){scroll-behavior:auto}
 .life-skip{position:fixed;inset:10px auto auto 10px;z-index:100;padding:10px 16px;background:white;color:#073651;transform:translateY(-150%)}
 .life-skip:not(:focus){visibility:visible;clip-path:inset(100%);width:1px;height:1px;padding:0;overflow:hidden}
 .life-skip:focus{transform:none}
@@ -82,6 +88,9 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
 .legend .shade::before{border:0;height:10px;background:#a99af469}
 .tile .zoom{position:relative;display:block;width:100%;margin:auto;cursor:zoom-in;line-height:1}
 .tile .zoom img{width:100%;height:auto;object-fit:contain;max-height:var(--limit,none)}
+/* Keep the gallery in place when the replay loads above a deep link. */
+.tile .zoom img:not([src]){aspect-ratio:12/5}
+.tile:is(.model,.closeup) .zoom img:not([src]){aspect-ratio:10/7}
 .tile:is(.model,.closeup){padding:14px 0 0;overflow:hidden;--limit:clamp(181px,15.4vw,255px)}
 .tile:is(.model,.closeup) h3{padding:0 16px 9px}
 .tile:is(.model,.closeup) .zoom{margin:auto 0}
