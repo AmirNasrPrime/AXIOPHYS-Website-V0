@@ -13,7 +13,7 @@
 <meta property="og:title" content="PRIME-Life | How many flights remain?">
 <meta property="og:description" content="A hands-on structural health monitoring demonstration for two simulated aerospace components.">
 <meta property="og:url" content="https://axiophys.com/prime-life.html">
-<meta property="og:image" content="https://axiophys.com/assets/gazette/prime-life/media/hero.webp">
+<meta property="og:image" content="https://axiophys.com/assets/gazette/prime-life/media/hero.webp?v=opening-1">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
@@ -23,10 +23,10 @@
 <link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
 <link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
 <link rel="stylesheet" href="css/site-fixes.css?v=4"><link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
-<link rel="stylesheet" href="css/prime-life.css">
-<link rel="preload" as="image" href="assets/gazette/prime-life/media/hero.webp">
+<link rel="stylesheet" href="css/prime-life.css?v=opening-1">
+<link rel="preload" as="image" href="assets/gazette/prime-life/media/hero.webp?v=opening-1">
 <script type="module" src="js/site-page.js"></script>
-<script defer src="js/prime-life.js"></script>
+<script defer src="js/prime-life.js?v=opening-1"></script>
 </head>
 <body class="life-page">
 <a href="#replay" class="life-skip">Skip to the interactive replay</a>
@@ -78,8 +78,8 @@
         </div>
       </div>
       <div class="hero-film">
-        <video id="intro-film" muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp"
-          data-src="assets/gazette/prime-life/media/hero.mp4" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
+        <video id="intro-film" muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
+          data-src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
         <div class="intro-controls">
           <button id="intro-play" type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span> Play</button>
           <progress max="20" value="0" id="intro-progress" aria-label="Opening animation"></progress>
@@ -98,7 +98,7 @@
       <div><p class="overline">01 &nbsp; / &nbsp; Interactive replay</p><h2>Follow the crack.</h2></div>
       <p>Two parts can fly the same number of missions and accumulate different damage. Choose a simulated part, then step through the readings to see how its forecast changes.</p>
     </div>
-    <noscript><p>Turn on JavaScript to use the replay. The executive brief and the <a href="assets/gazette/prime-life/media/clevis-forecast.mp4">clevis</a> and <a href="assets/gazette/prime-life/media/plate-forecast.mp4">plate</a> videos are also available directly.</p></noscript>
+    <noscript><p>Turn on JavaScript to use the replay. The executive brief and the <a href="assets/gazette/prime-life/media/clevis-forecast.mp4?v=opening-1">clevis</a> and <a href="assets/gazette/prime-life/media/plate-forecast.mp4?v=opening-1">plate</a> videos are also available directly.</p></noscript>
     <div class="studio" id="studio" role="region" aria-label="PRIME-Life simulation player">
       <div class="studio-head">
         <img width="1584" height="344" src="assets/prime-cae-lockup.png" alt="PRIME-CAE">
@@ -127,7 +127,7 @@
       <div class="options">
         <label>Contour <select id="quantity"><option value="mises">von Mises stress</option><option value="strain">Axial strain</option><option value="stress">Axial stress</option><option value="displacement">Displacement</option></select></label>
         <label id="camera-control">View <select id="camera"><option value="full">Isometric</option><option value="left">Left</option><option value="front">Front</option><option value="side">Side</option><option value="rear">Rear</option></select></label>
-        <label>Detail deformation <input id="factor" type="range" min="0" max="2" value="0" step="1"><output id="scale" for="factor">0×</output></label>
+        <label>Detail opening <input id="factor" type="range" min="0" max="2" value="1" step="1"><output id="scale" for="factor">30×</output></label>
         <span class="colorbar">Low <i></i> High</span>
       </div>
       <div class="boards">
@@ -168,8 +168,8 @@
     </div>
     <div class="read-guide">
       <p><b>Reading the plots.</b> Select any view to enlarge it. The timeline samples 12 checkpoints at unequal flight intervals. The clevis replay continues past an inspection alert to compare the forecast with the simulated outcome. The orange line shows the trajectory inferred from the available readings. The shaded band is a 95% model interval. The inferred line, mean and median may overlap.</p>
-      <details><summary>What do the colors, dots and errors mean?</summary><p>The contours show relative field values at a reference load. Blue indicates low values and red indicates high values within each field. Both views use the simulated crack. Deformation changes only the detail view. With the slider at zero, the part stays still.</p>
-      <p>The orange line uses strain alone on the clevis. The dots represent selected visual readings on the clevis and strain-based estimates on the plate. The plate has no visual inspections. Gray areas on the plate lie outside the exported field. At the branch change the nearest available field is shown on each side.</p>
+      <details><summary>What do the colors, dots and errors mean?</summary><p>The contours show relative field values at a reference load. Blue indicates low values and red indicates high values within each field. Both views use the simulated crack. The camera and the surrounding geometry stay fixed. The gap shows how far the crack faces separate under the reference load. The overview magnifies this opening 30×. Select 1×, 30× or 65× in the detail view. At 1× the gap can be smaller than a pixel. Crack lengths are always in physical inches.</p>
+      <p>The orange line uses strain alone on the clevis. The dots represent selected visual readings on the clevis and strain-based estimates on the plate. The plate has no visual inspections. Gray areas on the plate lie outside the exported field. The opening is interpolated between solved crack lengths on the same branch. The surrounding contours use the nearest available field at the branch change.</p>
       <p>Positive error means the median forecast overestimated the remaining flights. The percentage plot uses a signed logarithmic scale. Relative error is undefined when actual life reaches zero. The crack forecast extends ahead of the latest reading and its band ends where both bounds are available.</p></details>
     </div>
   </div>
@@ -199,14 +199,14 @@
 <section class="life-chapter" id="method">
  <div class="life-width">
   <div class="life-heading">
-   <div><p class="overline">03 &nbsp; / &nbsp; Monitoring workflow</p><h2>From part to prediction.</h2></div>
-   <p>Flight counts alone miss differences in load history. A structural model links each strain signal to a location on the part. An inspection adds a direct observation of the crack.</p>
+   <div><p class="overline">03 &nbsp; / &nbsp; Monitoring workflow</p><h2>From measurements to remaining life.</h2></div>
+   <p>PRIME-Life estimates crack length from strain gauge readings. It uses strain data, visual inspection measurements or both to forecast crack growth and estimate each part’s remaining useful life (RUL) with a 95% prediction interval.</p>
   </div>
   <div class="flow" id="flow">
    <div class="flow-input">
-    <button data-flow="engineering" aria-pressed="true"><strong>Engineering inputs</strong><span>Geometry, materials and structural simulations</span></button>
-    <button data-flow="operation" aria-pressed="false"><strong>Flight history</strong><span>Operational loads and strain measurements</span></button>
-    <button data-flow="inspection" aria-pressed="false"><strong>Inspection records</strong><span>Visual readings and maintenance history</span></button>
+    <button data-flow="engineering" aria-pressed="true"><strong>Structural model</strong><span>Geometry, materials and flight loads</span></button>
+    <button data-flow="operation" aria-pressed="false"><strong>Strain gauge data</strong><span>PRIME-Life can connect directly to a compatible data pipeline or import readings from a CSV file.</span></button>
+    <button data-flow="inspection" aria-pressed="false"><strong>Visual inspections</strong><span>Engineers can manually enter the measured crack length and flight number.</span></button>
    </div>
    <div class="route" aria-hidden="true"><i></i></div>
    <div class="engine"><img src="assets/wm-life.png" alt="PRIME-Life"><span>Proprietary forecast engine</span></div>
@@ -234,14 +234,14 @@
  <div class="life-width">
   <div class="life-heading">
     <div><p class="overline">05 &nbsp; / &nbsp; Video gallery</p><h2>Watch both studies.</h2></div>
-    <p>Compare the full part with the growing crack in a fixed field of view. The forecast videos pair the same views with the measurement history and all four plots.</p>
+    <p>Watch the crack faces separate under load. Both views stay fixed and magnify the opening 30×. The forecast videos show how each new reading changes the remaining life estimate.</p>
   </div>
   <div class="cinema">
     <div class="theater">
-     <div class="cinema-bar"><img src="assets/prime-cae-lockup.png" width="1584" height="344" alt="PRIME-CAE"><span id="movie-title">3D clevis · Stress contours</span><span id="movie-flight"></span></div>
-     <video id="movie" controls playsinline preload="none" poster="assets/gazette/prime-life/media/clevis.webp" aria-describedby="film-caption" src="assets/gazette/prime-life/media/clevis.mp4"></video>
+     <div class="cinema-bar"><span id="movie-title">3D clevis · Stress contours</span><span id="movie-flight"></span></div>
+     <video id="movie" controls playsinline preload="none" poster="assets/gazette/prime-life/media/clevis.webp?v=opening-1" aria-describedby="film-caption" src="assets/gazette/prime-life/media/clevis.mp4?v=opening-1"></video>
      <div id="film-caption"></div>
-     <a id="film-file" href="assets/gazette/prime-life/media/clevis.mp4" download>Download video · MP4 ↓</a>
+     <a id="film-file" href="assets/gazette/prime-life/media/clevis.mp4?v=opening-1" download>Download video · MP4 ↓</a>
     </div>
     <div class="playlist" role="group" aria-label="Choose a video">
       <button data-movie="clevis" aria-pressed="true">Clevis contours <span>20 s</span></button>

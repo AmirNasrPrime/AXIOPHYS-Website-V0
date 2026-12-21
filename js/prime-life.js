@@ -47,7 +47,7 @@ const charts = ['crack','life','error','percent'];
 const dialog = el('magnify');
 const hero = el('intro-film');
 const film = el('movie');
-const scale = [0,30,65];
+const scale = [1,30,65];
 const describe = {
   prior: 'Starting forecast', inspection: 'Inspection added', gauges: 'Strain update',
   alarm: 'Detection signal', crossing: 'End of replay'
@@ -94,7 +94,7 @@ function contents(key, index) {
 function imageFiles(key,index,field,view,mult) {
   const fieldStep = key==='clevis' && index===3 ? 2 : index;
   const base = prefix+'fields/'+key+'-'+fieldStep+'-'+field+'-';
-  const files = {full:base+(key==='clevis'?view:'full')+'.webp',tip:base+['tip0','tip30','tip'][mult]+'.webp'};
+  const files = {full:base+(key==='clevis'?view:'full')+'.webp?v=opening-1',tip:base+['tip0','tip30','tip'][mult]+'.webp?v=opening-1'};
   for (const plot of charts) files[plot] = prefix + (compact.matches?'compact/':'charts/') + key+'-'+index+'-'+plot+'.webp';
   return files;
 }
@@ -126,7 +126,7 @@ async function move(index) {
     lastFrame = {key,position,mult,field,view:el('camera').value};
     write('step',(position+1)+' / '+count());
     write('scale',scale[mult]+'×');
-    el('factor').setAttribute('aria-valuetext',scale[mult]+' times displacement');
+    el('factor').setAttribute('aria-valuetext',scale[mult]+' times crack opening');
     el('position').setAttribute('aria-valuetext','Flight '+labels.flight+', '+labels.event);
     choose('study',key);
     el('camera-control').hidden = key==='plate';
@@ -164,7 +164,7 @@ function setStudy(key, index = key === 'clevis' ? 8 : 9) {
   stop();
   study=key;
   el('camera').value='full';
-  el('factor').value='0';
+  el('factor').value='1';
   move(index);
 }
 all('[data-study]').forEach(b => b.onclick = () => setStudy(b.dataset.study));
@@ -208,7 +208,7 @@ function updateDialog() {
   el('large').alt=src.alt;
   el('large').src=src.src;
   const legend=src.closest('section').querySelector('.legend');
-  const note = el('quantity').selectedOptions[0].text+' · '+shown.length+' · '+(zoomTarget==='tip'?'Detail at '+el('scale').textContent:'Undeformed overview');
+  const note = el('quantity').selectedOptions[0].text+' · '+shown.length+' · '+(zoomTarget==='tip'?'Opening '+el('scale').textContent:'Opening 30×');
   const caption=el('big-caption');
   caption.replaceChildren();
   if (legend) caption.append(legend.cloneNode(true));
@@ -278,9 +278,9 @@ click('inspect-jump',()=>setStudy('clevis',inspection));
 compare('before');
 
 const paths = {
- engineering:['Structural response','See where loads concentrate stress in the part.','Choose a part and load case to put the measured strain in context.'],
- operation:['Estimated damage','Follow the estimated crack length and the uncertainty around it.','The simulated strain history provides new information between inspections.'],
- inspection:['Remaining life','Compare an updated forecast with the earlier range of remaining flights.','A direct crack reading can move the forecast in either direction. Maintenance history provides context for engineering review.']
+ engineering:['Structural response','The model predicts how much strain each gauge will measure under load.','Both examples replay simulated measurements.'],
+ operation:['Estimated crack length','New readings update the estimated crack length between inspections.','The wing panel forecast uses strain readings alone.'],
+ inspection:['Remaining useful life','A measured crack length updates the forecast of flights to the crack size limit.','The clevis inspection reduced the forecast by 74 flights.']
 };
 let flowTimer;
 function updatePath(key) {
@@ -302,8 +302,8 @@ click('run-flow',()=>flowTimer ? endFlow() : trace(0));
 updatePath('engineering');
 
 const captions={
- clevis:['3D clevis · Stress contours','The full clevis and the same bore at higher magnification. The crack starts at the bore and extends to the right. Colors show relative von Mises stress.'],
- plate:['2D plate · Stress contours','The plate and its crack region stay fixed. Growth starts toward the oval opening, then transfers to the other side of the hole. Gray areas lack field data.'],
+ clevis:['3D clevis · Stress contours','The crack grows from the pin bore. The gap is widest at the bore and closes at the tip. Colors show relative von Mises stress.'],
+ plate:['2D plate · Stress contours','The crack grows toward the oval opening, then extends from the other side of hole 6. Gray marks the area outside the recorded stress field.'],
  'clevis-forecast':['3D clevis · Forecast','At six seconds the visual inspection changes the forecast at flight 3,000. The history of issued predictions is preserved.'],
  'plate-forecast':['2D plate · Forecast','At 18 seconds, the forecast at flight 170,000 is five flights short of the simulated remaining life. Relative error is undefined at the end.']
 };
@@ -333,22 +333,21 @@ if (film.requestVideoFrameCallback) {
 } else film.ontimeupdate=film.onseeked;
 function selectFilm(key) {
   movieKey=key;
-  el('film-file').href=prefix+'media/'+key+'.mp4';
+  el('film-file').href=prefix+'media/'+key+'.mp4?v=opening-1';
   updateClock(key==='clevis-forecast'?16:key==='plate-forecast'?18:14);
   const [name,caption]=captions[key];
   choose('movie',key);
   film.setAttribute('aria-label',name);
   write('movie-title',name);write('film-caption',caption);
   film.classList.toggle('forecast-film',key.endsWith('forecast'));
-  film.parentElement.querySelector('.cinema-bar img').hidden=key.endsWith('forecast');
 }
 selectFilm('clevis');
 all('[data-movie]').forEach(b=>b.onclick=()=>{
   const key=b.dataset.movie;
   if (b.getAttribute('aria-pressed')!=='true') {
     selectFilm(key);
-    film.poster=prefix+'media/'+key+'.webp';
-    film.src=prefix+'media/'+key+'.mp4';
+    film.poster=prefix+'media/'+key+'.webp?v=opening-1';
+    film.src=prefix+'media/'+key+'.mp4?v=opening-1';
   }
   film.play().catch(()=>{film.controls=true;});
 });
