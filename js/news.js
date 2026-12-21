@@ -1,5 +1,5 @@
-import { initNav } from './sections/nav.js';
-initNav();
+import { initPageNavigation } from './sections/nav.js?v=shared-header-1';
+initPageNavigation();
 // Fit the complete interactive document inside its full-width media canvas.
 const viewerHeights = new WeakMap();
 function fitViewer(frame) {

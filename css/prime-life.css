@@ -1,6 +1,5 @@
 /* The product demonstration inherits the company header, footer and type tokens. */
 .life-page{--sea:#68dfd1;--sky:#87cdff;--muted:#adc4d9;--line:#2b4256;--glass:#0e2031;--base:#071420;--plot:#09131e;--section:clamp(60px,6.3vw,116px);background:var(--base);color:#f2f8ff;font-size:16px;line-height:1.55}
-.life-page .nav__a[aria-current=page]{color:var(--sky)}
 .life-page main{--intro:var(--nav-h);overflow:clip}
 /* Invest provides its own navigation and close control around the same study. */
 .life-embedded :is(.nav,.menu,.return,.foot,.close a[href="about.html"]){display:none}

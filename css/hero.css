@@ -22,7 +22,7 @@
 .nav__a{position:relative;padding:12px 15px;border-radius:6px;
   font-size:var(--fs-nav);font-weight:500;color:var(--tod-2);white-space:nowrap;
   transition:color var(--t-fast)}
-.nav__a:hover,.nav__a.active{color:var(--tod-1)}
+.nav__a:hover,.nav__a[aria-current="page"],.menu a[aria-current="page"]{color:var(--tod-1)}
 /* an illuminated baseline plus a small engineering marker */
 .nav__ind{position:absolute;bottom:4px;height:var(--lw-2);border-radius:2px;
   background:var(--prime-lift);box-shadow:0 0 12px var(--prime-lift);opacity:0}

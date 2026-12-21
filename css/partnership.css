@@ -1091,14 +1091,6 @@
   display: block;
 }
 
-@media (min-width: 901px) {
-  .part-page {
-    --nav-h: 82px;
-  }
-  .part-page .nav__logo {
-    width: clamp(280px, 28vw, 400px);
-  }
-}
 @media (max-width: 1020px) {
   .part-hero-model-field img {
     width: 107%;

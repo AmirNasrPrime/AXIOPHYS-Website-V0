@@ -1,6 +1,5 @@
 /* Shared News and Publications design for AXIOPHYS and PRIME-CAE. */
 .news-page{background:#f3f6f9;color:#11253a}
-.news-page .nav__a[aria-current="page"]{color:#76cafa}
 .news-hero{padding:calc(var(--nav-h) + 72px) 0 76px;background:#030a14;color:#f5f9ff;border-bottom:1px solid #23394f}
 .news-kicker{font-family:var(--font-mono);font-size:.875rem;letter-spacing:.1em;text-transform:uppercase;color:#76cafa;margin-bottom:24px}
 .news-hero h1{font-family:var(--font-sans);font-size:clamp(2.8rem,6vw,5.8rem);line-height:1.06;letter-spacing:-.045em;font-weight:500;max-width:1000px}
@@ -70,7 +69,7 @@
 .news-page h1,.news-page h2,.news-page h3,.news-page figcaption{overflow-wrap:anywhere}
 .news-entry__thumbnail img,.news-demo img,.news-wave-video{max-width:100%}
 .news-filters button{flex-shrink:0}
-@media(max-width:480px){.news-page .nav__brand{min-width:0}.news-page .nav__logo{max-width:100%}.news-article{padding-inline:18px}.news-content{padding-inline:18px}.news-page .news-hero .shell{padding-inline:18px}.news-dispersion iframe{height:900px}.news-demo figcaption{padding:16px}.news-feature__copy{padding:24px}}
+@media(max-width:480px){.news-article{padding-inline:18px}.news-content{padding-inline:18px}.news-page .news-hero .shell{padding-inline:18px}.news-dispersion iframe{height:900px}.news-demo figcaption{padding:16px}.news-feature__copy{padding:24px}}
 
 .news-cube-video{margin-bottom:56px}.news-cube-video>h2{font-family:var(--font-sans);font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.2;font-weight:500;margin-bottom:24px}.news-cube-video video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff}
 

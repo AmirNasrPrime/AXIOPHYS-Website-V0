@@ -1,6 +1,6 @@
-import { initNav } from './sections/nav.js';
+import { initPageNavigation } from './sections/nav.js?v=shared-header-1';
 import { initGazetteSky } from './gazette-sky.js?v=8';
-initNav();
+initPageNavigation();
 
 const header = document.querySelector('#nav');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
