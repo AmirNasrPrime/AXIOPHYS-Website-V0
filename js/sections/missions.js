@@ -8,7 +8,7 @@ import { initProductBrand } from './product-brand.js';
 
      0  the full words "Physics Reliability In Mechanical Engineering"
      1  the words gather into the PRIME-CAE logo
-     2  "What do we optimize?" appears
+     2  the heading above the four figures appears
      3–6  one figure card each: the previous card disappears at once and the
           next appears whole
 
