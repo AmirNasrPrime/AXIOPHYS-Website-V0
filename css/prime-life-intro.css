@@ -6,6 +6,10 @@
 }
 .life-intro.section{padding-block:clamp(46px,6svh,88px);overflow:clip}
 .life-intro.section .intro-split{padding-block:0}
+.life-tagline{
+  display:block;margin-bottom:clamp(14px,1.4vw,22px);color:var(--sky);
+  font-size:clamp(.75rem,1vw,.9375rem);line-height:1.5;letter-spacing:.07em;text-wrap:balance
+}
 .life-intro :focus-visible{outline:3px solid #efaa43;outline-offset:3px}
 .life-intro :is(button,a){touch-action:manipulation}
 .life-intro .intro-title{font-family:var(--font-sans);font-weight:550;text-wrap:balance;
