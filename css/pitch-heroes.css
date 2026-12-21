@@ -1,0 +1,206 @@
+/* The navigation already occupies the top of the window. Keep the evidence
+   row at the foot of the opening view, allowing normal scroll at high zoom. */
+.invest-main .invest-intro,
+.part-hero {
+  --opening: calc(100dvh - var(--nav-h) - env(safe-area-inset-top, 0px));
+  --space: clamp(8px, 2.2dvh, 26px);
+  --gutter: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block: 0 env(safe-area-inset-bottom);
+}
+.invest-intro > .invest-wrap,
+.part-hero {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: var(--opening);
+}
+.invest-intro > .invest-wrap {
+  min-height: calc(var(--opening) - 1px - env(safe-area-inset-bottom));
+}
+.invest-intro > .invest-wrap,
+.part-hero .part-shell {
+  width: min(100% - 2 * var(--gutter), 96rem);
+}
+.invest-main .invest-cover-layout,
+.part-hero-grid {
+  padding-block: var(--space);
+  gap: clamp(14px, 3vw, 52px);
+  min-height: 0;
+}
+.part-hero-stage { display: grid; }
+.invest-main .invest-intro .invest-signal { margin-top: 0; }
+.invest-signal > div,
+.part-hero-metrics div {
+  padding: clamp(6px, 1.8dvh, 24px) clamp(8px, 1.7vw, 30px);
+}
+.invest-signal dt { font-size: clamp(1.25rem, min(3vw, 4.6dvh), 2.8rem); }
+.part-hero-metrics dt { font-size: clamp(1.5rem, min(3.65vw, 6dvh), 3.8rem); }
+.invest-signal dd, .part-hero-metrics dd { margin-top: clamp(3px, .7dvh, 8px); }
+
+/* Let both the window width and the space above the metrics set the scale. */
+.invest-main .invest-intro h1 {
+  font-size: clamp(1.75rem, min(4.15vw, 6.7dvh), 4.6rem);
+}
+.invest-main .invest-intro .invest-lede,
+.part-hero-copy > p:not(.part-label) {
+  font-size: clamp(.9375rem, min(1.55vw, 2.4dvh), 1.23rem);
+  line-height: 1.45;
+  margin-top: var(--space);
+}
+.invest-main .invest-intro .invest-stage {
+  margin-top: calc(.55 * var(--space));
+}
+.invest-intro .invest-actions,
+.invest-intro .invest-program-badges,
+.part-hero-copy .part-actions {
+  margin-block: var(--space) 0;
+}
+.invest-main .invest-hero-product {
+  max-width: max(18rem, calc(116dvh - 12rem));
+}
+.invest-main .invest-hero-product figcaption {
+  align-items: center;
+  padding: clamp(4px, 1dvh, 11px) clamp(6px, 1vw, 14px);
+  gap: 3px 12px;
+  text-align: left;
+}
+.invest-main .invest-intro .invest-figure-hint {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+.part-page main .part-hero h1 {
+  font-size: clamp(1.75rem, min(5.45vw, 9dvh), 5.8rem);
+}
+.part-hero-copy .part-label { margin-bottom: var(--space); }
+.part-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.part-hero h1 > span { white-space: normal; }
+.part-hero-model-field { justify-items: center; }
+.part-hero-model-field img {
+  margin: 0;
+  width: min(94%, 97dvh);
+}
+
+@media (min-width: 560px) {
+  .invest-main .invest-cover-layout {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  }
+  .invest-intro .invest-signal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .invest-intro .invest-signal > div + div { border-left: 1px solid #2e455d; border-top: 0; }
+  .part-hero-model { min-height: 0; }
+}
+
+@media (max-width: 1160px), (max-height: 740px) {
+  .invest-intro .invest-actions, .part-hero-copy .part-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    max-width: 30rem;
+    gap: 8px;
+  }
+  .part-hero-copy .part-actions { grid-template-columns: 1.45fr 1fr; }
+  .invest-intro .invest-actions a, .part-page main .part-hero .part-button {
+    padding: 6px;
+    font-size: .8rem;
+    min-height: 44px;
+    height: 100%;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+    text-wrap: balance;
+    gap: 5px;
+  }
+  .invest-intro .invest-program-badge {
+    min-height: 44px;
+    padding: 5px 9px;
+  }
+  .invest-intro .invest-aws-badge { height: 26px; }
+  .invest-intro .invest-inception-badge img { height: 14px; }
+  .invest-signal dd, .part-hero-metrics dd { font-size: .75rem; }
+}
+
+@media (max-width: 559px), (max-width: 1199px) and (max-aspect-ratio: 19/20) {
+  .invest-main .invest-intro, .part-hero { --space: clamp(8px, 1.05dvh, 17px); }
+  .invest-main .invest-cover-layout, .part-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: var(--space);
+  }
+  .invest-main .invest-intro h1 {
+    max-width: none;
+    font-size: clamp(1.75rem, min(8vw, 4.9dvh), 3.5rem);
+    text-wrap: balance;
+  }
+  .invest-main .invest-intro h1 span { display: inline; }
+  .invest-main .invest-hero-product { max-width: max(16rem, 47dvh); }
+  .invest-main .invest-hero-product figcaption { font-size: .67rem; padding: 5px 8px; }
+  .part-page main .part-hero h1 { font-size: clamp(1.9rem, min(11vw, 5.5dvh), 4.4rem); }
+  .part-hero-model { min-height: clamp(138px, min(49vw, 25dvh), 340px); }
+  .part-hero-model-field { inset: 0 0 20px; }
+  .part-hero-model-field img { width: min(95%, max(14rem, 44dvh)); transform: rotate(-9deg); }
+  .part-hero-metrics div, .invest-signal > div { padding: 6px; }
+  .part-hero-metrics dd, .invest-signal dd { font-size: .72rem; line-height: 1.3; }
+}
+
+@media (max-width: 559px) and (max-height: 860px) {
+  .invest-main .invest-intro .invest-lede { font-size: .875rem; line-height: 1.4; }
+  .invest-main .invest-hero-product { max-width: max(16rem, 39dvh); }
+  .invest-main .invest-intro .invest-stage { font-size: .8rem; }
+}
+@media (max-width: 559px) and (max-height: 780px) {
+  .invest-main .invest-intro h1 { font-size: clamp(1.5rem, 6vw, 1.875rem); }
+  .invest-main .invest-intro .invest-lede { margin-top: 6px; }
+  .invest-main .invest-intro .invest-lede, .part-hero-copy > p:not(.part-label) {
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  .part-page main .part-hero .part-button, .invest-intro .invest-actions a {
+    padding-inline: 4px;
+    font-size: .75rem;
+  }
+  .part-hero-copy .part-actions { grid-template-columns: 1.3fr 1fr; }
+  .invest-main .invest-hero-product {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.75rem;
+    max-width: 26rem;
+  }
+  .invest-main .invest-hero-product figcaption {
+    border: 0;
+    align-content: center;
+  }
+  .invest-main .invest-hero-product > a { align-self: center; }
+  .invest-main .invest-intro .invest-figure-hint { font-size: .7rem; }
+  .part-hero-metrics dd, .invest-signal dd { font-size: .7rem; line-height: 1.25; }
+}
+
+@media (max-height: 625px) {
+  .invest-main .invest-intro, .part-hero { --space: clamp(4px, 1.2dvh, 6px); }
+  .invest-main .invest-intro .invest-lede, .part-hero-copy > p:not(.part-label) {
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  .invest-main .invest-intro .invest-stage { font-size: .75rem; }
+  .invest-main .invest-intro h1 span { display: inline; }
+  .invest-main .invest-intro h1 { font-size: clamp(1.375rem, min(3.45vw, 6.8dvh), 2.4rem); }
+  .invest-intro .invest-actions a, .part-page main .part-hero .part-button {
+    min-height: 36px;
+    padding: 4px;
+    font-size: .75rem;
+  }
+  .invest-signal > div, .part-hero-metrics div { padding: 6px 8px; }
+  .invest-signal dd, .part-hero-metrics dd { font-size: .7rem; line-height: 1.25; }
+  .invest-intro .invest-program-badge { min-height: 36px; padding-block: 2px; }
+  .invest-intro .invest-aws-badge { height: 21px; }
+  .invest-intro .invest-inception-badge img { height: 12px; }
+  .invest-intro .invest-signal > div { padding-block: 4px; }
+  .invest-main .invest-intro .invest-stage { line-height: 1.3; }
+  .invest-main .invest-hero-product figcaption { padding: 3px 6px; line-height: 1.3; }
+}
+
+@media (min-width: 560px) and (max-height: 480px) {
+  .invest-main .invest-cover-layout { grid-template-columns: 1.48fr 1fr; gap: 12px; }
+  .invest-main .invest-intro { --space: 3px; }
+  .invest-main .invest-intro .invest-lede { max-width: none; }
+  .invest-main .invest-intro h1 { margin-top: 3px; }
+  .invest-main .invest-hero-product { max-width: 80dvh; }
+  .invest-main .invest-intro .invest-lede { line-height: 1.28; }
+  .invest-main .invest-intro, .part-hero { --gutter: max(3.5vw, env(safe-area-inset-left), env(safe-area-inset-right)); }
+}

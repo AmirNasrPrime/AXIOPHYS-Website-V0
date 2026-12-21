@@ -5,7 +5,6 @@
 /* Invest provides its own navigation and close control around the same study. */
 .life-embedded :is(.nav,.menu,.return,.foot,.close a[href="invest.html"]){display:none}
 .life-embedded main{--intro:0px;--nav-h:0px}
-.life-embedded .life-intro .intro-split{padding-top:12px}
 /* Direct chapter links should land immediately, without playing clips on the way. */
 html:has(.life-chapter:target){scroll-behavior:auto}
 .life-skip{position:fixed;inset:10px auto auto 10px;z-index:100;padding:10px 16px;background:white;color:#073651;transform:translateY(-150%)}
@@ -18,7 +17,6 @@ html:has(.life-chapter:target){scroll-behavior:auto}
 .life-page main h2{font-size:clamp(36px,3.75vw,62px)}
 .life-page main h3{font-weight:600;font-size:1.04rem;letter-spacing:-.018em}
 .life-page main p{max-width:66ch;text-wrap:pretty}
-.life-page .life-intro{padding:calc(var(--intro) + 28px) 0 0}
 .return,.chapter-nav a,.overline,.tag,.studio-foot,.life-page output,.life-page time{font:500 .75rem/1.55 var(--font-mono);letter-spacing:.052em}
 .return{display:inline-flex;align-items:center;gap:11px;letter-spacing:.02em;font-size:.85rem;color:var(--muted);min-height:36px}
 .return span{font:20px var(--font-text);color:var(--sea)}
@@ -178,9 +176,6 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
 .close .life-heading{align-items:start}
 .close .life-heading p+p{margin-top:16px}
 .close .life-actions{gap:12px clamp(20px,3vw,55px)}
-@media(min-width:1080px) and (max-height:870px){
- .life-page .life-intro{padding-top:calc(var(--intro) + 15px)}
-}
 @media(max-width:1210px){
  .options{gap:8px 15px}
  .readouts{padding:12px 0}
@@ -208,7 +203,6 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
 @media(max-width:820px){
  .life-heading,.compare-grid,.read-guide{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
  .life-heading>p:not(.overline),.life-heading>div+div{width:auto;max-width:65ch}
- .life-page .life-intro{padding-top:calc(var(--intro) + 18px)}
  .chapter-nav{gap:1px 15px;justify-content:start}
  .chapter-nav a{font-size:12px;padding:6px 0}
  .life-chapter{padding-block:52px}
@@ -326,4 +320,105 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
 @media(max-width:360px){
  .readouts strong{font-size:14px}
  .readouts>div:nth-child(n+4) strong{min-height:2.6em}
+}
+
+/* Size the opening film against the space left by the navigation and links.
+   A small window can scroll the page without cropping the film or the copy. */
+.life-page .life-intro {
+  --inset: calc(var(--intro) + env(safe-area-inset-top));
+  --space: clamp(10px, 2.2dvh, 32px);
+  --links: 100px;
+  --film-room: calc(100dvh - var(--inset) - var(--links) - 3 * var(--space) - 51px);
+  padding-top: var(--inset);
+}
+.life-embedded .life-intro { --inset: 0px; --links: 64px; }
+.life-intro > .life-width {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--inset));
+  padding-top: var(--space);
+}
+.life-intro .return { align-self: flex-start; }
+.life-page .life-intro .intro-split {
+  flex: 1 0 auto;
+  padding-block: var(--space);
+  column-gap: clamp(20px, 4vw, 72px);
+}
+.life-intro .intro-split > div { min-width: 0; }
+.life-intro .hero-film {
+  width: min(100%, max(16rem, var(--film-room) * 4 / 3));
+  justify-self: center;
+}
+.life-intro .intro-title { font-size: clamp(2.35rem, min(5.65vw, 10dvh), 5.8rem); }
+.life-intro .life-mark { margin-bottom: clamp(14px, 3dvh, 42px); }
+.life-intro .intro-split > div:first-child p {
+  margin-block: clamp(14px, 2.4dvh, 26px) clamp(16px, 3dvh, 32px);
+  font-size: clamp(1rem, min(1.4vw, 2.5dvh), 1.3125rem);
+}
+@media (min-width: 821px) {
+  .life-intro .intro-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); }
+  .life-intro .intro-split > div:first-child { justify-self: center; }
+}
+/* Tablets in portrait have space below the headline for a larger film. */
+@media (max-width: 820px), (max-width: 1199px) and (max-aspect-ratio: 4/5) {
+  .life-intro .intro-split {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: clamp(12px, 2dvh, 28px);
+    max-width: 48rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .life-intro .hero-film { width: min(100%, max(13rem, 100dvh - var(--inset) - 368px)); max-width: 100%; }
+  .life-intro .intro-title { font-size: clamp(2.15rem, min(11vw, 5.6dvh), 4.25rem); }
+  .life-intro .intro-title br { display: none; }
+  .life-intro .intro-split > div:first-child p { max-width: 63ch; }
+}
+@media (max-height: 780px), (max-width: 550px) {
+  .life-page .life-intro { --space: clamp(5px, 1.1dvh, 10px); --links: 84px; }
+  .life-embedded .life-intro { --links: 48px; }
+  .life-intro .chapter-nav { padding-block: 3px; }
+  .life-intro .chapter-nav a { padding-block: 8px; }
+  .life-intro .life-tagline { margin-bottom: 10px; }
+  .life-intro .life-mark { margin-bottom: 12px; width: clamp(9rem, 21vw, 13rem); }
+  .life-intro .intro-split > div:first-child p { margin-block: 12px 14px; line-height: 1.45; }
+  .life-intro .life-actions { gap: 6px clamp(10px, 2vw, 20px); }
+  .life-intro :is(.life-link, .life-button) { min-height: 40px; padding-block: 7px; gap: 6px; }
+}
+@media (max-width: 550px), (max-height: 600px) {
+  .life-intro .intro-title br { display: block; }
+  .life-intro .intro-split > div:first-child p { font-size: .9375rem; margin-block: 10px 12px; }
+  .life-intro :is(.life-link, .life-button) { font-size: .8125rem; }
+  .life-intro .life-button { padding-inline: 10px; }
+}
+@media (min-width: 560px) and (max-width: 820px) and (min-aspect-ratio: 1/1),
+       (min-width: 560px) and (max-height: 620px) {
+  .life-page .life-intro .intro-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: min(3vw, 5dvh);
+    max-width: min(100%, 172dvh);
+    margin-inline: auto;
+  }
+  .life-intro .hero-film { width: min(100%, max(14rem, var(--film-room) * 4 / 3)); }
+  .life-intro .intro-title { font-size: clamp(1.65rem, min(4.8vw, 8dvh), 3.25rem); }
+  .life-intro .intro-title br { display: none; }
+}
+@media (max-height: 520px), (max-width: 550px) and (max-height: 760px) {
+  .life-page .life-intro { --space: 5px; }
+  .life-intro .life-tagline { margin-bottom: 6px; font-size: .6875rem; line-height: 1.35; }
+  .life-intro .life-mark { margin-bottom: 8px; width: 8.5rem; }
+  .life-intro .intro-split > div:first-child p { font-size: .875rem; line-height: 1.38; margin-block: 8px; }
+  .life-intro .life-button { padding-inline: 7px; }
+  .life-intro :is(.life-link, .life-button) { font-size: .75rem; gap: 4px; min-height: 36px; padding-block: 5px; }
+  .life-intro .return { min-height: 30px; font-size: .75rem; }
+  .life-intro .chapter-nav { column-gap: 9px; padding-block: 1px; }
+  .life-intro .chapter-nav a { padding-block: 5px; }
+  .life-intro .intro-controls button { min-height: 35px; }
+}
+@media (min-width: 560px) and (max-width: 680px) and (max-height: 420px) {
+  .life-intro > .life-width { width: 95%; }
+  .life-page .life-intro .intro-split { grid-template-columns: minmax(0, 1fr) 40%; }
+  .life-intro .intro-title { font-size: clamp(1.4rem, 4vw, 1.65rem); }
+  .life-intro .intro-controls { padding-inline: 8px; gap: 8px; }
+  .life-intro .intro-split > div:first-child p { line-height: 1.3; }
 }

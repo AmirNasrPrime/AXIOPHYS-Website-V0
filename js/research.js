@@ -50,9 +50,11 @@ function updateCategoryBar() {
   }
   lastScroll = y;
 }
-window.addEventListener('scroll', () => {
+function queueCategoryUpdate() {
   if (!categoryFrame) categoryFrame = requestAnimationFrame(updateCategoryBar);
-}, { passive: true });
+}
+window.addEventListener('scroll', queueCategoryUpdate, { passive: true });
+new ResizeObserver(queueCategoryUpdate).observe(hero);
 window.addEventListener('pageshow', () => {
   lastScroll = Math.max(0, scrollY);
   updateCategoryBar();
