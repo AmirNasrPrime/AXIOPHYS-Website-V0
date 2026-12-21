@@ -352,34 +352,18 @@ all('[data-movie]').forEach(b=>b.onclick=()=>{
   film.play().catch(()=>{film.controls=true;});
 });
 film.onplay=()=>{stop();hero.pause();};
-const introButton=el('intro-play');
-function introLabels(){
- const label=hero.ended?'Replay':hero.paused?'Play':'Pause';
- introButton.innerHTML='<span aria-hidden="true">'+(hero.paused?'▶':'Ⅱ')+'</span>'+label;
- introButton.setAttribute('aria-label',label+' opening animation');
-}
-function startIntro(){
- if(!hero.hasAttribute('src'))hero.src=hero.dataset.src;
- hero.play().catch(introLabels);
-}
-click('intro-play',()=>hero.paused ? startIntro() : hero.pause());
-hero.onplay=()=>{film.pause();stop();introLabels();};
-hero.onpause=hero.onended=introLabels;
-hero.ontimeupdate=()=>el('intro-progress').value=hero.currentTime;
+hero.onplay=()=>{film.pause();stop();};
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){stop();hero.pause();film.pause();endFlow();}
+ if(document.hidden){stop();film.pause();endFlow();}
 });
-reduced.addEventListener('change',()=>{if(reduced.matches){hero.pause();stop();endFlow();}});
+reduced.addEventListener('change',()=>{if(reduced.matches){stop();endFlow();}});
 const visibility = new IntersectionObserver(entries=>{
   for (const entry of entries) {
-    if(entry.target===hero && !entry.isIntersecting)hero.pause();
     if(entry.target===el('studio')){
       if(entry.isIntersecting && !shown && !ready)move(position);
       if(!entry.isIntersecting && !dialog.open)stop();
     }
   }
 });
-visibility.observe(hero);
 visibility.observe(el('studio'));
-if(!reduced.matches && !navigator.connection?.saveData && !location.hash && !document.hidden)startIntro();
 })();

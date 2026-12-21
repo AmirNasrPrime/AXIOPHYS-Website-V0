@@ -77,6 +77,8 @@
 <link rel="stylesheet" href="css/site-fixes.css?v=4">
 <link rel="stylesheet" href="css/about-refine.css?v=4">
 <link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
+<link rel="stylesheet" href="css/prime-life-intro.css?v=1">
+<script defer src="js/prime-life-intro.js?v=1"></script>
 </head>
 
 <body>
@@ -224,6 +226,32 @@ document.documentElement.classList.add('js');
 </section>
 
 <div class="seam" data-from="white" data-to="navy" aria-hidden="true"></div>
+
+<!-- PRIME-Life -->
+<section class="section env life-intro" id="prime-life" data-env="navy" aria-labelledby="prime-life-title">
+  <div class="life-width">
+    <div class="intro-split">
+      <div>
+        <img class="life-mark" src="assets/wm-life.png" width="900" height="73" alt="PRIME-Life">
+        <h2 class="intro-title" id="prime-life-title">How many <br>flights <em>remain?</em></h2>
+        <p>PRIME-Life combines AI and structural simulation to monitor crack growth. Each new strain reading or visual inspection updates the forecast of remaining useful life.</p>
+        <div class="life-actions">
+          <a class="life-button" href="prime-life.html#replay">Explore the demo <span aria-hidden="true">→</span></a>
+          <a class="life-link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf" download>Executive brief <span>PDF ↓</span></a>
+        </div>
+      </div>
+      <div class="hero-film">
+        <video id="intro-film" controls muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
+          src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
+        <div class="intro-controls" hidden>
+          <button id="intro-play" type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span><span class="play-label">Play</span></button>
+          <progress max="20" value="0" id="intro-progress" aria-label="Opening animation"></progress>
+          <span>20 s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- Company -->
 <section class="section env about story-section" id="about" data-env="navy" data-story>

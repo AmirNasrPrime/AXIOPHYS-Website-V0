@@ -23,10 +23,12 @@
 <link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
 <link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
 <link rel="stylesheet" href="css/site-fixes.css?v=4"><link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
-<link rel="stylesheet" href="css/prime-life.css?v=opening-1">
+<link rel="stylesheet" href="css/prime-life-intro.css?v=1">
+<script defer src="js/prime-life-intro.js?v=1"></script>
+<link rel="stylesheet" href="css/prime-life.css?v=home-1">
 <link rel="preload" as="image" href="assets/gazette/prime-life/media/hero.webp?v=opening-1">
 <script type="module" src="js/site-page.js"></script>
-<script defer src="js/prime-life.js?v=opening-1"></script>
+<script defer src="js/prime-life.js?v=home-1"></script>
 </head>
 <body class="life-page">
 <a href="#replay" class="life-skip">Skip to the interactive replay</a>
@@ -70,18 +72,18 @@
     <div class="intro-split">
       <div>
         <img class="life-mark" src="assets/wm-life.png" width="900" height="73" alt="PRIME-Life">
-        <h1>How many <br>flights <em>remain?</em></h1>
-        <p>PRIME-Life combines structural simulation with strain readings and inspections to forecast how a crack will grow and when it will reach a chosen size.</p>
+        <h1 class="intro-title">How many <br>flights <em>remain?</em></h1>
+        <p>PRIME-Life combines AI and structural simulation to monitor crack growth. Each new strain reading or visual inspection updates the forecast of remaining useful life.</p>
         <div class="life-actions">
           <a class="life-button" href="#replay">Explore the demo <span aria-hidden="true">↓</span></a>
           <a class="life-link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf" download>Executive brief <span>PDF ↓</span></a>
         </div>
       </div>
       <div class="hero-film">
-        <video id="intro-film" muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
-          data-src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
-        <div class="intro-controls">
-          <button id="intro-play" type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span> Play</button>
+        <video id="intro-film" controls muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
+          src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="A simulated clevis under load. The camera holds still as a crack grows out from the bore and the estimate of remaining flights falls."></video>
+        <div class="intro-controls" hidden>
+          <button id="intro-play" type="button" aria-label="Play opening animation"><span aria-hidden="true">▶</span><span class="play-label">Play</span></button>
           <progress max="20" value="0" id="intro-progress" aria-label="Opening animation"></progress>
           <span>20 s</span>
         </div>
