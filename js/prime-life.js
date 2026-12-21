@@ -234,7 +234,7 @@ click('reset-zoom',()=>zoom(1));
 click('back',()=>seek(position-1));
 click('forward',()=>seek(position+1));
 dialog.querySelector('.exit').onclick=()=>dialog.close();
-function expanded(){return Boolean(document.fullscreenElement || el('studio').classList.contains('is-wide'));}
+function expanded(){return document.fullscreenElement === el('studio') || el('studio').classList.contains('is-wide');}
 function updateExpand(){
   const label=expanded()?'Exit fullscreen':'Enter fullscreen';
   const button=el('expand');
@@ -356,12 +356,12 @@ all('[data-movie]').forEach(b=>b.onclick=()=>{
     film.poster=prefix+'media/'+key+'.webp?v=opening-1';
     film.src=prefix+'media/'+key+'.mp4?v=opening-1';
   }
-  film.play().catch(()=>{film.controls=true;});
+  film.play().catch(()=>{ /* A rapid selection can interrupt the previous load. */ });
 });
 film.onplay=()=>{stop();hero.pause();};
 hero.onplay=()=>{film.pause();stop();};
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){stop();film.pause();endFlow();}
+ if(document.hidden){stop();endFlow();}
 });
 reduced.addEventListener('change',()=>{if(reduced.matches){stop();endFlow();}});
 const visibility = new IntersectionObserver(entries=>{

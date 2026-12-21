@@ -7,9 +7,12 @@
   let hidden = document.hidden;
 
   function sync(video, state) {
+    // An explicitly detached player remains visible outside the page.
+    if (document.pictureInPictureElement === video) return;
+    const fullscreen = document.fullscreenElement;
     // A second demo can open over the Partnerships capability dialog.
     const modal = Array.from(document.querySelectorAll('dialog[open]')).pop();
-    const visible = state.inView && (!modal || modal.contains(video)) &&
+    const visible = state.inView && (!fullscreen || fullscreen.contains(video)) && (!modal || modal.contains(video)) &&
       !video.closest('[hidden], dialog:not([open])');
 
     if (!visible || hidden) {
@@ -114,6 +117,8 @@
     hidden = value;
     refresh();
   }
+  document.addEventListener('fullscreenchange', refresh);
+  document.addEventListener('leavepictureinpicture', refresh, true);
   document.addEventListener('visibilitychange', () => setHidden(document.hidden));
   window.addEventListener('pagehide', () => setHidden(true));
   window.addEventListener('pageshow', () => setHidden(document.hidden));

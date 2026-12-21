@@ -32,11 +32,12 @@
 
     if (item instanceof HTMLVideoElement) {
       item.pause();
+      const player = item.closest('.ax-player') || item;
       videoPlaceholder = document.createElement('span');
       videoPlaceholder.className = 'article-media-placeholder';
-      videoPlaceholder.style.height = `${item.getBoundingClientRect().height}px`;
-      item.replaceWith(videoPlaceholder);
-      content.append(item);
+      videoPlaceholder.style.height = `${player.getBoundingClientRect().height}px`;
+      player.replaceWith(videoPlaceholder);
+      content.append(player);
     } else {
       const image = new Image();
       image.alt = item.alt;
@@ -66,7 +67,7 @@
     const video = content.querySelector('video');
     if (video && videoPlaceholder) {
       video.pause();
-      videoPlaceholder.replaceWith(video);
+      videoPlaceholder.replaceWith(video.closest('.ax-player') || video);
       videoPlaceholder = undefined;
     }
     content.replaceChildren();
@@ -89,9 +90,10 @@
 
     if (item instanceof HTMLVideoElement) {
       item.addEventListener('click', event => {
-        if (dialog.open) return;
+        if (dialog.open || document.fullscreenElement) return;
         // Leave the inline player's bottom control strip available for playback.
-        if (event.clientY >= item.getBoundingClientRect().bottom - 52) return;
+        if (item.controls && event.clientY >= item.getBoundingClientRect().bottom - 52) return;
+        event.preventDefault();
         open(item, hint);
       });
     } else {

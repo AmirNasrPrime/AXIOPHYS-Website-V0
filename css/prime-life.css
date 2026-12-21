@@ -328,7 +328,7 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
   --inset: calc(var(--intro) + env(safe-area-inset-top));
   --space: clamp(10px, 2.2dvh, 32px);
   --links: 100px;
-  --film-room: calc(100dvh - var(--inset) - var(--links) - 3 * var(--space) - 51px);
+  --film-room: calc(100dvh - var(--inset) - var(--links) - 3 * var(--space) - 64px);
   padding-top: var(--inset);
 }
 .life-embedded .life-intro { --inset: 0px; --links: 64px; }
@@ -396,7 +396,7 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
   .life-page .life-intro .intro-split {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     column-gap: min(3vw, 5dvh);
-    max-width: min(100%, 172dvh);
+    max-width: min(100%, max(32rem, 172dvh));
     margin-inline: auto;
   }
   .life-intro .hero-film { width: min(100%, max(14rem, var(--film-room) * 4 / 3)); }
@@ -413,12 +413,10 @@ body:has(.is-wide,.image-dialog[open]){overflow:hidden}
   .life-intro .return { min-height: 30px; font-size: .75rem; }
   .life-intro .chapter-nav { column-gap: 9px; padding-block: 1px; }
   .life-intro .chapter-nav a { padding-block: 5px; }
-  .life-intro .intro-controls button { min-height: 35px; }
 }
 @media (min-width: 560px) and (max-width: 680px) and (max-height: 420px) {
   .life-intro > .life-width { width: 95%; }
   .life-page .life-intro .intro-split { grid-template-columns: minmax(0, 1fr) 40%; }
   .life-intro .intro-title { font-size: clamp(1.4rem, 4vw, 1.65rem); }
-  .life-intro .intro-controls { padding-inline: 8px; gap: 8px; }
   .life-intro .intro-split > div:first-child p { line-height: 1.3; }
 }

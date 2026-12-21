@@ -14,13 +14,12 @@
 .life-intro :is(button,a){touch-action:manipulation}
 .life-intro .intro-title{font-family:var(--font-sans);font-weight:550;text-wrap:balance;
   font-size:clamp(53px,5.6vw,93px);line-height:1.015;letter-spacing:-.061em}
-.hero-film .intro-controls[hidden]{display:none}
 .life-width{width:min(1480px,90%);margin-inline:auto}
 .intro-split{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.27fr);gap:5%;padding:clamp(22px,4.1vh,70px) 0 clamp(42px,6.4vh,88px)}
 .life-mark{width:clamp(180px,16vw,255px);height:auto;margin-bottom:clamp(23px,2.6vw,46px)}
 .life-intro .intro-title em{font-style:normal;color:var(--sky)}
 .intro-split>div:first-child p{color:var(--muted);line-height:1.58;font-size:clamp(17px,1.35vw,21px);text-wrap:pretty;margin:24px 0 30px;max-width:43ch}
-.life-actions,.intro-controls,.life-link,.life-button{display:flex;align-items:center}
+.life-actions,.life-link,.life-button{display:flex;align-items:center}
 .life-actions{gap:16px clamp(20px,2vw,34px);flex-wrap:wrap}
 .life-button,.life-link{width:fit-content;min-height:46px;font-weight:600;font-size:15px;line-height:1.4;gap:12px}
 .life-button{padding:13px 19px;background:#88d1ff;color:#021a2c;border-radius:6px}
@@ -31,21 +30,12 @@
 .life-link span{color:var(--sky);font-size:.83rem}
 .hero-film{overflow:hidden;position:relative;border-radius:12px;border:1px solid #315369;box-shadow:0 32px 75px #0004;background:#061424}
 .hero-film video{object-fit:contain;height:auto;width:100%;aspect-ratio:4/3}
-.intro-controls{padding:2px 18px;gap:20px;background:#071622;color:var(--muted);border-top:1px solid #ffffff13;font:12px var(--font-mono)}
-.intro-controls button{display:flex;align-items:center;gap:10px;color:#eef8ff;min-width:82px;min-height:44px;text-align:left;font:550 14px var(--font-sans)}
-.intro-controls button [aria-hidden]{font-size:12px;color:var(--sky)}
-.intro-controls progress{min-width:0;width:0;flex:1;display:block;height:3px;border:none;appearance:none;color:var(--sky);background:#213849}
-.intro-controls progress::-webkit-progress-bar{background:#213849}
-.intro-controls progress::-webkit-progress-value{background:var(--sky)}
-.intro-controls progress::-moz-progress-bar{background:var(--sky)}
 .gazette-demo-whirl .hero-film{
   --sky:#87cdff;--muted:#adc4d9;min-width:0;width:100%;max-width:none;justify-self:stretch;
   border-radius:8px;box-shadow:none
 }
 .gazette-demo-whirl .hero-film>a{display:block}
 .gazette-demo-whirl .hero-film :focus-visible{outline:2px solid #efaa43;outline-offset:-3px}
-.gazette-demo-whirl .intro-controls{padding-inline:12px;gap:10px}
-.gazette-demo-whirl .intro-controls button{min-height:40px}
 @media(min-width:1080px) and (max-height:870px){
  .intro-split{padding-top:10px;padding-bottom:32px;grid-template-columns:1fr minmax(0,1.18fr)}
  .hero-film{width:min(100%,calc(89svh - 100px));justify-self:end}
@@ -71,7 +61,6 @@
  .life-intro .intro-title{font-size:clamp(44px,9vw,62px)}
  .life-intro .intro-title br{display:none}
  .hero-film{width:100%;max-width:580px}
- .intro-controls{gap:10px;padding-inline:12px}
 }
 @media(max-width:550px){
  .life-intro .intro-title br{display:block}
@@ -79,6 +68,4 @@
  .life-actions{gap:6px 16px}
  .life-button,.life-link{font-size:13px}
  .life-button{padding:9px 11px}
- .intro-controls{font-size:11px}
- .intro-controls button{min-height:38px;font-size:13px}
 }
