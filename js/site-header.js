@@ -17,7 +17,6 @@
           <a class="nav__a" href="research.html" target="_self">Research</a>
           <a class="nav__a" href="partnership.html" target="_self">Partnerships</a>
           <a class="nav__a" href="contact.html" target="_self">Contact</a>
-          <span class="nav__ind" id="navInd" aria-hidden="true"></span>
         </nav>
         <div class="nav__act">
           <button class="nav__icon nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -36,7 +35,6 @@
   const menu = content.querySelector('#menu');
   const button = content.querySelector('#burger');
   const progress = content.querySelector('#progressBar');
-  const indicator = content.querySelector('#navInd');
   const brand = content.querySelector('.nav__brand');
   const logo = brand.querySelector('img');
   const links = [...desktopMenu.querySelectorAll('a')];
@@ -80,25 +78,6 @@
   matchMedia('(min-width: 1080px)').addEventListener('change', event => {
     if (event.matches && menu.classList.contains('open')) setMenu(false);
   });
-
-  const activeLink = desktopMenu.querySelector('[aria-current="page"]');
-  function moveIndicator(link) {
-    if (!link) {
-      indicator.style.opacity = '0';
-      return;
-    }
-    const menuRect = desktopMenu.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
-    indicator.style.width = `${Math.max(0, linkRect.width - 26)}px`;
-    indicator.style.transform = `translateX(${linkRect.left - menuRect.left + 13}px)`;
-    indicator.style.opacity = '1';
-  }
-
-  for (const link of links) link.addEventListener('pointerenter', () => moveIndicator(link));
-  desktopMenu.addEventListener('pointerleave', () => moveIndicator(activeLink));
-  new ResizeObserver(() => {
-    if (!desktopMenu.matches(':hover')) moveIndicator(activeLink);
-  }).observe(desktopMenu);
 
   let previousY = Math.max(0, scrollY);
   let frame = 0;

@@ -24,11 +24,6 @@
   font-size:var(--fs-nav);font-weight:500;color:var(--tod-2);white-space:nowrap;
   transition:color var(--t-fast)}
 .nav__a:hover,.nav__a[aria-current="page"],.menu a[aria-current="page"]{color:var(--tod-1)}
-/* an illuminated baseline plus a small engineering marker */
-.nav__ind{position:absolute;bottom:4px;height:var(--lw-2);border-radius:2px;
-  background:var(--prime-lift);box-shadow:0 0 12px var(--prime-lift);opacity:0}
-.nav__ind::before{content:"";position:absolute;left:50%;top:-7px;width:3px;height:3px;
-  margin-left:-1.5px;border-radius:50%;background:var(--prime-lift)}
 
 .nav__act{display:flex;align-items:center;gap:12px;margin-inline-start:auto;flex:none}
 @media (min-width:1080px){.nav__act{margin-inline-start:0}}
@@ -140,7 +135,7 @@
 /* the header runs the full window width: the lockup and the account button
    each sit the same short gutter from their edge of the window */
 @media (min-width:1080px){
-  .nav__in.shell{max-width:none;margin-inline:0;padding-inline:clamp(24px,2.6vw,44px)}
+  .nav__in.shell{width:100vw;max-width:none;margin-inline:0;padding-inline:clamp(24px,2.6vw,44px)}
 }
 @media (max-width:1260px){
   .nav__a--low{display:none}          /* Technology and Company move to the menu */
