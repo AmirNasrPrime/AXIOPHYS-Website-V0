@@ -2,17 +2,31 @@
 <!-- Generated from _pages/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html.in and docs/base-page.html. -->
 <html lang="en">
 <head>
-<meta charset="utf-8">
+  <meta charset="utf-8">
+  <script>
+    // Resolve bookmarks before stylesheets load. Keep local file previews intact.
+    if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+      const url = new URL(location.href);
+      if (/^\?ax-nav=[a-f0-9]{10}$/.test(url.search)) url.search = '';
+      if (url.pathname === '/index.html') {
+        url.pathname = '/';
+        location.replace(url.href);
+      } else {
+        url.pathname = url.pathname.slice(0, -5);
+        history.replaceState(history.state, '', url.href);
+      }
+    }
+  </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From wind-tunnel whirl flutter to a PRIME-CAE pylon model | AXIOPHYS Science Gazette</title>
 <meta name="description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
 <meta name="theme-color" content="#061426">
-<link rel="canonical" href="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<link rel="canonical" href="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AXIOPHYS Science Gazette">
 <meta property="og:title" content="From wind-tunnel whirl flutter to a PRIME-CAE pylon model">
 <meta property="og:description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
-<meta property="og:url" content="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<meta property="og:url" content="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model">
 <meta property="og:image" content="https://axiophys.com/assets/gazette/whirl-flutter/prime-whirl-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,21 +55,17 @@
 <link rel="stylesheet" href="css/article-media.css">
 <script defer src="js/article-media.js"></script>
 <link rel="stylesheet" href="css/editorial-heroes.css?v=1">
-  <link rel="stylesheet" href="css/site-frame.css?v=63b2c14473">
+  <link rel="stylesheet" href="css/site-frame.css?v=6d84b9a924">
   <script>
-    // Run after the stylesheets and before parsing the header. Keep the clean
-    // address after a versioned navigation without changing other query strings.
-    if (location.protocol !== 'file:') {
-      const path = location.pathname.replace(/\/index\.html$/, '/');
-      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-      if (path !== location.pathname || search !== location.search) {
-        history.replaceState(history.state, '', path + search + location.hash);
-      }
+    // Wait for the shared styles before parsing the header. Older menus
+    // included a release key in links to the page.
+    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
     }
   </script>
-  <script defer src="js/site-frame.js?v=63b2c14473"></script>
+  <script defer src="js/site-frame.js?v=6d84b9a924"></script>
 </head>
-<body data-nav-section="research.html" class="gazette-page whirl-page">
+<body data-nav-section="research" class="gazette-page whirl-page">
   <header class="nav" id="nav" data-env="navy">
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
     <div class="nav__in">
@@ -70,11 +80,11 @@
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
           <a class="nav__a" href="/"><span>Home</span></a>
-          <a class="nav__a" href="about.html?ax-nav=63b2c14473"><span>About</span></a>
-          <a class="nav__a" href="news.html?ax-nav=63b2c14473"><span>News</span></a>
-          <a aria-current="location" class="nav__a" href="research.html?ax-nav=63b2c14473"><span>Research</span></a>
-          <a class="nav__a" href="partnership.html?ax-nav=63b2c14473"><span>Partnerships</span></a>
-          <a class="nav__a" href="contact.html?ax-nav=63b2c14473"><span>Contact</span></a>
+          <a class="nav__a" href="about"><span>About</span></a>
+          <a class="nav__a" href="news"><span>News</span></a>
+          <a aria-current="location" class="nav__a" href="research"><span>Research</span></a>
+          <a class="nav__a" href="partnership"><span>Partnerships</span></a>
+          <a class="nav__a" href="contact"><span>Contact</span></a>
         </nav>
       </div>
     </div>
@@ -84,7 +94,7 @@
     <header class="gazette-paper-opening whirl-hero">
       <div class="shell gazette-paper-opening__masthead">
         <div class="gazette-paper-masthead">
-          <a class="gazette-paper-masthead__wordmark" href="research.html#demo">Science Gazette</a>
+          <a class="gazette-paper-masthead__wordmark" href="research#demo">Science Gazette</a>
           <a class="gazette-paper-masthead__company" href="/"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
         </div>
       </div>
@@ -182,7 +192,7 @@
     </div>
   </article>
   <div class="article-back-rail">
-    <a class="article-back" href="research.html#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
+    <a class="article-back" href="research#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
   </div>
 </main>
   <footer class="foot env" id="company" data-env="navy">
@@ -192,16 +202,16 @@
         <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
       </div>
       <nav class="foot__links" aria-label="Footer">
-        <a href="about.html?ax-nav=63b2c14473">About</a>
+        <a href="about">About</a>
         <a href="/#layer">PRIME-CAE</a>
-        <a href="news.html?ax-nav=63b2c14473">News</a>
-        <a href="research.html?ax-nav=63b2c14473">Research</a>
-        <a href="partnership.html?ax-nav=63b2c14473">Partnerships</a>
-        <a href="contact.html?ax-nav=63b2c14473">Contact</a>
+        <a href="news">News</a>
+        <a href="research">Research</a>
+        <a href="partnership">Partnerships</a>
+        <a href="contact">Contact</a>
       </nav>
       <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
     </div>
   </footer>
-<script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+<script type="module" src="js/site-page.js?v=clean-routes-1"></script>
 </body>
 </html>

@@ -2,14 +2,24 @@
 <!-- Generated from _pages/index.html.in and docs/base-page.html. -->
 <html lang="en">
 <head>
-<meta charset="utf-8">
+  <meta charset="utf-8">
+  <script>
+    // Resolve bookmarks before stylesheets load. Keep local file previews intact.
+    if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+      const url = new URL(location.href);
+      if (/^\?ax-nav=[a-f0-9]{10}$/.test(url.search)) url.search = '';
+      if (url.pathname === '/index.html') {
+        url.pathname = '/';
+        location.replace(url.href);
+      } else {
+        url.pathname = url.pathname.slice(0, -5);
+        history.replaceState(history.state, '', url.href);
+      }
+    }
+  </script>
 <script>
-  // Resolve old Home links before any stylesheet or web font can delay them.
   if (location.hash === '#access') {
-    location.replace('contact.html');
-  } else if (location.pathname === '/index.html') {
-    const query = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-    location.replace('/' + query + location.hash);
+    location.replace((location.protocol === 'file:' ? 'contact.html' : 'contact') + location.search);
   }
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -91,19 +101,15 @@
 <link rel="stylesheet" href="css/video-player.css?v=2">
 <script defer src="js/video-player.js?v=2"></script>
 <script defer src="js/scroll-video.js?v=3"></script>
-  <link rel="stylesheet" href="css/site-frame.css?v=63b2c14473">
+  <link rel="stylesheet" href="css/site-frame.css?v=6d84b9a924">
   <script>
-    // Run after the stylesheets and before parsing the header. Keep the clean
-    // address after a versioned navigation without changing other query strings.
-    if (location.protocol !== 'file:') {
-      const path = location.pathname.replace(/\/index\.html$/, '/');
-      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-      if (path !== location.pathname || search !== location.search) {
-        history.replaceState(history.state, '', path + search + location.hash);
-      }
+    // Wait for the shared styles before parsing the header. Older menus
+    // included a release key in links to the page.
+    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
     }
   </script>
-  <script defer src="js/site-frame.js?v=63b2c14473"></script>
+  <script defer src="js/site-frame.js?v=6d84b9a924"></script>
 </head>
 <body>
 <script>
@@ -125,11 +131,11 @@ document.documentElement.classList.add('js');
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
           <a aria-current="page" class="nav__a" href="/"><span>Home</span></a>
-          <a class="nav__a" href="about.html?ax-nav=63b2c14473"><span>About</span></a>
-          <a class="nav__a" href="news.html?ax-nav=63b2c14473"><span>News</span></a>
-          <a class="nav__a" href="research.html?ax-nav=63b2c14473"><span>Research</span></a>
-          <a class="nav__a" href="partnership.html?ax-nav=63b2c14473"><span>Partnerships</span></a>
-          <a class="nav__a" href="contact.html?ax-nav=63b2c14473"><span>Contact</span></a>
+          <a class="nav__a" href="about"><span>About</span></a>
+          <a class="nav__a" href="news"><span>News</span></a>
+          <a class="nav__a" href="research"><span>Research</span></a>
+          <a class="nav__a" href="partnership"><span>Partnerships</span></a>
+          <a class="nav__a" href="contact"><span>Contact</span></a>
         </nav>
       </div>
     </div>
@@ -164,7 +170,7 @@ document.documentElement.classList.add('js');
     <aside class="hero__news" aria-label="Latest news">
       <p class="hero__news-label">News</p>
       <p class="hero__news-title">AXIOPHYS Inc. accepted into the NVIDIA Inception program</p>
-      <a href="news.html#news-updates">More News...</a>
+      <a href="news#news-updates">More News...</a>
     </aside>
   </div>
 
@@ -246,7 +252,7 @@ document.documentElement.classList.add('js');
         <h2 class="intro-title" id="prime-life-title">How many <br>flights <em>remain?</em></h2>
         <p>PRIME-Life combines AI and structural simulation to monitor crack growth. Each new strain reading or visual inspection updates the forecast of remaining useful life.</p>
         <div class="life-actions">
-          <a class="life-button" href="prime-life.html#replay">Explore the demo <span aria-hidden="true">→</span></a>
+          <a class="life-button" href="prime-life#replay">Explore the demo <span aria-hidden="true">→</span></a>
           <a class="life-link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=digital-twins-1" download>Executive brief <span>PDF ↓</span></a>
         </div>
       </div>
@@ -327,12 +333,12 @@ document.documentElement.classList.add('js');
         <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
       </div>
       <nav class="foot__links" aria-label="Footer">
-        <a href="about.html?ax-nav=63b2c14473">About</a>
+        <a href="about">About</a>
         <a href="/#layer">PRIME-CAE</a>
-        <a href="news.html?ax-nav=63b2c14473">News</a>
-        <a href="research.html?ax-nav=63b2c14473">Research</a>
-        <a href="partnership.html?ax-nav=63b2c14473">Partnerships</a>
-        <a href="contact.html?ax-nav=63b2c14473">Contact</a>
+        <a href="news">News</a>
+        <a href="research">Research</a>
+        <a href="partnership">Partnerships</a>
+        <a href="contact">Contact</a>
       </nav>
       <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
     </div>

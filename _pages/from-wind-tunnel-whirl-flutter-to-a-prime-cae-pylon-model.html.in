@@ -1,15 +1,14 @@
 <head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From wind-tunnel whirl flutter to a PRIME-CAE pylon model | AXIOPHYS Science Gazette</title>
 <meta name="description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
 <meta name="theme-color" content="#061426">
-<link rel="canonical" href="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<link rel="canonical" href="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AXIOPHYS Science Gazette">
 <meta property="og:title" content="From wind-tunnel whirl flutter to a PRIME-CAE pylon model">
 <meta property="og:description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
-<meta property="og:url" content="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<meta property="og:url" content="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model">
 <meta property="og:image" content="https://axiophys.com/assets/gazette/whirl-flutter/prime-whirl-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,14 +38,14 @@
 <script defer src="js/article-media.js"></script>
 <link rel="stylesheet" href="css/editorial-heroes.css?v=1">
 </head>
-<body data-nav-section="research.html" class="gazette-page whirl-page">
+<body data-nav-section="research" class="gazette-page whirl-page">
 <!-- site:header -->
 <main id="top">
   <article>
     <header class="gazette-paper-opening whirl-hero">
       <div class="shell gazette-paper-opening__masthead">
         <div class="gazette-paper-masthead">
-          <a class="gazette-paper-masthead__wordmark" href="research.html#demo">Science Gazette</a>
+          <a class="gazette-paper-masthead__wordmark" href="research#demo">Science Gazette</a>
           <a class="gazette-paper-masthead__company" href="/"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
         </div>
       </div>
@@ -144,10 +143,10 @@
     </div>
   </article>
   <div class="article-back-rail">
-    <a class="article-back" href="research.html#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
+    <a class="article-back" href="research#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
   </div>
 </main>
 
 
-<!-- site:footer --><script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+<!-- site:footer --><script type="module" src="js/site-page.js?v=clean-routes-1"></script>
 </body>

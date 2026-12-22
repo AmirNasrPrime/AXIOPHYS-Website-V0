@@ -1,8 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- base:head -->
   <meta charset="utf-8">
+  <script>
+    // Resolve bookmarks before stylesheets load. Keep local file previews intact.
+    if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+      const url = new URL(location.href);
+      if (/^\?ax-nav=[a-f0-9]{10}$/.test(url.search)) url.search = '';
+      if (url.pathname === '/index.html') {
+        url.pathname = '/';
+        location.replace(url.href);
+      } else {
+        url.pathname = url.pathname.slice(0, -5);
+        history.replaceState(history.state, '', url.href);
+      }
+    }
+  </script>
+  <!-- base:head -->
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#050709">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/axiophys-icon-32.png?v=ax2">
@@ -31,14 +45,10 @@
   <!-- base:frame -->
   <link rel="stylesheet" href="/css/site-frame.css">
   <script>
-    // Run after the stylesheets and before parsing the header. Keep the clean
-    // address after a versioned navigation without changing other query strings.
-    if (location.protocol !== 'file:') {
-      const path = location.pathname.replace(/\/index\.html$/, '/');
-      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-      if (path !== location.pathname || search !== location.search) {
-        history.replaceState(history.state, '', path + search + location.hash);
-      }
+    // Wait for the shared styles before parsing the header. Older menus
+    // included a release key in links to the page.
+    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
     }
   </script>
   <script defer src="/js/site-frame.js"></script>
@@ -62,11 +72,11 @@
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
           <a class="nav__a" href="/"><span>Home</span></a>
-          <a class="nav__a" href="/about.html"><span>About</span></a>
-          <a class="nav__a" href="/news.html"><span>News</span></a>
-          <a class="nav__a" href="/research.html"><span>Research</span></a>
-          <a class="nav__a" href="/partnership.html"><span>Partnerships</span></a>
-          <a class="nav__a" href="/contact.html"><span>Contact</span></a>
+          <a class="nav__a" href="/about"><span>About</span></a>
+          <a class="nav__a" href="/news"><span>News</span></a>
+          <a class="nav__a" href="/research"><span>Research</span></a>
+          <a class="nav__a" href="/partnership"><span>Partnerships</span></a>
+          <a class="nav__a" href="/contact"><span>Contact</span></a>
         </nav>
       </div>
     </div>
@@ -90,19 +100,19 @@
         <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
       </div>
       <nav class="foot__links" aria-label="Footer">
-        <a href="/about.html">About</a>
+        <a href="/about">About</a>
         <a href="/#layer">PRIME-CAE</a>
-        <a href="/news.html">News</a>
-        <a href="/research.html">Research</a>
-        <a href="/partnership.html">Partnerships</a>
-        <a href="/contact.html">Contact</a>
+        <a href="/news">News</a>
+        <a href="/research">Research</a>
+        <a href="/partnership">Partnerships</a>
+        <a href="/contact">Contact</a>
       </nav>
       <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
     </div>
   </footer>
   <!-- /base:footer -->
   <!-- base:after-footer -->
-  <script type="module" src="/js/site-page.js?v=shared-footer-1"></script>
+  <script type="module" src="/js/site-page.js?v=clean-routes-1"></script>
   <!-- /base:after-footer -->
 </body>
 </html>

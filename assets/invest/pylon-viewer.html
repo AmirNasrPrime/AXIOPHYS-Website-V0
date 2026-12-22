@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      if (window === window.top && /^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+        history.replaceState(history.state, '', location.pathname.slice(0, -5) + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PRIME-CAE | Pylon Modes Demo</title>
     <link rel="stylesheet" href="../../css/invest-pylon.css?v=connections-1" />

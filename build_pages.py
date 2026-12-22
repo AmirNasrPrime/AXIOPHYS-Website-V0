@@ -13,18 +13,15 @@ BASE_SLOT = re.compile(r"^[ \t]*<!-- base:([a-z-]+) -->\n(.*?)^[ \t]*<!-- /base:
 PAGE = re.compile(r"\s*<head>(.*?)</head>\s*<body([^>]*)>(.*?)</body>\s*", re.S)
 HEADER_MARKER = "<!-- site:header -->"
 FOOTER_MARKER = "<!-- site:footer -->"
-SITE_LINK = re.compile(r'<a\b([^>]*?)href="/([^"?#]+\.html)(#[^"]*)?"')
 
 
 def version_frame(template, slots):
-    """Keep links and frame assets on one release even with cached HTML."""
+    """Keep shared styles and scripts on the same release."""
     digest = hashlib.sha256(template.encode())
     for asset in ("css/site-frame.css", "js/site-frame.js"):
         digest.update((ROOT / asset).read_bytes())
     version = digest.hexdigest()[:10]
     slots["frame"] = re.sub(r'(site-frame\.(?:js|css))"', rf'\1?v={version}"', slots["frame"])
-    for slot in ("header", "footer"):
-        slots[slot] = SITE_LINK.sub(rf'<a\1href="/\2?ax-nav={version}\3"', slots[slot])
 
 
 def render_page(source, template, defaults):
@@ -34,7 +31,7 @@ def render_page(source, template, defaults):
 
     head, body_attributes, body = page.groups()
     relative_source = source.relative_to(SOURCES)
-    page_path = relative_source.with_suffix("").as_posix()
+    page_path = relative_source.with_suffix("").with_suffix("").as_posix()
     parent = re.search(r'\bdata-nav-section="([^"]+)"', body_attributes)
     active = parent[1] if parent else page_path
     current = "location" if parent else "page"
@@ -46,8 +43,8 @@ def render_page(source, template, defaults):
     }
     # Mark the active item before the first paint. The brand also links home.
     # Home always points to the site root, without a filename or cache key.
-    active_href = "/" if active == "index.html" else f"{prefix}{active}?"
-    active_link = f'class="nav__a" href="{active_href}'
+    active_href = "/" if active == "index" else f"{prefix}{active}"
+    active_link = f'class="nav__a" href="{active_href}"'
     if parent and active_link not in defaults["header"]:
         raise ValueError(f"{relative_source}: unknown navigation section {active}")
     defaults["header"] = defaults["header"].replace(

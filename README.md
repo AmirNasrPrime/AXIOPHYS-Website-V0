@@ -4,11 +4,11 @@ AXIOPHYS Inc. company website, based on the existing PRIME-CAE website implement
 
 ## Preview
 
-Run `python3 build.py` to build the JavaScript bundle and render the pages, then serve the repository with `python3 -m http.server 8080`. Use `python3 build_pages.py` for page-only changes.
+Run `python3 build.py` to build the JavaScript bundle and render the pages, then serve the repository with `python3 preview.py 8080`. Use `python3 build_pages.py` for page-only changes.
 
 The original engineering canvases, product graphics, hero footage, navigation, responsive styles and reduced-motion support are preserved. The company identity, About introduction and footer identify AXIOPHYS Inc. as the company behind PRIME-CAE.
 
-GitHub Pages publishes the root of `main` to `axiophys.com`.
+GitHub Pages publishes the root of `main` to `axiophys.com`. Use `/` for Home and paths such as `/about` in public links, canonical URLs and the sitemap. Omit the trailing slash on individual pages. Keep the generated `.html` files in Git so both the clean paths and existing bookmarks load. The shared template updates old addresses in the browser and preserves query strings and fragments. The local preview server supports the same paths.
 
 ## Site pages
 
@@ -22,6 +22,6 @@ For a custom layout, use `<!-- site:header -->` and `<!-- site:footer -->` toget
 
 Edit the header and footer in **[docs/base-page.html](docs/base-page.html)**. Its `base:header` and `base:footer` blocks are the only sources for these elements. Desktop and mobile use one list of primary links. Run `python3 build_pages.py` to update all pages, including Home.
 
-The builder marks the active primary link with `aria-current="page"` using the output path. For a page within a section, use a body attribute such as `data-nav-section="research.html"` to mark its parent with `aria-current="location"`. Use root-relative paths in the template. The builder resolves them for nested pages.
+The builder marks the active primary link with `aria-current="page"` using the output path. For a page within a section, use a body attribute such as `data-nav-section="research"` to mark its parent with `aria-current="location"`. Use root-relative paths in the template. The builder resolves them for nested pages.
 
-[css/site-frame.css](css/site-frame.css) owns the layout and active marker. [js/site-frame.js](js/site-frame.js) handles the mobile button, scrolling and copyright year. The builder versions these files and navigation links together to avoid mixing cached layouts. The template clears the internal version from the address bar after navigation.
+[css/site-frame.css](css/site-frame.css) owns the layout and active marker. [js/site-frame.js](js/site-frame.js) handles the mobile button, scrolling and copyright year. The builder versions the two files together and keeps page links free of cache keys.

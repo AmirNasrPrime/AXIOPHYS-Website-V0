@@ -6,10 +6,10 @@
   <script>if ('scrollRestoration' in history) history.scrollRestoration='manual';addEventListener('pageshow',function(){if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'})});</script>
   <title>News | AXIOPHYS</title>
   <meta name="description" content="Corporate announcements and company milestones from AXIOPHYS and PRIME-CAE.">
-  <link rel="canonical" href="https://axiophys.com/news.html">
+  <link rel="canonical" href="https://axiophys.com/news">
   <meta property="og:title" content="News | AXIOPHYS">
   <meta property="og:description" content="Corporate announcements and company milestones from AXIOPHYS and PRIME-CAE.">
-  <meta property="og:url" content="https://axiophys.com/news.html">
+  <meta property="og:url" content="https://axiophys.com/news">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/news.css?v=footer-layout-2">
   <link rel="stylesheet" href="css/research.css?v=site-frame-1">

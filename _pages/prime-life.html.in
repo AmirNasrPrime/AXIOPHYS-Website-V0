@@ -1,16 +1,15 @@
 <head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PRIME-Life | Crack growth and remaining life demo | AXIOPHYS</title>
 <meta name="description" content="Explore a simulated clevis and wing panel. See how strain readings and a visual inspection change the forecast of remaining flights in PRIME-Life.">
-<link rel="canonical" href="https://axiophys.com/prime-life.html">
+<link rel="canonical" href="https://axiophys.com/prime-life">
 <meta name="theme-color" content="#071420">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/axiophys-icon-32.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AXIOPHYS">
 <meta property="og:title" content="PRIME-Life | How many flights remain?">
 <meta property="og:description" content="A hands-on structural health monitoring demonstration for two simulated aerospace components.">
-<meta property="og:url" content="https://axiophys.com/prime-life.html">
+<meta property="og:url" content="https://axiophys.com/prime-life">
 <meta property="og:image" content="https://axiophys.com/assets/gazette/prime-life/media/hero.webp?v=opening-1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,21 +24,21 @@
 <link rel="stylesheet" href="css/axiophys.css?v=site-frame-1">
 <link rel="stylesheet" href="css/site-fixes.css?v=site-frame-1"><link rel="stylesheet" href="css/hero-frame.css?v=site-frame-1">
 <link rel="stylesheet" href="css/prime-life-intro.css?v=4">
-<link rel="stylesheet" href="css/prime-life.css?v=shared-header-1">
+<link rel="stylesheet" href="css/prime-life.css?v=clean-routes-1">
 <link rel="preload" as="image" href="assets/gazette/prime-life/media/hero.webp?v=opening-1">
-<script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+<script type="module" src="js/site-page.js?v=clean-routes-1"></script>
 <script defer src="js/prime-life.js?v=player-1"></script>
 <link rel="stylesheet" href="css/video-player.css?v=2">
 <script defer src="js/video-player.js?v=2"></script>
 <script defer src="js/scroll-video.js?v=3"></script>
 </head>
-<body data-nav-section="research.html" class="life-page">
+<body data-nav-section="research" class="life-page">
 <a href="#replay" class="life-skip">Skip to the interactive replay</a>
 <!-- site:header -->
 <main id="top">
 <section class="life-intro">
   <div class="life-width">
-    <a class="return" href="research.html#demo"><span aria-hidden="true">←</span> Science Gazette &nbsp;/&nbsp; Demo</a>
+    <a class="return" href="research#demo"><span aria-hidden="true">←</span> Science Gazette &nbsp;/&nbsp; Demo</a>
     <div class="intro-split">
       <div>
         <span class="t-meta life-tagline">PRIME-Life creates digital twins of intelligent structures.</span>
@@ -229,10 +228,10 @@
    <p>We welcome conversations with aircraft operators, manufacturers and research teams exploring condition-based maintenance in aerospace, defense, rotorcraft, uncrewed aircraft, space systems and industrial fleets.</p></div>
   </div>
   <div class="life-actions">
-    <a class="life-button" href="contact.html?inquiry=technical&amp;topic=prime-life">Request a private demo <span aria-hidden="true">↗</span></a>
-    <a class="life-link" href="contact.html?inquiry=corporate&amp;topic=prime-life">Discuss a partnership ↗</a>
-    <a class="life-link" href="about.html">About AXIOPHYS ↗</a>
-    <a class="life-link" href="contact.html">Contact our team ↗</a>
+    <a class="life-button" href="contact?inquiry=technical&amp;topic=prime-life">Request a private demo <span aria-hidden="true">↗</span></a>
+    <a class="life-link" href="contact?inquiry=corporate&amp;topic=prime-life">Discuss a partnership ↗</a>
+    <a class="life-link life-about-link" href="about">About AXIOPHYS ↗</a>
+    <a class="life-link" href="contact">Contact our team ↗</a>
   </div>
  </div>
 </section>

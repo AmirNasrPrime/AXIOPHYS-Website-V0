@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About | AXIOPHYS Inc.</title>
-    <link rel="canonical" href="https://axiophys.com/about.html" />
+    <link rel="canonical" href="https://axiophys.com/about" />
     <script>
-      location.replace('about.html' + location.search + location.hash);
+      const target = location.protocol === 'file:' ? 'about.html' : 'about';
+      location.replace(target + location.search + location.hash);
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=about.html" /></noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=about" /></noscript>
   </head>
   <body>
-    <p><a href="about.html">Continue to About AXIOPHYS</a></p>
+    <p><a href="about">Continue to About AXIOPHYS</a></p>
   </body>
 </html>

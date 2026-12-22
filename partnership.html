@@ -2,7 +2,21 @@
 <!-- Generated from _pages/partnership.html.in and docs/base-page.html. -->
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
+  <meta charset="utf-8">
+  <script>
+    // Resolve bookmarks before stylesheets load. Keep local file previews intact.
+    if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+      const url = new URL(location.href);
+      if (/^\?ax-nav=[a-f0-9]{10}$/.test(url.search)) url.search = '';
+      if (url.pathname === '/index.html') {
+        url.pathname = '/';
+        location.replace(url.href);
+      } else {
+        url.pathname = url.pathname.slice(0, -5);
+        history.replaceState(history.state, '', url.href);
+      }
+    }
+  </script>
     <meta
       content="width=device-width,initial-scale=1,viewport-fit=cover"
       name="viewport"
@@ -13,7 +27,7 @@
       name="description"
     />
     <meta content="#050e17" name="theme-color" />
-    <link href="https://axiophys.com/partnership.html" rel="canonical" />
+    <link href="https://axiophys.com/partnership" rel="canonical" />
     <meta content="website" property="og:type" />
     <meta
       content="Engineering what comes next. Together. | AXIOPHYS Partnerships"
@@ -23,7 +37,7 @@
       content="Bring an engineering or research challenge. Explore AXIOPHYS capabilities, inspect the evidence and shape a joint project."
       property="og:description"
     />
-    <meta content="https://axiophys.com/partnership.html" property="og:url" />
+    <meta content="https://axiophys.com/partnership" property="og:url" />
     <meta
       content="https://axiophys.com/assets/partnership/pylon-mode-06.webp"
       property="og:image"
@@ -60,19 +74,15 @@
     <link href="css/prime-life-intro.css?v=4" rel="stylesheet" />
     <link rel="stylesheet" href="css/pitch-heroes.css?v=1">
     <link rel="stylesheet" href="css/video-player.css?v=2">
-  <link rel="stylesheet" href="css/site-frame.css?v=63b2c14473">
+  <link rel="stylesheet" href="css/site-frame.css?v=6d84b9a924">
   <script>
-    // Run after the stylesheets and before parsing the header. Keep the clean
-    // address after a versioned navigation without changing other query strings.
-    if (location.protocol !== 'file:') {
-      const path = location.pathname.replace(/\/index\.html$/, '/');
-      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-      if (path !== location.pathname || search !== location.search) {
-        history.replaceState(history.state, '', path + search + location.hash);
-      }
+    // Wait for the shared styles before parsing the header. Older menus
+    // included a release key in links to the page.
+    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
     }
   </script>
-  <script defer src="js/site-frame.js?v=63b2c14473"></script>
+  <script defer src="js/site-frame.js?v=6d84b9a924"></script>
 </head>
 <body class="part-page" data-page-contents="">
     <a class="part-skip" href="#part-main">Skip to content</a>
@@ -90,11 +100,11 @@
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
           <a class="nav__a" href="/"><span>Home</span></a>
-          <a class="nav__a" href="about.html?ax-nav=63b2c14473"><span>About</span></a>
-          <a class="nav__a" href="news.html?ax-nav=63b2c14473"><span>News</span></a>
-          <a class="nav__a" href="research.html?ax-nav=63b2c14473"><span>Research</span></a>
-          <a aria-current="page" class="nav__a" href="partnership.html?ax-nav=63b2c14473"><span>Partnerships</span></a>
-          <a class="nav__a" href="contact.html?ax-nav=63b2c14473"><span>Contact</span></a>
+          <a class="nav__a" href="about"><span>About</span></a>
+          <a class="nav__a" href="news"><span>News</span></a>
+          <a class="nav__a" href="research"><span>Research</span></a>
+          <a aria-current="page" class="nav__a" href="partnership"><span>Partnerships</span></a>
+          <a class="nav__a" href="contact"><span>Contact</span></a>
         </nav>
       </div>
     </div>
@@ -377,7 +387,7 @@
                     Aerospace · infrastructure · manufacturing
                   </p>
                   <div class="part-inline-group">
-                    <a class="part-inline" href="prime-cae-capabilities.html"
+                    <a class="part-inline" href="prime-cae-capabilities"
                       >Explore PRIME-CAE capabilities ↗</a
                     ><a
                       class="part-inline"
@@ -590,7 +600,7 @@
                     <a
                       class="part-inline"
                       data-part-demo="dispersion"
-                      href="assets/news/dispersion.html"
+                      href="assets/news/dispersion"
                       >Open the dispersion curves
                       <span aria-hidden="true">↗</span></a
                     ><a class="part-inline" href="#prime-life"
@@ -645,7 +655,7 @@
                     Universities · research labs · technology teams
                   </p>
                   <div class="part-inline-group">
-                    <a class="part-inline" href="research.html#demo"
+                    <a class="part-inline" href="research#demo"
                       >Explore the Science Gazette ↗</a
                     ><a
                       class="part-inline"
@@ -704,7 +714,7 @@
                     <a
                       class="part-inline"
                       data-part-demo="pylon"
-                      href="assets/invest/pylon-viewer.html"
+                      href="assets/invest/pylon-viewer"
                       >Explore the saved pylon modes
                       <span aria-hidden="true">↗</span></a
                     ><a
@@ -842,7 +852,7 @@
                     <a
                       class="part-inline"
                       data-part-demo="pylon"
-                      href="assets/invest/pylon-viewer.html"
+                      href="assets/invest/pylon-viewer"
                       >Open the interactive pylon viewer
                       <span aria-hidden="true">↗</span></a
                     >
@@ -1076,7 +1086,7 @@
                     <a
                       class="part-inline"
                       data-part-demo="dispersion"
-                      href="assets/news/dispersion.html"
+                      href="assets/news/dispersion"
                       >Explore interactive dispersion curves
                       <span aria-hidden="true">↗</span></a
                     >
@@ -1296,13 +1306,13 @@
         <article class="gazette-demo-whirl" id="prime-life-demo" aria-labelledby="prime-life-title">
           <div>
             <p class="gazette-demo-whirl__meta">Structural health monitoring · Interactive demo</p>
-            <h3 id="prime-life-title"><a href="prime-life.html">PRIME-Life forecasts crack growth and remaining life</a></h3>
+            <h3 id="prime-life-title"><a href="prime-life">PRIME-Life forecasts crack growth and remaining life</a></h3>
             <p class="gazette-demo-whirl__intro">Follow a crack through simulated flights on a 3D clevis and a 2D wing panel. Add a visual inspection to see how it changes the forecast.</p>
-            <a class="gazette-demo-whirl__link" href="prime-life.html">Explore the interactive demo <span aria-hidden="true">→</span></a>
+            <a class="gazette-demo-whirl__link" href="prime-life">Explore the interactive demo <span aria-hidden="true">→</span></a>
             <div><a class="gazette-demo-whirl__link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=digital-twins-1" download>Download the executive brief (PDF)</a></div>
           </div>
           <div class="gazette-demo-whirl__image hero-film">
-            <a href="prime-life.html" aria-label="Explore the PRIME-Life demo">
+            <a href="prime-life" aria-label="Explore the PRIME-Life demo">
               <video muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
                 src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="Simulated crack growth at the clevis bore and the updated remaining flight estimate"></video>
             </a>
@@ -1460,7 +1470,7 @@
                   <a
                     class="part-inline"
                     data-part-demo="pylon"
-                    href="assets/invest/pylon-viewer.html"
+                    href="assets/invest/pylon-viewer"
                     >Inspect the saved T2 pylon modes
                     <span aria-hidden="true">↗</span></a
                   >
@@ -1521,9 +1531,9 @@
                 and recorded examples describe specific development cases.
               </p>
               <div class="part-inline-group">
-                <a class="part-inline" href="prime-cae-capabilities.html"
+                <a class="part-inline" href="prime-cae-capabilities"
                   >PRIME-CAE capabilities ↗</a
-                ><a class="part-inline" href="research.html#demo"
+                ><a class="part-inline" href="research#demo"
                   >Science Gazette demonstrations ↗</a
                 >
               </div>
@@ -1540,7 +1550,7 @@
                 validation criteria.
               </p>
             </details>
-            <a class="part-inline" href="about.html#benchmarks"
+            <a class="part-inline" href="about#benchmarks"
               >Benchmark source and scope <span aria-hidden="true">↗</span></a
             >
           </article>
@@ -2131,7 +2141,7 @@
             the AWS startup program, and AXIOPHYS uses AWS infrastructure for
             PRIME-LAB research and engineering runs.
           </p>
-          <a class="part-inline" href="news.html"
+          <a class="part-inline" href="news"
             >Read AXIOPHYS program announcements ↗</a
           >
         </article>
@@ -2155,7 +2165,7 @@
           </details>
         </div>
         <form
-          action="contact.html?inquiry=corporate"
+          action="contact?inquiry=corporate"
           aria-describedby="part-privacy"
           class="part-form"
           data-contact-form=""
@@ -2316,14 +2326,14 @@
           <div class="part-actions">
             <button class="part-button" type="submit">
               Send partnership inquiry <span aria-hidden="true">↗</span></button
-            ><a class="part-inline" href="contact.html?inquiry=corporate"
+            ><a class="part-inline" href="contact?inquiry=corporate"
               >Corporate contact ↗</a
             >
           </div>
           <p aria-live="polite" class="part-status" role="status"></p>
           <noscript
             ><p>
-              <a class="part-inline" href="contact.html?inquiry=corporate"
+              <a class="part-inline" href="contact?inquiry=corporate"
                 >Use the corporate contact page</a
               >
               to continue with your normal contact method.
@@ -2365,19 +2375,19 @@
         <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
       </div>
       <nav class="foot__links" aria-label="Footer">
-        <a href="about.html?ax-nav=63b2c14473">About</a>
+        <a href="about">About</a>
         <a href="/#layer">PRIME-CAE</a>
-        <a href="news.html?ax-nav=63b2c14473">News</a>
-        <a href="research.html?ax-nav=63b2c14473">Research</a>
-        <a href="partnership.html?ax-nav=63b2c14473">Partnerships</a>
-        <a href="contact.html?ax-nav=63b2c14473">Contact</a>
+        <a href="news">News</a>
+        <a href="research">Research</a>
+        <a href="partnership">Partnerships</a>
+        <a href="contact">Contact</a>
       </nav>
       <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
     </div>
   </footer>
-    <script src="js/site-page.js?v=shared-footer-1" type="module"></script>
+    <script src="js/site-page.js?v=clean-routes-1" type="module"></script>
     <script defer="" src="js/contact.js?v=partnership"></script>
-    <script defer="" src="js/partnership.js?v=scroll-2"></script>
+    <script defer="" src="js/partnership.js?v=clean-routes-1"></script>
     <script defer src="js/video-player.js?v=2"></script>
     <script defer src="js/scroll-video.js?v=3"></script>
 </body>

@@ -180,7 +180,7 @@
         link.getAttribute("aria-label") ||
         link.textContent.replace("↗", "").trim();
       const url = new URL(link.href);
-      if (url.pathname.endsWith(".html")) {
+      if (["dispersion", "pylon"].includes(link.dataset.partDemo)) {
         const frame = document.createElement("iframe");
         frame.title = title.textContent;
         if (link.dataset.partDemo === "dispersion") {

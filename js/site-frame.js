@@ -6,11 +6,22 @@
   const progress = document.getElementById('progressBar');
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Direct file previews have no web server to resolve the site root.
+  // Direct file previews need the actual files behind public page URLs.
   if (location.protocol === 'file:') {
     const home = new URL('../index.html', document.currentScript.src);
-    for (const link of document.querySelectorAll('a[href="/"], a[href^="/#"]')) {
-      link.href = home.href + link.hash;
+    for (const [tag, attr] of [['a', 'href'], ['form', 'action'], ['iframe', 'src'], ['iframe', 'data-src']]) {
+      for (const element of document.querySelectorAll(tag + '[' + attr + ']')) {
+        const raw = element.getAttribute(attr);
+        if (!raw || raw.startsWith('#') || raw.startsWith('?')) continue;
+        const url = new URL(raw, document.baseURI);
+        if (url.protocol !== 'file:') continue;
+        if (raw === '/' || raw.startsWith('/#')) {
+          element.setAttribute(attr, home.href + url.hash);
+        } else if (/\/[\w-]+$/.test(url.pathname)) {
+          url.pathname += '.html';
+          element.setAttribute(attr, url.href);
+        }
+      }
     }
   }
 

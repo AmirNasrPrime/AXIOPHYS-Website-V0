@@ -1,12 +1,7 @@
 <head>
-<meta charset="utf-8">
 <script>
-  // Resolve old Home links before any stylesheet or web font can delay them.
   if (location.hash === '#access') {
-    location.replace('contact.html');
-  } else if (location.pathname === '/index.html') {
-    const query = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
-    location.replace('/' + query + location.hash);
+    location.replace((location.protocol === 'file:' ? 'contact.html' : 'contact') + location.search);
   }
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -130,7 +125,7 @@ document.documentElement.classList.add('js');
     <aside class="hero__news" aria-label="Latest news">
       <p class="hero__news-label">News</p>
       <p class="hero__news-title">AXIOPHYS Inc. accepted into the NVIDIA Inception program</p>
-      <a href="news.html#news-updates">More News...</a>
+      <a href="news#news-updates">More News...</a>
     </aside>
   </div>
 
@@ -212,7 +207,7 @@ document.documentElement.classList.add('js');
         <h2 class="intro-title" id="prime-life-title">How many <br>flights <em>remain?</em></h2>
         <p>PRIME-Life combines AI and structural simulation to monitor crack growth. Each new strain reading or visual inspection updates the forecast of remaining useful life.</p>
         <div class="life-actions">
-          <a class="life-button" href="prime-life.html#replay">Explore the demo <span aria-hidden="true">→</span></a>
+          <a class="life-button" href="prime-life#replay">Explore the demo <span aria-hidden="true">→</span></a>
           <a class="life-link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=digital-twins-1" download>Executive brief <span>PDF ↓</span></a>
         </div>
       </div>

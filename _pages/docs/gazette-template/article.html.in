@@ -1,7 +1,6 @@
 <head>
 <!-- Remove this base element when copying the template to the repository root. -->
 <base href="../../">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publication title | AXIOPHYS Science Gazette</title>
 <meta name="description" content="Replace with a one-sentence publication summary.">
@@ -35,14 +34,14 @@
 <script defer src="js/scroll-video.js?v=3"></script>
 <link rel="stylesheet" href="docs/gazette-template/print.css" media="print">
 </head>
-<body data-nav-section="research.html" class="gazette-page whirl-page">
+<body data-nav-section="research" class="gazette-page whirl-page">
 <!-- site:header -->
 <main id="top">
   <article>
     <header class="gazette-paper-opening whirl-hero">
       <div class="shell gazette-paper-opening__masthead">
         <div class="gazette-paper-masthead">
-          <a class="gazette-paper-masthead__wordmark" href="research.html#demo">Science Gazette</a>
+          <a class="gazette-paper-masthead__wordmark" href="research#demo">Science Gazette</a>
           <a class="gazette-paper-masthead__company" href="/"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
         </div>
       </div>
@@ -90,10 +89,10 @@
     </div>
   </article>
   <div class="article-back-rail">
-    <a class="article-back" href="research.html#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
+    <a class="article-back" href="research#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
   </div>
 </main>
 
 
-<!-- site:footer --><script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+<!-- site:footer --><script type="module" src="js/site-page.js?v=clean-routes-1"></script>
 </body>
