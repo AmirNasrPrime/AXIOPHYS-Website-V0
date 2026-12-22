@@ -28,7 +28,7 @@
 @media(max-width:760px){#about.story-section{min-block-size:240svh}#about .story-layout{gap:clamp(24px,6vw,42px)}}
 
 /* compact footer: one short band instead of a tall block */
-.foot{padding-block:20px}
+.foot{padding-block:20px;font-family:var(--font-text);line-height:var(--lh-body)}
 .foot__in{gap:12px 28px}
 .foot__in .t-micro{margin-top:6px!important}
 .foot__logo{width:clamp(130px,11vw,160px)}

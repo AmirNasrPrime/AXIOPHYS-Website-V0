@@ -1,8 +1,6 @@
-import { $, on, scrollToSection } from '../core/dom.js';
+import { on, scrollToSection } from '../core/dom.js';
 
 export function initPageNavigation({ offsetAnchors = true } = {}) {
-  const year = $('#year');
-  if (year) year.textContent = String(new Date().getFullYear());
   if (!offsetAnchors) return;
 
   on(document, 'click', event => {
