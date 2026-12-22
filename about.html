@@ -58,16 +58,16 @@
       href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
       rel="stylesheet"
     />
-    <link href="css/tokens.css" rel="stylesheet" />
-    <link href="css/base.css?v=stationary-scrollbar-3" rel="stylesheet" />
+    <link href="css/tokens.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/base.css?v=site-frame-1" rel="stylesheet" />
     <link href="css/layout.css" rel="stylesheet" />
     <link href="css/components.css" rel="stylesheet" />
-    <link href="css/hero.css?v=stationary-menu-3" rel="stylesheet" />
-    <link href="css/sections.css" rel="stylesheet" />
-    <link href="css/mobile.css?v=mobile-menu-right-1" rel="stylesheet" />
-    <link href="css/axiophys.css?v=svg-brand-v2-10" rel="stylesheet" />
-    <link href="css/site-fixes.css?v=shared-footer-1" rel="stylesheet" />
-    <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
+    <link href="css/hero.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/sections.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/mobile.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/axiophys.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/site-fixes.css?v=site-frame-1" rel="stylesheet" />
+    <link href="css/hero-frame.css?v=site-frame-1" rel="stylesheet" />
     <link href="css/partnership.css?v=shared-header-1" rel="stylesheet" />
     <link href="css/invest.css?v=corporate-inquiry-fields-2" rel="stylesheet" />
     <link href="css/gazette-whirl.css?v=1" rel="stylesheet" />
@@ -75,9 +75,40 @@
     <link href="css/prime-life-intro.css?v=4" rel="stylesheet" />
     <link rel="stylesheet" href="css/pitch-heroes.css?v=1">
     <link rel="stylesheet" href="css/video-player.css?v=2">
+  <link rel="stylesheet" href="css/site-frame.css?v=62a97c31b9">
+  <script>
+    // Run after the stylesheets and before parsing the header. Keep the clean
+    // address after a versioned navigation without changing other query strings.
+    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
+      history.replaceState(history.state, '', location.pathname + location.hash);
+    }
+  </script>
+  <script defer src="js/site-frame.js?v=62a97c31b9"></script>
 </head>
 <body class="invest-page" data-page-contents="">
-  <script src="js/site-header.js?v=stationary-menu-3"></script>
+  <header class="nav" id="nav" data-env="navy">
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="nav__in">
+      <a class="nav__brand" href="index.html?ax-nav=62a97c31b9" aria-label="AXIOPHYS home">
+        <img class="nav__logo" src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
+      </a>
+      <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h18M3 12h18M3 17h18"/>
+        </svg>
+      </button>
+      <div class="menu" id="menu">
+        <nav class="nav__links" id="navLinks" aria-label="Primary">
+          <a class="nav__a" href="index.html?ax-nav=62a97c31b9"><span>Home</span></a>
+          <a aria-current="page" class="nav__a" href="about.html?ax-nav=62a97c31b9"><span>About</span></a>
+          <a class="nav__a" href="news.html?ax-nav=62a97c31b9"><span>News</span></a>
+          <a class="nav__a" href="research.html?ax-nav=62a97c31b9"><span>Research</span></a>
+          <a class="nav__a" href="partnership.html?ax-nav=62a97c31b9"><span>Partnerships</span></a>
+          <a class="nav__a" href="contact.html?ax-nav=62a97c31b9"><span>Contact</span></a>
+        </nav>
+      </div>
+    </div>
+  </header>
     <main class="invest-main" id="top">
       <div class="invest-intro">
         <div class="invest-wrap">
@@ -2372,7 +2403,23 @@
       </form>
       <img alt="" />
     </dialog>
-  <script src="js/site-footer.js"></script>
+  <footer class="foot env" id="company" data-env="navy">
+    <div class="shell foot__in">
+      <div>
+        <img class="foot__logo" src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
+        <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
+      </div>
+      <nav class="foot__links" aria-label="Footer">
+        <a href="about.html?ax-nav=62a97c31b9">About</a>
+        <a href="index.html?ax-nav=62a97c31b9#layer">PRIME-CAE</a>
+        <a href="news.html?ax-nav=62a97c31b9">News</a>
+        <a href="research.html?ax-nav=62a97c31b9">Research</a>
+        <a href="partnership.html?ax-nav=62a97c31b9">Partnerships</a>
+        <a href="contact.html?ax-nav=62a97c31b9">Contact</a>
+      </nav>
+      <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
+    </div>
+  </footer>
     <script src="js/site-page.js?v=shared-footer-1" type="module"></script>
     <script defer src="js/contact.js?v=corporate-inquiry-1"></script>
     <script defer src="js/dispersion-frame.js?v=invest"></script>

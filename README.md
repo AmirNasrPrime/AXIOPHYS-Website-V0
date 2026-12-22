@@ -18,14 +18,10 @@ For a new page, create `_pages/your-page.html.in` with a `<head>` and `<body>`. 
 
 For a custom layout, use `<!-- site:header -->` and `<!-- site:footer -->` together to place the components. Those pages supply their own page-specific scripts. Existing pages retain their individual metadata, styles and script order. Standalone engineering viewers and the legacy Invest redirect keep their existing entry points.
 
-## Site header
+## Shared header and footer
 
-The Home header lives in [js/site-header.js](js/site-header.js). Home and the other public pages load it at the start of the body with `<script src="js/site-header.js"></script>`.
+Edit the header and footer in **[docs/base-page.html](docs/base-page.html)**. Its `base:header` and `base:footer` blocks are the only sources for these elements. Desktop and mobile use one list of primary links. Run `python3 build_pages.py` to update all pages, including Home.
 
-Edit the links and logo in the shared script. The mobile menu is generated from the same links, and the script resolves destinations from the site root and marks the current page automatically.
+The builder marks the active primary link with `aria-current="page"` using the output path. For a page within a section, use a body attribute such as `data-nav-section="research.html"` to mark its parent with `aria-current="location"`. Use root-relative paths in the template. The builder resolves them for nested pages.
 
-## Site footer
-
-The Home footer lives in [js/site-footer.js](js/site-footer.js).
-
-Edit the footer’s links, logo or copy in the shared script. It resolves destinations from the site root and displays the current year.
+[css/site-frame.css](css/site-frame.css) owns the layout and active marker. [js/site-frame.js](js/site-frame.js) handles the mobile button, scrolling and copyright year. The builder versions these files and navigation links together to avoid mixing cached layouts. The template clears the internal version from the address bar after navigation.

@@ -3,13 +3,6 @@
    Each section declares an environment; everything inside inherits it.
    ========================================================================== */
 
-/* ---------------------------------------------------------- scroll line - */
-.progress{position:absolute;top:0;left:0;right:0;height:3px;
-  z-index:calc(var(--z-nav) + 5);pointer-events:none}
-.progress i{display:block;height:100%;width:0;
-  background:linear-gradient(90deg,var(--navy-600),var(--prime-blue),var(--prime-cyan));
-  box-shadow:0 0 14px rgba(74,169,255,.75)}
-
 /* =========================================================================
    INSTRUMENT STRIP — how every engineering result is presented
    label above, value loud, status beside it
@@ -79,20 +72,6 @@
 @media (min-width:900px){.layer__read{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--s-8)}}
 .layer__read h3{margin-bottom:var(--s-3)}
 
-/* =========================================================== FOOTER ==== */
-.foot{padding-block:var(--s-8) var(--s-5);border-top:var(--lw-1) solid var(--env-line)}
-.foot__logo{width:clamp(190px,15vw,240px);height:auto}
-.foot__mark{margin-top:var(--s-5);font-family:var(--font-mono);font-size:var(--fs-meta);
-  font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--env-text-2);line-height:2.2}
-.foot__nav h4{font-family:var(--font-mono);font-size:var(--fs-micro);font-weight:500;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--env-text-3);margin-bottom:var(--s-3)}
-.foot__nav a{display:block;min-height:38px;padding:7px 0;font-size:var(--fs-small);
-  color:var(--env-text-2);transition:color var(--t-fast)}
-.foot__nav a:hover{color:var(--env-text)}
-.foot__bot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
-  margin-top:var(--s-7);padding-top:var(--s-5);border-top:var(--lw-1) solid var(--env-line);
-  font-family:var(--font-mono);font-size:var(--fs-micro);color:var(--env-text-3);letter-spacing:.06em}
-
 /* =========================================================================
    04 · CONTACT — one address, and nothing standing in front of it
    ========================================================================= */
@@ -128,12 +107,6 @@
   border-bottom:var(--lw-2) solid var(--env-accent-edge);padding-bottom:4px;
   transition:color var(--t-fast),border-color var(--t-fast)}
 .contact__mail:hover{color:var(--env-text);border-color:var(--env-line-active)}
-
-.foot__mail{display:inline-block;margin-top:var(--s-5);font-family:var(--font-mono);
-  font-size:var(--fs-small);color:var(--env-accent);
-  border-bottom:var(--lw-1) solid var(--env-accent-edge);padding-bottom:3px;
-  transition:color var(--t-fast)}
-.foot__mail:hover{color:var(--env-text)}
 
 /* =========================================================================
    01 · ABOUT — the landing after the hero
@@ -242,16 +215,6 @@ html:not(.js) .about__views{display:none}
 .fam__vis canvas{width:100%;height:100%}
 .fam__logo{width:min(190px,88%);height:auto;max-width:100%}
 .fam__i p{max-width:34ch}
-
-/* =============================================================== FOOTER = */
-.foot{padding-block:var(--s-7) var(--s-6);border-top:var(--lw-1) solid var(--env-line)}
-.foot__in{display:flex;align-items:center;justify-content:space-between;
-  gap:var(--s-6);flex-wrap:wrap}
-.foot__logo{width:clamp(170px,14vw,210px);height:auto}
-.foot__links{display:flex;gap:var(--s-5);flex-wrap:wrap}
-.foot__links a{min-height:40px;display:inline-flex;align-items:center;
-  font-size:var(--fs-small);color:var(--env-text-2);transition:color var(--t-fast)}
-.foot__links a:hover{color:var(--env-text)}
 
 .contact__channels{display:grid;gap:clamp(24px,3vw,48px);width:100%;max-width:920px;margin-top:clamp(26px,4vw,50px);text-align:left}
 .contact__channel{min-width:0;padding-top:18px;border-top:1px solid var(--env-line)}

@@ -1,60 +1,4 @@
-/* ============================================================================
-   PRIME-CAE · hero — simulation environment, navigation
-   ========================================================================== */
-
-/* ==========================================================================
-   NAVIGATION — one controlled dark surface, so the lockup never has to change
-   ========================================================================== */
-.nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);
-  border-bottom:var(--lw-hair) solid var(--env-line);
-  background:linear-gradient(180deg,rgba(3,10,20,.92),rgba(3,10,20,.80));
-  backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
-  font-family:system-ui,sans-serif;
-  transition:transform var(--t-fast) var(--ease-standard)}
-.nav.nav--hidden{transform:translateY(-100%);pointer-events:none}
-.nav.nav--hidden:has(:focus-visible){transform:none;pointer-events:auto}
-.nav__in{display:flex;align-items:center;gap:var(--s-5);height:var(--nav-h)}
-.nav__brand{display:flex;align-items:center;gap:20px;flex:none;padding-block:10px}
-.nav__logo{width:var(--logo-w);height:auto;object-fit:contain;
-  filter:drop-shadow(0 2px 14px rgba(30,127,228,.30))}
-
-.nav__links{display:none;align-items:center;gap:4px;margin-inline:auto 0;position:relative}
-@media (min-width:1080px){.nav__links{display:flex}}
-.nav__a{position:relative;padding:12px 15px;border-radius:6px;
-  font-size:var(--fs-nav);font-weight:500;color:var(--tod-2);white-space:nowrap;
-  transition:color var(--t-fast)}
-.nav__a:hover,.nav__a[aria-current="page"],.menu a[aria-current="page"]{color:var(--tod-1)}
-
-.nav__act{display:flex;align-items:center;gap:12px;margin-inline-start:auto;flex:none}
-@media (min-width:1080px){.nav__act{margin-inline-start:0}}
-.nav__icon{width:46px;height:46px;border-radius:var(--r-2);
-  border:var(--lw-1) solid var(--env-line-strong);display:grid;place-items:center;
-  color:var(--tod-2);transition:color var(--t-fast),border-color var(--t-fast),background var(--t-fast)}
-.nav__icon:hover{color:var(--tod-1);border-color:var(--env-line-active);background:var(--env-surface)}
-.nav__burger{display:grid;border-color:rgba(126,190,238,.22)}
-@media (min-width:1080px){.nav__burger{display:none}}
-
-.menu{
-  position:fixed;inset:calc(var(--nav-h) + env(safe-area-inset-top)) 0 0;
-  z-index:calc(var(--z-nav) - 1);
-  background:var(--navy-950);
-  border-top:var(--lw-hair) solid var(--env-line);
-  padding:var(--s-5) max(var(--gutter),env(safe-area-inset-right))
-          calc(var(--s-8) + env(safe-area-inset-bottom))
-          max(var(--gutter),env(safe-area-inset-left));
-  overflow:auto;overscroll-behavior:contain;
-  opacity:0;visibility:hidden;transform:translateY(-10px);
-  transition:opacity var(--t-normal),transform var(--t-normal) var(--ease-standard),visibility var(--t-normal)}
-.menu.open{opacity:1;visibility:visible;transform:none}
-.menu a{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;
-  gap:var(--s-3);min-height:64px;text-align:right;
-  border-bottom:var(--lw-hair) solid var(--env-line);
-  font-family:system-ui,sans-serif;font-size:1.4rem;color:var(--tod-1)}
-.menu a span{font-family:var(--font-mono);font-size:var(--fs-meta);color:var(--tod-4)}
-
-/* ==========================================================================
-   PHASE B · simulation environment
-   ========================================================================== */
+/* PRIME-CAE · simulation environment */
 .hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
   justify-content:flex-end;overflow:hidden;isolation:isolate}
 .hero__media{position:absolute;inset:0;z-index:0;background:var(--navy-990)}
@@ -118,39 +62,6 @@
     linear-gradient(180deg,rgba(3,10,20,.86) 0%,rgba(3,10,20,0) 28%)}
   .hero__inst{display:none}
 }
-
-/* =========================================================================
-   HEADER · fit before completeness
-   The header must never leave the viewport. Low-priority links retire into
-   the menu before anything is allowed to clip, and the contact action is the
-   last thing to go.
-   ========================================================================= */
-.nav__in{min-width:0}
-.nav__brand{min-width:0}
-.nav__links{min-width:0;flex-wrap:nowrap;overflow:hidden}
-.nav__a{flex:0 0 auto}
-/* compact tab spacing everywhere: the badge row needs the room at every desktop width */
-.nav__links{gap:0}
-.nav__a{padding-inline:11px}
-/* the header runs the full window width: the lockup and the account button
-   each sit the same short gutter from their edge of the window */
-@media (min-width:1080px){
-  .nav__in.shell{width:100vw;max-width:none;margin-inline:0;padding-inline:clamp(24px,2.6vw,44px)}
-}
-@media (max-width:1260px){
-  .nav__a--low{display:none}          /* Technology and Company move to the menu */
-}
-@media (max-width:1160px){
-  .nav__a{padding-inline:9px;font-size:.9375rem}
-}
-@media (max-width:1079px){
-  .nav__links{display:none}           /* everything is in the menu below this */
-  .nav__brand{flex:0 1 auto}
-  .nav__logo{min-width:0}
-}
-
-:root{--logo-w:clamp(196px,15.5vw,264px)}
-@media (max-width:1160px){:root{--logo-w:clamp(172px,15.5vw,204px)}}
 
 /* Text-only latest news at the right center of the hero. */
 .hero__news{position:absolute;right:var(--gutter);top:50%;transform:translateY(-18%);width:min(310px,26vw);padding:18px 0 18px 22px;border-left:2px solid var(--prime-lift);color:#fff;background:rgba(3,10,20,.58)}

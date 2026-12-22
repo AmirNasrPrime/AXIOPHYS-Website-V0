@@ -1,11 +1,4 @@
 /* One opening screen: header, hero content and technology program badges. */
-:root{--nav-h:80px;--nav-partner-h:0px}
-.nav{padding-bottom:0}
-.nav__in{display:flex;height:var(--nav-h)}
-.nav__brand{flex:0 1 auto;min-width:0;padding-block:3px}
-.nav__logo{width:clamp(220px,18vw,300px);max-width:100%;scale:1;
-  max-height:calc(var(--nav-h) - 6px);object-fit:contain}
-
 #hero{
   height:100vh;height:100svh;min-height:0;
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
@@ -42,10 +35,7 @@
 .hero__inception img{width:100%;height:auto}
 .hero__inception span{font:500 clamp(9px,.8vw,11px)/1.1 var(--font-sans);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
 
-@media(max-width:1079px){.nav__act{margin-inline-start:auto}}
 @media(max-width:900px){
-  :root{--nav-h:62px}
-  .nav__logo{width:clamp(172px,46vw,208px)}
   #hero .hero__ui{grid-template-columns:minmax(0,1fr);gap:clamp(12px,2.5svh,24px)}
   #hero .t-hero{font-size:min(clamp(1.7rem,8.8vw,3.75rem),7.3svh)}
   #hero .t-lede{font-size:1rem;line-height:1.5;max-width:50ch}
@@ -55,7 +45,6 @@
   .hero__partners{justify-content:center;margin-inline:auto}
 }
 @media(max-height:700px){
-  :root{--nav-h:56px}
   #hero{row-gap:12px}
   #hero .hero__news{padding-block:6px;gap:4px 10px}
   #hero .t-lede{font-size:.9375rem;line-height:1.4}
@@ -78,24 +67,7 @@
   #hero .hero__inst{display:none}
 }
 
-/* Enlarge the desktop logo by 1.5x, leaving mobile sizing intact. */
-@media(min-width:901px){
-  :root{--nav-h:120px}
-  .nav__brand{padding-block:4.5px}
-  .nav__logo{width:clamp(330px,27vw,450px);max-height:calc(var(--nav-h) - 9px)}
-}
-@media(min-width:901px) and (max-height:700px){
-  :root{--nav-h:84px}
-}
 @media(min-width:901px) and (max-height:420px){
   #hero{row-gap:8px;padding-top:calc(var(--nav-h) + env(safe-area-inset-top) + 8px);padding-bottom:max(8px,env(safe-area-inset-bottom))}
   #hero .hero__railin{padding-top:8px}
 }
-
-/* AXIOPHYS AX logo (2026-12-15): the new lockup is wider (5.85:1 vs 4.8:1), so the
-   logo boxes grow to keep the name at about its previous size. */
-.nav__logo{width:clamp(268px,22vw,366px)}
-.foot__logo{width:clamp(170px,14vw,200px)}
-@media(max-width:900px){.nav__logo{width:clamp(200px,54vw,250px)}}
-@media(max-width:999px){:root{--logo-w:clamp(170px,48vw,220px)}}
-@media(min-width:901px){.nav__logo{width:clamp(400px,33vw,550px)}}

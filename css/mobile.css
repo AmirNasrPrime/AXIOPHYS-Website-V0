@@ -22,26 +22,12 @@
 @media (max-width:719px){
 
   :root{
-    --nav-h:62px;
     /* a phone headline is read at arm's length, not across a room */
     --fs-hero:clamp(2.05rem,10.2vw,3.5rem);
     --fs-h2:clamp(2rem,8.4vw,2.75rem);
     --gutter:20px;
   }
 
-  /* ------------------------------------------------------------ header -- */
-  .nav__in{gap:var(--s-4)}
-  :root{--logo-w:clamp(148px,42vw,182px)}
-  .nav__act{gap:8px}
-  .nav__burger{width:44px;height:44px}
-  .nav{padding-top:env(safe-area-inset-top)}
-
-  /* -------------------------------------------------------------- menu -- */
-  /* one thumb, one row, nothing to aim at */
-  .menu a{min-height:66px;font-size:1.35rem}
-}
-
-@media (max-width:719px){
   /* -------------------------------------------------------------- hero -- */
   /* the film is a landscape plate in a portrait frame — hold the region that
      carries the structure rather than letting the crop take it */
@@ -91,11 +77,6 @@
   .contact__in .t-lede{max-width:32ch}
   .contact__mail{min-height:48px;display:inline-flex;align-items:center}
 
-  /* ------------------------------------------------------------ footer -- */
-  .foot{padding-bottom:calc(var(--s-6) + env(safe-area-inset-bottom))}
-  .foot__in{flex-direction:column;align-items:flex-start;gap:var(--s-5)}
-  .foot__links{gap:var(--s-4) var(--s-5)}
-  .foot__links a{min-height:44px}
 }
 
 /* ----------------------------------------------------------- landscape -- */
@@ -103,8 +84,7 @@
    stops trying to be a poster. */
 /* width-bounded so a short desktop window is never caught by it */
 @media (max-height:540px) and (max-width:960px){
-  :root{--fs-hero:clamp(1.6rem,4.6vw,2.25rem);--nav-h:56px}
-  :root{--logo-w:clamp(150px,20vw,180px)}
+  :root{--fs-hero:clamp(1.6rem,4.6vw,2.25rem)}
   .hero__ui{padding-block:calc(var(--nav-h) + env(safe-area-inset-top) + 10px) 0}
   .hero .t-lede{font-size:var(--fs-small);max-width:52ch}
   .hero h1{margin-bottom:8px}

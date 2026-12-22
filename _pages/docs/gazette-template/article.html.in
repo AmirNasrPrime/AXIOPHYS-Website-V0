@@ -14,17 +14,17 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/axiophys-icon-192.png?v=ax2">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/axiophys-icon-180.png?v=ax2">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/base.css?v=stationary-scrollbar-3">
+<link rel="stylesheet" href="css/tokens.css?v=site-frame-1">
+<link rel="stylesheet" href="css/base.css?v=site-frame-1">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/hero.css?v=stationary-menu-3">
-<link rel="stylesheet" href="css/sections.css">
-<link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
-<link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
-<link rel="stylesheet" href="css/research.css?v=shared-header-1">
-<link rel="stylesheet" href="css/site-fixes.css?v=shared-footer-1">
-<link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
+<link rel="stylesheet" href="css/hero.css?v=site-frame-1">
+<link rel="stylesheet" href="css/sections.css?v=site-frame-1">
+<link rel="stylesheet" href="css/mobile.css?v=site-frame-1">
+<link rel="stylesheet" href="css/axiophys.css?v=site-frame-1">
+<link rel="stylesheet" href="css/research.css?v=site-frame-1">
+<link rel="stylesheet" href="css/site-fixes.css?v=site-frame-1">
+<link rel="stylesheet" href="css/hero-frame.css?v=site-frame-1">
 <link rel="stylesheet" href="assets/gazette/brand/paper-masthead.css?v=halfpage-3">
 <link rel="stylesheet" href="css/gazette-whirl.css?v=halfpage-3">
 <link rel="stylesheet" href="css/article-back.css?v=footer-bound">
@@ -35,7 +35,7 @@
 <script defer src="js/scroll-video.js?v=3"></script>
 <link rel="stylesheet" href="docs/gazette-template/print.css" media="print">
 </head>
-<body class="gazette-page whirl-page">
+<body data-nav-section="research.html" class="gazette-page whirl-page">
 <!-- site:header -->
 <main id="top">
   <article>

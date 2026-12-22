@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://axiophys.com/news.html">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/news.css?v=footer-layout-2">
-  <link rel="stylesheet" href="css/research.css?v=shared-header-1">
+  <link rel="stylesheet" href="css/research.css?v=site-frame-1">
   <link rel="stylesheet" href="css/editorial-heroes.css?v=1">
 </head><body class="news-page news-index"><main id="top"><section class="news-hero"><div class="shell"><p class="news-kicker">AXIOPHYS</p><h1>Company <span>news.</span></h1><p>Programs, milestones and announcements from AXIOPHYS and PRIME-CAE.</p></div></section><section class="shell news-content" id="news-updates" aria-label="Corporate news">
 <article class="news-entry" data-news-category="news"><div class="news-entry__badge news-entry__badge--nvidia"><img alt="NVIDIA" height="30" src="assets/nvidia-wordmark-white.svg" width="164"/><span>Inception Program</span></div><div><p class="news-meta">Company news</p><h3>AXIOPHYS Inc. accepted into the NVIDIA Inception program</h3><p>AXIOPHYS Inc. has been accepted into NVIDIA Inception.</p></div></article>

@@ -87,7 +87,6 @@
      pixel values. */
   --section-y:clamp(40px,3.2vh + 1.6vw,112px);
   --section-y-tight:clamp(32px,2.4vh + 1.2vw,84px);
-  --nav-h:88px;
 
   /* ------------------------------------------------------- line weight - */
   --lw-hair:1px;

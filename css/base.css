@@ -4,6 +4,8 @@
    never has to know which background it landed on.
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
+/* Keep the native viewport scrollbar. WebKit can switch between overlay and
+   inset scrollbars during layout when a custom width is set on the root. */
 html{-webkit-text-size-adjust:100%;background:var(--navy-950);scroll-behavior:smooth;overflow-y:scroll;scrollbar-gutter:stable}
 body{
   margin:0;
@@ -30,11 +32,6 @@ fieldset{border:0;margin:0;padding:0}
   outline:var(--lw-3) solid var(--env-line-active,var(--prime-lift));
   outline-offset:3px;border-radius:var(--r-1);
 }
-
-::-webkit-scrollbar{width:12px;height:12px}
-::-webkit-scrollbar-track{background:var(--navy-990)}
-::-webkit-scrollbar-thumb{background:#16273c;border-radius:20px;border:3px solid var(--navy-990)}
-::-webkit-scrollbar-thumb:hover{background:#22394f}
 
 /* ------------------------------------------------------------------ type - */
 .t-hero{font-family:var(--font-sans);font-weight:500;font-size:var(--fs-hero);
