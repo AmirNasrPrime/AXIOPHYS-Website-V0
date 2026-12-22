@@ -83,15 +83,19 @@
 <link rel="stylesheet" href="css/video-player.css?v=2">
 <script defer src="js/video-player.js?v=2"></script>
 <script defer src="js/scroll-video.js?v=3"></script>
-  <link rel="stylesheet" href="css/site-frame.css?v=62a97c31b9">
+  <link rel="stylesheet" href="css/site-frame.css?v=63b2c14473">
   <script>
     // Run after the stylesheets and before parsing the header. Keep the clean
     // address after a versioned navigation without changing other query strings.
-    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
-      history.replaceState(history.state, '', location.pathname + location.hash);
+    if (location.protocol !== 'file:') {
+      const path = location.pathname.replace(/\/index\.html$/, '/');
+      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
+      if (path !== location.pathname || search !== location.search) {
+        history.replaceState(history.state, '', path + search + location.hash);
+      }
     }
   </script>
-  <script defer src="js/site-frame.js?v=62a97c31b9"></script>
+  <script defer src="js/site-frame.js?v=63b2c14473"></script>
 </head>
 <body>
 <script>
@@ -102,7 +106,7 @@ document.documentElement.classList.add('js');
   <header class="nav" id="nav" data-env="navy">
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
     <div class="nav__in">
-      <a class="nav__brand" href="index.html?ax-nav=62a97c31b9" aria-label="AXIOPHYS home">
+      <a class="nav__brand" href="/" aria-label="AXIOPHYS home">
         <img class="nav__logo" src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
       </a>
       <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -112,12 +116,12 @@ document.documentElement.classList.add('js');
       </button>
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
-          <a aria-current="page" class="nav__a" href="index.html?ax-nav=62a97c31b9"><span>Home</span></a>
-          <a class="nav__a" href="about.html?ax-nav=62a97c31b9"><span>About</span></a>
-          <a class="nav__a" href="news.html?ax-nav=62a97c31b9"><span>News</span></a>
-          <a class="nav__a" href="research.html?ax-nav=62a97c31b9"><span>Research</span></a>
-          <a class="nav__a" href="partnership.html?ax-nav=62a97c31b9"><span>Partnerships</span></a>
-          <a class="nav__a" href="contact.html?ax-nav=62a97c31b9"><span>Contact</span></a>
+          <a aria-current="page" class="nav__a" href="/"><span>Home</span></a>
+          <a class="nav__a" href="about.html?ax-nav=63b2c14473"><span>About</span></a>
+          <a class="nav__a" href="news.html?ax-nav=63b2c14473"><span>News</span></a>
+          <a class="nav__a" href="research.html?ax-nav=63b2c14473"><span>Research</span></a>
+          <a class="nav__a" href="partnership.html?ax-nav=63b2c14473"><span>Partnerships</span></a>
+          <a class="nav__a" href="contact.html?ax-nav=63b2c14473"><span>Contact</span></a>
         </nav>
       </div>
     </div>
@@ -315,12 +319,12 @@ document.documentElement.classList.add('js');
         <p class="t-micro">PRIME-CAE is a product of AXIOPHYS Inc.</p>
       </div>
       <nav class="foot__links" aria-label="Footer">
-        <a href="about.html?ax-nav=62a97c31b9">About</a>
-        <a href="index.html?ax-nav=62a97c31b9#layer">PRIME-CAE</a>
-        <a href="news.html?ax-nav=62a97c31b9">News</a>
-        <a href="research.html?ax-nav=62a97c31b9">Research</a>
-        <a href="partnership.html?ax-nav=62a97c31b9">Partnerships</a>
-        <a href="contact.html?ax-nav=62a97c31b9">Contact</a>
+        <a href="about.html?ax-nav=63b2c14473">About</a>
+        <a href="/#layer">PRIME-CAE</a>
+        <a href="news.html?ax-nav=63b2c14473">News</a>
+        <a href="research.html?ax-nav=63b2c14473">Research</a>
+        <a href="partnership.html?ax-nav=63b2c14473">Partnerships</a>
+        <a href="contact.html?ax-nav=63b2c14473">Contact</a>
       </nav>
       <span class="t-micro">© <span id="year"></span> AXIOPHYS Inc.</span>
     </div>

@@ -47,7 +47,7 @@
       <div class="shell gazette-paper-opening__masthead">
         <div class="gazette-paper-masthead">
           <a class="gazette-paper-masthead__wordmark" href="research.html#demo">Science Gazette</a>
-          <a class="gazette-paper-masthead__company" href="index.html"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
+          <a class="gazette-paper-masthead__company" href="/"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
         </div>
       </div>
       <div class="shell gazette-paper-opening__grid">

@@ -6,6 +6,14 @@
   const progress = document.getElementById('progressBar');
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  // Direct file previews have no web server to resolve the site root.
+  if (location.protocol === 'file:') {
+    const home = new URL('../index.html', document.currentScript.src);
+    for (const link of document.querySelectorAll('a[href="/"], a[href^="/#"]')) {
+      link.href = home.href + link.hash;
+    }
+  }
+
   function setMenu(open) {
     menu.classList.toggle('open', open);
     button.setAttribute('aria-expanded', String(open));

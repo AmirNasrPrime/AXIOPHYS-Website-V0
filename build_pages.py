@@ -41,11 +41,13 @@ def render_page(source, template, defaults):
     # A page with a base tag (the Gazette preview) already sets the site root.
     prefix = "" if re.search(r"<base\b", head, re.I) else "../" * (len(relative_source.parts) - 1)
     defaults = {
-        label: re.sub(r'\b(href|src)="/(?!/)', rf'\1="{prefix}', content)
+        label: re.sub(r'\b(href|src)="/(?![/#"])', rf'\1="{prefix}', content)
         for label, content in defaults.items()
     }
     # Mark the active item before the first paint. The brand also links home.
-    active_link = f'class="nav__a" href="{prefix}{active}?'
+    # Home always points to the site root, without a filename or cache key.
+    active_href = "/" if active == "index.html" else f"{prefix}{active}?"
+    active_link = f'class="nav__a" href="{active_href}'
     if parent and active_link not in defaults["header"]:
         raise ValueError(f"{relative_source}: unknown navigation section {active}")
     defaults["header"] = defaults["header"].replace(

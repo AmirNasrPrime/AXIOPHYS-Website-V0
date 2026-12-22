@@ -33,8 +33,12 @@
   <script>
     // Run after the stylesheets and before parsing the header. Keep the clean
     // address after a versioned navigation without changing other query strings.
-    if (/^\?ax-nav=[a-f0-9]{10}$/.test(location.search) && location.protocol !== 'file:') {
-      history.replaceState(history.state, '', location.pathname + location.hash);
+    if (location.protocol !== 'file:') {
+      const path = location.pathname.replace(/\/index\.html$/, '/');
+      const search = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
+      if (path !== location.pathname || search !== location.search) {
+        history.replaceState(history.state, '', path + search + location.hash);
+      }
     }
   </script>
   <script defer src="/js/site-frame.js"></script>
@@ -47,7 +51,7 @@
   <header class="nav" id="nav" data-env="navy">
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
     <div class="nav__in">
-      <a class="nav__brand" href="/index.html" aria-label="AXIOPHYS home">
+      <a class="nav__brand" href="/" aria-label="AXIOPHYS home">
         <img class="nav__logo" src="/assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138">
       </a>
       <button class="nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
@@ -57,7 +61,7 @@
       </button>
       <div class="menu" id="menu">
         <nav class="nav__links" id="navLinks" aria-label="Primary">
-          <a class="nav__a" href="/index.html"><span>Home</span></a>
+          <a class="nav__a" href="/"><span>Home</span></a>
           <a class="nav__a" href="/about.html"><span>About</span></a>
           <a class="nav__a" href="/news.html"><span>News</span></a>
           <a class="nav__a" href="/research.html"><span>Research</span></a>
@@ -87,7 +91,7 @@
       </div>
       <nav class="foot__links" aria-label="Footer">
         <a href="/about.html">About</a>
-        <a href="/index.html#layer">PRIME-CAE</a>
+        <a href="/#layer">PRIME-CAE</a>
         <a href="/news.html">News</a>
         <a href="/research.html">Research</a>
         <a href="/partnership.html">Partnerships</a>
