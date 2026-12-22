@@ -172,10 +172,11 @@ export function initLayer() {
     const X0 = BK_EXT.x0, Y0 = BK_EXT.y0;
     const WD = BK_EXT.x1 - BK_EXT.x0, HD = BK_EXT.y1 - BK_EXT.y0;
 
+    let physicsClip, validationClip;
     if (wOf('physics') > 0.01) {
       const k = active === 'physics' ? rev : 1;
-      bracketField(ctx, opt, { alpha: wOf('physics'), clipTo: [X0, Y0, WD * k, HD] });
-      bracketMesh(ctx, V, opt, { alpha: wOf('physics') * 0.8, clipTo: [X0, Y0, WD * k, HD] });
+      physicsClip = [X0, Y0, WD * k, HD];
+      bracketField(ctx, opt, { alpha: wOf('physics'), clipTo: physicsClip });
     }
     if (wOf('ai') > 0.01) {
       const k = active === 'ai' ? clamp(t / 0.6, 0, 1) : 1;
@@ -185,8 +186,8 @@ export function initLayer() {
       const sx = HUB.x;
       ctx.globalAlpha = wOf('validation');
       const kk = active === 'validation' ? rev : 1;
-      bracketField(ctx, opt, { clipTo: [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD] });
-      bracketMesh(ctx, V, opt, { alpha: 0.85, clipTo: [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD] });
+      validationClip = [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD];
+      bracketField(ctx, opt, { clipTo: validationClip });
       bracketField(ctx, opt, { smooth: true, clipTo: [sx, Y0, (BK_EXT.x1 - sx) * kk, HD] });
       ctx.globalAlpha = 1;
     }
@@ -194,6 +195,10 @@ export function initLayer() {
     const fieldWeight = wOf('physics') + wOf('ai') + wOf('validation');
     bracketRings(ctx, V);
     bracketEdges(ctx, V, opt, fieldWeight > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
+
+    // Draw over the rim strokes so they cannot hide the shared mesh nodes.
+    if (physicsClip) bracketMesh(ctx, V, opt, { alpha: wOf('physics') * 0.8, clipTo: physicsClip });
+    if (validationClip) bracketMesh(ctx, V, opt, { alpha: wOf('validation') * 0.85, clipTo: validationClip });
 
     if (wOf('geometry') > 0.01) {
       ctx.globalAlpha = wOf('geometry');

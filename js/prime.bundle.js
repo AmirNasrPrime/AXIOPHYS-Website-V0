@@ -1627,109 +1627,268 @@ function bracketField(ctx, opt = 0, { smooth = false, alpha = 1, clipTo = null }
 }
 
 /* -------------------------------------------------------------- mesh ----- */
-const BK_GRID_START = -1.5;
-// Keep short strokes in pixel-sized units. WebKit loses thin edges when
-// stroking paths directly in the bracket's fractional design coordinates.
+// Keep the strokes large enough for WebKit to resolve before projection.
 const BK_MESH_SCALE = 256;
-const BK_GRID_AXES = [0, 60, 120].map(deg => {
-  const a = deg * Math.PI / 180;
-  return [Math.cos(a), Math.sin(a)];
-});
+const BK_ELEMENT = 0.0545;
 
-/* Sample the same perimeter commands as the solid, including the fillets.
-   The resulting loops are only used to place nodes along each rim. */
+/* Use the solid's actual lines, arcs and fillets. Sample arc length to space
+   the nodes, then evaluate each node on the original curve. */
 function bkRims(opt) {
   const loops = [];
   let rim;
-  const point = (x, y) => rim.push([x, y]);
-  const last = () => rim[rim.length - 1];
+  const last = () => rim[rim.length - 1].p;
+  function curve(at, n) {
+    for (let i = 1; i <= n; i++) {
+      const p = at(i / n), [x, y] = last();
+      const d = Math.hypot(p[0] - x, p[1] - y);
+      if (d > 1e-12) rim.push({ p, length: rim[rim.length - 1].length + d, at, i, n });
+    }
+  }
+  function lineTo(x, y) {
+    const [x0, y0] = last();
+    curve(t => [lerp(x0, x, t), lerp(y0, y, t)], 1);
+  }
   bracketPath({
     beginPath() {},
-    moveTo(x, y) { rim = [[x, y]]; loops.push(rim); },
-    lineTo: point,
-    closePath() {},
+    moveTo(x, y) { rim = [{ p: [x, y], length: 0 }]; loops.push(rim); },
+    lineTo,
+    closePath() { lineTo(...rim[0].p); },
     bezierCurveTo(x1, y1, x2, y2, x3, y3) {
       const [x0, y0] = last();
-      for (let i = 1; i <= 64; i++) {
-        const t = i / 64, u = 1 - t;
+      curve(t => {
+        const u = 1 - t;
         const cubic = (a, b, c, d) => u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
-        point(cubic(x0, x1, x2, x3), cubic(y0, y1, y2, y3));
-      }
+        return [cubic(x0, x1, x2, x3), cubic(y0, y1, y2, y3)];
+      }, 64);
     },
     arc(x, y, r, start, end) {
-      const n = Math.ceil((end - start) * 24);
-      for (let i = 1; i <= n; i++) {
-        const a = lerp(start, end, i / n);
-        point(x + r * Math.cos(a), y + r * Math.sin(a));
-      }
+      curve(t => {
+        const a = lerp(start, end, t);
+        return [x + r * Math.cos(a), y + r * Math.sin(a)];
+      }, Math.ceil((end - start) * 24));
     },
     arcTo(x1, y1, x2, y2) {
-      // bkRoundPoly supplies both tangency points. A rational quadratic
-      // with their half-angle weight follows the exact circular fillet.
+      // Rational quadratic through both tangencies of the circular fillet.
       const [x0, y0] = last();
       const w = Math.hypot(x2 - x0, y2 - y0) / (2 * Math.hypot(x1 - x0, y1 - y0));
-      for (let i = 1; i <= 16; i++) {
-        const t = i / 16, u = 1 - t, m = 2 * w * u * t;
+      curve(t => {
+        const u = 1 - t, m = 2 * w * u * t;
         const arc = (a, b, c) => (u*u*a + m*b + t*t*c) / (u*u + m + t*t);
-        point(arc(x0, x1, x2), arc(y0, y1, y2));
-      }
+        return [arc(x0, x1, x2), arc(y0, y1, y2)];
+      }, 16);
     },
   }, opt);
   return loops;
 }
 
-let bkWallGrid;
-function bkWallMesh(opt, step) {
-  if (bkWallGrid?.opt === opt && bkWallGrid.step === step) return bkWallGrid.path;
-  const path = new Path2D();
-  const [dx, dy] = BK_DEPTH;
-  for (const rim of bkRims(opt)) {
-    // Intersect the front lattice with each rim in perimeter order. Merge
-    // near-coincident cuts to avoid slivers where several grid lines meet.
-    const nodes = [];
-    const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > step * 0.48;
-    for (let i = 0; i < rim.length; i++) {
-      const [x, y] = rim[i], [x1, y1] = rim[(i + 1) % rim.length];
-      const cuts = [];
-      for (const [nx, ny] of BK_GRID_AXES) {
-        const a = (nx*x + ny*y - BK_GRID_START) / step;
-        const b = (nx*x1 + ny*y1 - BK_GRID_START) / step;
-        for (let j = Math.floor(Math.min(a, b)) + 1; j <= Math.max(a, b); j++) {
-          cuts.push((j - a) / (b - a));
-        }
+function bkRimNodes(rim, count) {
+  const pitch = rim[rim.length - 1].length / count;
+  let k = 1;
+  return Array.from({ length: count }, (_, j) => {
+    const d = j * pitch;
+    while (rim[k].length < d) k++;
+    const prev = rim[k - 1].length, { length, at, i, n } = rim[k];
+    return at((i - 1 + (d - prev) / (length - prev)) / n);
+  });
+}
+
+/* Incremental Delaunay triangulation. Each insertion replaces the triangles
+   whose circumcircles contain the new node, keeping their perimeter edges. */
+function bkDelaunay(points) {
+  const n = points.length, verts = [...points, [-8, -5], [8, -5], [0, 9]];
+  const faces = [];
+  function add(a, b, c) {
+    const [x, y] = verts[a], [bx, by] = verts[b], [cx, cy] = verts[c];
+    const u = bx - x, v = by - y, w = cx - x, z = cy - y;
+    const det = 2 * (u * z - v * w);
+    if (Math.abs(det) < 1e-14) return;
+    const ab = u*u + v*v, ac = w*w + z*z;
+    const dx = (ab * z - ac * v) / det, dy = (ac * u - ab * w) / det;
+    faces.push({ ids: det > 0 ? [a, b, c] : [b, a, c], x: x + dx, y: y + dy, r2: dx*dx + dy*dy });
+  }
+  add(n, n + 1, n + 2);
+  points.forEach(([x, y], i) => {
+    const edges = new Map();
+    for (let k = faces.length - 1; k >= 0; k--) {
+      const f = faces[k], dx = x - f.x, dy = y - f.y;
+      if (dx*dx + dy*dy > f.r2 + 1e-12) continue;
+      for (let j = 0; j < 3; j++) {
+        const a = f.ids[j], b = f.ids[(j + 1) % 3];
+        const key = Math.min(a, b) * verts.length + Math.max(a, b);
+        if (!edges.delete(key)) edges.set(key, [a, b]);
       }
-      for (const t of cuts.sort((a, b) => a - b)) {
-        const p = [lerp(x, x1, t), lerp(y, y1, t)];
-        if (!nodes.length || apart(p, nodes[nodes.length - 1])) nodes.push(p);
-      }
+      faces[k] = faces[faces.length - 1];
+      faces.pop();
     }
-    if (nodes.length < 3) continue;
-    if (!apart(nodes[0], nodes[nodes.length - 1])) nodes.pop();
-    // Stagger the back row by half an element to triangulate the depth.
-    const s = BK_MESH_SCALE;
-    path.moveTo(nodes[0][0] * s, nodes[0][1] * s);
-    nodes.forEach(([x, y], i) => {
-      const [x1, y1] = nodes[(i + 1) % nodes.length];
-      path.lineTo(((x + x1) / 2 + dx) * s, ((y + y1) / 2 + dy) * s);
-      path.lineTo(x1 * s, y1 * s);
+    for (const [a, b] of edges.values()) add(a, b, i);
+  });
+  return faces.map(f => f.ids).filter(ids => ids.every(i => i < n));
+}
+
+function bkRelax(points, neighbors, passes) {
+  for (let k = 0; k < passes; k++) {
+    neighbors.forEach((adj, i) => {
+      let x = 0, y = 0;
+      for (const j of adj) { x += points[j][0]; y += points[j][1]; }
+      points[i] = [x / adj.size, y / adj.size];
     });
   }
-  bkWallGrid = { opt, step, path };
-  return path;
+}
+
+/* Build connectivity just once. Keep a clear band around each rim so its
+   consecutive nodes share a Delaunay edge. Relax only the interior nodes. */
+function bkTopology(step) {
+  // Use an intermediate shape so the same triangles fit the entire morph.
+  const rims = bkRims(0.35);
+  const counts = rims.map(r => Math.round(r[r.length - 1].length / step));
+  const loops = rims.map((r, i) => bkRimNodes(r, counts[i]));
+  const boundary = loops.flat(), points = [...boundary];
+  const inside = (x, y) => {
+    let solid = false;
+    for (const loop of loops) {
+      let a = loop[loop.length - 1];
+      for (const b of loop) {
+        if ((a[1] > y) !== (b[1] > y) && x < a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])) {
+          solid = !solid;
+        }
+        a = b;
+      }
+    }
+    return solid;
+  };
+  const pitch = step * Math.sqrt(3) / 2;
+  for (let row = -Math.ceil(1 / pitch); row * pitch < 1; row++) {
+    const y = (row + 0.5) * pitch;
+    for (let x = (Math.floor(-1 / step) + (row & 1) / 2) * step; x < 1; x += step) {
+      if (inside(x, y) && boundary.every(([u, v]) => (x-u)**2 + (y-v)**2 > (step * 0.57)**2)) points.push([x, y]);
+    }
+  }
+  function connect() {
+    const faces = bkDelaunay(points).filter(([a, b, c]) =>
+      inside((points[a][0] + points[b][0] + points[c][0]) / 3,
+             (points[a][1] + points[b][1] + points[c][1]) / 3));
+    const neighbors = new Map();
+    for (const ids of faces) for (const i of ids) {
+      if (i < boundary.length) continue;
+      if (!neighbors.has(i)) neighbors.set(i, new Set());
+      for (const j of ids) if (j !== i) neighbors.get(i).add(j);
+    }
+    return { faces, neighbors };
+  }
+  bkRelax(points, connect().neighbors, 6);
+  const { faces, neighbors } = connect();
+  // Stroke shared edges just once, even where two triangles meet.
+  const edges = new Map();
+  for (const ids of faces) {
+    for (let i = 0; i < 3; i++) {
+      const a = ids[i], b = ids[(i + 1) % 3];
+      edges.set(Math.min(a, b) * points.length + Math.max(a, b), [a, b]);
+    }
+  }
+  return { step, counts, interior: points.slice(boundary.length), faces, neighbors, edges: [...edges.values()] };
+}
+
+// Penalize long edges relative to area. The steepest penalty goes to the
+// least equilateral elements. Only interior vertices are free to move.
+function bkImprove(points, faces, fixed) {
+  const gx = new Float64Array(points.length), gy = new Float64Array(points.length);
+  const weights = new Float64Array(points.length);
+  for (let pass = 0; pass < 16; pass++) {
+    gx.fill(0); gy.fill(0); weights.fill(0);
+    for (const ids of faces) {
+      const [a, b, c] = ids;
+      const u = points[b][0] - points[a][0], v = points[b][1] - points[a][1];
+      const w = points[c][0] - points[a][0], z = points[c][1] - points[a][1];
+      const area = u * z - v * w;
+      const aspect = (u*u + v*v + w*w + z*z + (u-w)**2 + (v-z)**2) / area;
+      const weight = aspect**8 / area;
+      for (let i = 0; i < 3; i++) {
+        const id = ids[i];
+        if (id < fixed) continue;
+        const p = points[id], q = points[ids[(i+1)%3]], r = points[ids[(i+2)%3]];
+        const dx = 2 * (2*p[0] - q[0] - r[0]) - aspect * (q[1] - r[1]);
+        const dy = 2 * (2*p[1] - q[1] - r[1]) - aspect * (r[0] - q[0]);
+        gx[id] += weight * dx;
+        gy[id] += weight * dy;
+        weights[id] += weight * (4 + 8 * (dx*dx + dy*dy) / (aspect * area));
+      }
+    }
+    for (let i = fixed; i < points.length; i++) {
+      points[i][0] -= 0.75 * gx[i] / weights[i];
+      points[i][1] -= 0.75 * gy[i] / weights[i];
+    }
+  }
+}
+
+let bkConnectivity;
+function bkMeshGeometry(opt, step = BK_ELEMENT) {
+  if (bkConnectivity?.step !== step) bkConnectivity = bkTopology(step);
+  const { counts, interior, faces, neighbors, edges } = bkConnectivity;
+  const points = [];
+  const walls = bkRims(opt).map((rim, i) => {
+    // The two rows share a staggered middle ring. Each front vertex is
+    // also the very same point used by the adjacent face triangles.
+    const front = [], mid = [], back = [];
+    const [dx, dy] = BK_DEPTH;
+    bkRimNodes(rim, counts[i] * 2).forEach((p, j) => {
+      if (j % 2 === 0) {
+        front.push(p);
+        back.push([p[0] + dx, p[1] + dy]);
+      } else {
+        mid.push([p[0] + dx / 2, p[1] + dy / 2]);
+      }
+    });
+    points.push(...front);
+    return { front, mid, back };
+  });
+  const fixed = points.length;
+  points.push(...interior);
+  bkRelax(points, neighbors, 16);
+  bkImprove(points, faces, fixed);
+  return { points, edges, walls };
+}
+
+let bkMeshCache;
+function bkMeshPaths(opt, step) {
+  if (bkMeshCache?.opt === opt && bkMeshCache.step === step) return bkMeshCache;
+  const { points, edges, walls } = bkMeshGeometry(opt, step);
+  const face = new Path2D(), sides = new Path2D(), s = BK_MESH_SCALE;
+  for (const [i, j] of edges) {
+    const a = points[i], b = points[j];
+    face.moveTo(a[0] * s, a[1] * s);
+    face.lineTo(b[0] * s, b[1] * s);
+  }
+  for (const { front, mid, back } of walls) {
+    sides.moveTo(mid[0][0] * s, mid[0][1] * s);
+    for (let i = 1; i < mid.length; i++) sides.lineTo(mid[i][0] * s, mid[i][1] * s);
+    sides.closePath();
+    for (const row of [front, back]) {
+      sides.moveTo(row[0][0] * s, row[0][1] * s);
+      for (let i = 0; i < row.length; i++) {
+        const next = row[(i + 1) % row.length];
+        sides.lineTo(mid[i][0] * s, mid[i][1] * s);
+        sides.lineTo(next[0] * s, next[1] * s);
+      }
+      sides.closePath();
+    }
+  }
+  bkMeshCache = { opt, step, face, sides };
+  return bkMeshCache;
 }
 
 /** Clip the entire mesh to the same reveal or comparison as the field. */
 function bracketMesh(ctx, V, opt = 0, {
-  style = MESH_ON_FIELD, step = 0.062, alpha = 1, clipTo = null,
+  style = MESH_ON_FIELD, step = BK_ELEMENT, alpha = 1, clipTo = null,
 } = {}) {
+  const mesh = bkMeshPaths(opt, step);
   ctx.save();
-  if (clipTo) { ctx.beginPath(); ctx.rect(clipTo[0], clipTo[1], clipTo[2], clipTo[3]); ctx.clip(); }
+  if (clipTo) { ctx.beginPath(); ctx.rect(...clipTo); ctx.clip(); }
   ctx.globalAlpha *= alpha;
   ctx.strokeStyle = style;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
   const s = BK_MESH_SCALE;
   ctx.lineWidth = V.px(0.85) * s;
-  // The back section outside the front section is the exposed wall band.
-  // Both even-odd clips preserve the through holes and relief windows.
   ctx.save();
   bracketPath(ctx, opt);
   ctx.rect(-2, -2, 4, 4);
@@ -1738,19 +1897,13 @@ function bracketMesh(ctx, V, opt = 0, {
   bracketPath(ctx, opt); ctx.clip('evenodd');
   ctx.translate(-BK_DEPTH[0], -BK_DEPTH[1]);
   ctx.scale(1 / s, 1 / s);
-  ctx.stroke(bkWallMesh(opt, step));
+  ctx.stroke(mesh.sides);
   ctx.restore();
 
+  // Keep straight element chords inside the true curved silhouette.
   bracketPath(ctx, opt); ctx.clip('evenodd');
   ctx.scale(1 / s, 1 / s);
-  for (const [ca, sa] of BK_GRID_AXES) {
-    for (let k = BK_GRID_START; k <= 1.5; k += step) {
-      ctx.beginPath();
-      ctx.moveTo((ca * k - sa * 2) * s, (sa * k + ca * 2) * s);
-      ctx.lineTo((ca * k + sa * 2) * s, (sa * k - ca * 2) * s);
-      ctx.stroke();
-    }
-  }
+  ctx.stroke(mesh.face);
   ctx.restore();
 }
 
@@ -2062,10 +2215,11 @@ function initLayer() {
     const X0 = BK_EXT.x0, Y0 = BK_EXT.y0;
     const WD = BK_EXT.x1 - BK_EXT.x0, HD = BK_EXT.y1 - BK_EXT.y0;
 
+    let physicsClip, validationClip;
     if (wOf('physics') > 0.01) {
       const k = active === 'physics' ? rev : 1;
-      bracketField(ctx, opt, { alpha: wOf('physics'), clipTo: [X0, Y0, WD * k, HD] });
-      bracketMesh(ctx, V, opt, { alpha: wOf('physics') * 0.8, clipTo: [X0, Y0, WD * k, HD] });
+      physicsClip = [X0, Y0, WD * k, HD];
+      bracketField(ctx, opt, { alpha: wOf('physics'), clipTo: physicsClip });
     }
     if (wOf('ai') > 0.01) {
       const k = active === 'ai' ? clamp(t / 0.6, 0, 1) : 1;
@@ -2075,8 +2229,8 @@ function initLayer() {
       const sx = HUB.x;
       ctx.globalAlpha = wOf('validation');
       const kk = active === 'validation' ? rev : 1;
-      bracketField(ctx, opt, { clipTo: [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD] });
-      bracketMesh(ctx, V, opt, { alpha: 0.85, clipTo: [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD] });
+      validationClip = [lerp(sx, X0, kk), Y0, (sx - X0) * kk, HD];
+      bracketField(ctx, opt, { clipTo: validationClip });
       bracketField(ctx, opt, { smooth: true, clipTo: [sx, Y0, (BK_EXT.x1 - sx) * kk, HD] });
       ctx.globalAlpha = 1;
     }
@@ -2084,6 +2238,10 @@ function initLayer() {
     const fieldWeight = wOf('physics') + wOf('ai') + wOf('validation');
     bracketRings(ctx, V);
     bracketEdges(ctx, V, opt, fieldWeight > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
+
+    // Draw over the rim strokes so they cannot hide the shared mesh nodes.
+    if (physicsClip) bracketMesh(ctx, V, opt, { alpha: wOf('physics') * 0.8, clipTo: physicsClip });
+    if (validationClip) bracketMesh(ctx, V, opt, { alpha: wOf('validation') * 0.85, clipTo: validationClip });
 
     if (wOf('geometry') > 0.01) {
       ctx.globalAlpha = wOf('geometry');
