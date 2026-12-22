@@ -9,6 +9,7 @@
   border-bottom:var(--lw-hair) solid var(--env-line);
   background:linear-gradient(180deg,rgba(3,10,20,.92),rgba(3,10,20,.80));
   backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);
+  font-family:system-ui,sans-serif;
   transition:transform var(--t-fast) var(--ease-standard)}
 .nav.nav--hidden{transform:translateY(-100%);pointer-events:none}
 .nav.nav--hidden:has(:focus-visible){transform:none;pointer-events:auto}
@@ -53,7 +54,7 @@
 .menu a{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;
   gap:var(--s-3);min-height:64px;text-align:right;
   border-bottom:var(--lw-hair) solid var(--env-line);
-  font-family:var(--font-sans);font-size:1.4rem;color:var(--tod-1)}
+  font-family:system-ui,sans-serif;font-size:1.4rem;color:var(--tod-1)}
 .menu a span{font-family:var(--font-mono);font-size:var(--fs-meta);color:var(--tod-4)}
 
 /* ==========================================================================
