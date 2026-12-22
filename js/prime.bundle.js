@@ -1627,26 +1627,130 @@ function bracketField(ctx, opt = 0, { smooth = false, alpha = 1, clipTo = null }
 }
 
 /* -------------------------------------------------------------- mesh ----- */
-/** a triangular surface mesh, clipped to the material */
+const BK_GRID_START = -1.5;
+// Keep short strokes in pixel-sized units. WebKit loses thin edges when
+// stroking paths directly in the bracket's fractional design coordinates.
+const BK_MESH_SCALE = 256;
+const BK_GRID_AXES = [0, 60, 120].map(deg => {
+  const a = deg * Math.PI / 180;
+  return [Math.cos(a), Math.sin(a)];
+});
+
+/* Sample the same perimeter commands as the solid, including the fillets.
+   The resulting loops are only used to place nodes along each rim. */
+function bkRims(opt) {
+  const loops = [];
+  let rim;
+  const point = (x, y) => rim.push([x, y]);
+  const last = () => rim[rim.length - 1];
+  bracketPath({
+    beginPath() {},
+    moveTo(x, y) { rim = [[x, y]]; loops.push(rim); },
+    lineTo: point,
+    closePath() {},
+    bezierCurveTo(x1, y1, x2, y2, x3, y3) {
+      const [x0, y0] = last();
+      for (let i = 1; i <= 64; i++) {
+        const t = i / 64, u = 1 - t;
+        const cubic = (a, b, c, d) => u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
+        point(cubic(x0, x1, x2, x3), cubic(y0, y1, y2, y3));
+      }
+    },
+    arc(x, y, r, start, end) {
+      const n = Math.ceil((end - start) * 24);
+      for (let i = 1; i <= n; i++) {
+        const a = lerp(start, end, i / n);
+        point(x + r * Math.cos(a), y + r * Math.sin(a));
+      }
+    },
+    arcTo(x1, y1, x2, y2) {
+      // bkRoundPoly supplies both tangency points. A rational quadratic
+      // with their half-angle weight follows the exact circular fillet.
+      const [x0, y0] = last();
+      const w = Math.hypot(x2 - x0, y2 - y0) / (2 * Math.hypot(x1 - x0, y1 - y0));
+      for (let i = 1; i <= 16; i++) {
+        const t = i / 16, u = 1 - t, m = 2 * w * u * t;
+        const arc = (a, b, c) => (u*u*a + m*b + t*t*c) / (u*u + m + t*t);
+        point(arc(x0, x1, x2), arc(y0, y1, y2));
+      }
+    },
+  }, opt);
+  return loops;
+}
+
+let bkWallGrid;
+function bkWallMesh(opt, step) {
+  if (bkWallGrid?.opt === opt && bkWallGrid.step === step) return bkWallGrid.path;
+  const path = new Path2D();
+  const [dx, dy] = BK_DEPTH;
+  for (const rim of bkRims(opt)) {
+    // Intersect the front lattice with each rim in perimeter order. Merge
+    // near-coincident cuts to avoid slivers where several grid lines meet.
+    const nodes = [];
+    const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) > step * 0.48;
+    for (let i = 0; i < rim.length; i++) {
+      const [x, y] = rim[i], [x1, y1] = rim[(i + 1) % rim.length];
+      const cuts = [];
+      for (const [nx, ny] of BK_GRID_AXES) {
+        const a = (nx*x + ny*y - BK_GRID_START) / step;
+        const b = (nx*x1 + ny*y1 - BK_GRID_START) / step;
+        for (let j = Math.floor(Math.min(a, b)) + 1; j <= Math.max(a, b); j++) {
+          cuts.push((j - a) / (b - a));
+        }
+      }
+      for (const t of cuts.sort((a, b) => a - b)) {
+        const p = [lerp(x, x1, t), lerp(y, y1, t)];
+        if (!nodes.length || apart(p, nodes[nodes.length - 1])) nodes.push(p);
+      }
+    }
+    if (nodes.length < 3) continue;
+    if (!apart(nodes[0], nodes[nodes.length - 1])) nodes.pop();
+    // Stagger the back row by half an element to triangulate the depth.
+    const s = BK_MESH_SCALE;
+    path.moveTo(nodes[0][0] * s, nodes[0][1] * s);
+    nodes.forEach(([x, y], i) => {
+      const [x1, y1] = nodes[(i + 1) % nodes.length];
+      path.lineTo(((x + x1) / 2 + dx) * s, ((y + y1) / 2 + dy) * s);
+      path.lineTo(x1 * s, y1 * s);
+    });
+  }
+  bkWallGrid = { opt, step, path };
+  return path;
+}
+
+/** Clip the entire mesh to the same reveal or comparison as the field. */
 function bracketMesh(ctx, V, opt = 0, {
   style = MESH_ON_FIELD, step = 0.062, alpha = 1, clipTo = null,
 } = {}) {
   ctx.save();
-  bracketPath(ctx, opt); ctx.clip('evenodd');
   if (clipTo) { ctx.beginPath(); ctx.rect(clipTo[0], clipTo[1], clipTo[2], clipTo[3]); ctx.clip(); }
   ctx.globalAlpha *= alpha;
   ctx.strokeStyle = style;
-  ctx.lineWidth = V.px(0.85);
-  for (const deg of [0, 60, 120]) {
-    const a = deg * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
-    for (let k = -1.5; k <= 1.5; k += step) {
+  const s = BK_MESH_SCALE;
+  ctx.lineWidth = V.px(0.85) * s;
+  // The back section outside the front section is the exposed wall band.
+  // Both even-odd clips preserve the through holes and relief windows.
+  ctx.save();
+  bracketPath(ctx, opt);
+  ctx.rect(-2, -2, 4, 4);
+  ctx.clip('evenodd');
+  ctx.translate(...BK_DEPTH);
+  bracketPath(ctx, opt); ctx.clip('evenodd');
+  ctx.translate(-BK_DEPTH[0], -BK_DEPTH[1]);
+  ctx.scale(1 / s, 1 / s);
+  ctx.stroke(bkWallMesh(opt, step));
+  ctx.restore();
+
+  bracketPath(ctx, opt); ctx.clip('evenodd');
+  ctx.scale(1 / s, 1 / s);
+  for (const [ca, sa] of BK_GRID_AXES) {
+    for (let k = BK_GRID_START; k <= 1.5; k += step) {
       ctx.beginPath();
-      ctx.moveTo(ca * k - sa * 2.0, sa * k + ca * 2.0);
-      ctx.lineTo(ca * k + sa * 2.0, sa * k - ca * 2.0);
+      ctx.moveTo((ca * k - sa * 2) * s, (sa * k + ca * 2) * s);
+      ctx.lineTo((ca * k + sa * 2) * s, (sa * k - ca * 2) * s);
       ctx.stroke();
     }
   }
-  ctx.globalAlpha = 1;
   ctx.restore();
 }
 

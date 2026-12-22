@@ -283,7 +283,7 @@ document.documentElement.classList.add('js');
 </main>
 <!-- site:footer -->
 
-<script src="js/prime.bundle.js?v=surface-contours-1" defer></script>
+<script src="js/prime.bundle.js?v=surface-mesh-1" defer></script>
 <noscript>
   <style>.hero__poster{opacity:1!important}</style>
 </noscript>
