@@ -1,10 +1,18 @@
 <head>
 <meta charset="utf-8">
+<script>
+  // Resolve old Home links before any stylesheet or web font can delay them.
+  if (location.hash === '#access') {
+    location.replace('contact.html');
+  } else if (location.pathname === '/index.html') {
+    const query = /^\?ax-nav=[a-f0-9]{10}$/.test(location.search) ? '' : location.search;
+    location.replace('/' + query + location.hash);
+  }
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>if ('scrollRestoration' in history) history.scrollRestoration='manual';addEventListener('pageshow',function(){if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'})});</script><title>AXIOPHYS Inc. — Physics and AI for Engineering</title>
 <meta name="description" content="AXIOPHYS Inc. develops physics-guided AI for engineering. Its product, PRIME-CAE, connects design, simulation and optimization in one platform.">
 <link rel="canonical" href="https://axiophys.com/">
-<script>if(location.hash==="#access")location.replace("contact.html")</script>
 <meta name="theme-color" content="#050709">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/axiophys-icon-16.png?v=ax2">
@@ -280,7 +288,7 @@ document.documentElement.classList.add('js');
 </main>
 <!-- site:footer -->
 
-<script src="js/prime.bundle.js?v=shared-footer-1" defer></script>
+<script src="js/prime.bundle.js?v=surface-contours-1" defer></script>
 <noscript>
   <style>.hero__poster{opacity:1!important}</style>
 </noscript>

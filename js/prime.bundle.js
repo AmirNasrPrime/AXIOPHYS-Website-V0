@@ -1398,7 +1398,6 @@ function bracketPath(ctx, opt = 0) {
 /* ------------------------------------------------------------- solid ----- */
 const bkMix = (a, b, t) => `rgb(${Math.round(lerp(a[0], b[0], t))},${Math.round(lerp(a[1], b[1], t))},${Math.round(lerp(a[2], b[2], t))})`;
 const BK_STEEL_BACK = [ 76,  92, 110], BK_STEEL_NEAR = [148, 165, 182];
-const BK_FIELD_BACK = [  8,  26,  62], BK_FIELD_NEAR = [ 20,  62, 116];
 
 /** soft contact shadow — gives the part weight on the page */
 function bracketShadow(ctx, a = 0.16) {
@@ -1412,17 +1411,22 @@ function bracketShadow(ctx, a = 0.16) {
   ctx.restore();
 }
 
-/** the extruded side walls, back to front */
-function bracketExtrude(ctx, opt = 0, dark = false, steps = 11) {
-  const back = dark ? BK_FIELD_BACK : BK_STEEL_BACK;
-  const near = dark ? BK_FIELD_NEAR : BK_STEEL_NEAR;
+/** Sweep the complete section, including the openings, from back to front.
+ * The field moves with the material, so a point on the rim keeps its value
+ * along the depth of the wall. Only the lighting changes with depth. */
+function bracketExtrude(ctx, opt = 0, field = null) {
+  const steps = field ? 20 : 11;
   for (let k = steps; k >= 1; k--) {
     const u = k / steps;
     ctx.save();
     ctx.translate(BK_DEPTH[0] * u, BK_DEPTH[1] * u);
     bracketPath(ctx, opt);
-    ctx.fillStyle = bkMix(near, back, u * 0.92);
+    ctx.fillStyle = field || bkMix(BK_STEEL_NEAR, BK_STEEL_BACK, u * 0.92);
     ctx.fill('evenodd');
+    if (field) {
+      ctx.fillStyle = `rgba(3,16,35,${0.13 + 0.25 * u})`;
+      ctx.fill('evenodd');
+    }
     ctx.restore();
   }
 }
@@ -1447,12 +1451,11 @@ function bracketMetal(ctx, opt = 0) {
   ctx.restore();
 }
 
-/** the visible bore walls, plus the raised ring around each interface */
-function bracketBores(ctx, V, opt = 0) {
+/** Machined bore walls belong to the metal base, underneath the field. */
+function bracketBoreWalls(ctx, opt = 0) {
   for (const b of BOSS) {
     ctx.save();
     ctx.beginPath(); ctx.arc(b.x, b.y, b.hole, 0, Math.PI * 2); ctx.clip();
-    ctx.save();
     ctx.translate(BK_DEPTH[0], BK_DEPTH[1]);
     bracketPath(ctx, opt);
     const g = ctx.createLinearGradient(b.x - b.hole, b.y - b.hole, b.x + b.hole, b.y + b.hole);
@@ -1462,8 +1465,12 @@ function bracketBores(ctx, V, opt = 0) {
     ctx.fillStyle = g;
     ctx.fill('evenodd');
     ctx.restore();
-    ctx.restore();
+  }
+}
 
+/** The raised ring stays visible above the metal or the response field. */
+function bracketRings(ctx, V) {
+  for (const b of BOSS) {
     ctx.lineWidth = V.px(1.5);
     ctx.strokeStyle = 'rgba(255,255,255,.72)';
     ctx.beginPath(); ctx.arc(b.x, b.y, b.hole, Math.PI * 0.55, Math.PI * 1.75); ctx.stroke();
@@ -1493,9 +1500,10 @@ function bracketEdges(ctx, V, opt = 0, contour = 'rgba(26,52,82,.55)') {
 /** the whole solid part in one call */
 function bracketSolid(ctx, V, opt = 0) {
   bracketShadow(ctx);
-  bracketExtrude(ctx, opt, false);
+  bracketExtrude(ctx, opt);
   bracketMetal(ctx, opt);
-  bracketBores(ctx, V, opt);
+  bracketBoreWalls(ctx, opt);
+  bracketRings(ctx, V);
   bracketEdges(ctx, V, opt);
 }
 
@@ -1575,18 +1583,46 @@ function bracketFieldImage(smooth = false, opt = 0) {
   return c;
 }
 
-/**
- * Paints the response field onto the front face. `clipTo` may narrow it to one
- * side of a comparison plane; `alpha` fades it in over the metal underneath.
- */
+/* Composite once before applying the reveal or fade. Otherwise overlapping
+   depth slices would turn opaque sooner than the front face. Keep just the
+   latest shape for each field as the optimization animation changes it. */
+const BK_SURFACES = new Map();
+function bkSurfaceField(smooth, opt) {
+  let surface = BK_SURFACES.get(smooth);
+  const { x0, y0, x1, y1 } = BK_EXT;
+  const w = x1 - x0, h = y1 - y0;
+  if (!surface) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 720;
+    canvas.height = Math.round(canvas.width * h / w);
+    surface = { canvas, opt: null };
+    BK_SURFACES.set(smooth, surface);
+  }
+  const { canvas } = surface;
+  if (surface.opt === opt) return canvas;
+  const g = canvas.getContext('2d');
+  g.resetTransform();
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  g.scale(canvas.width / w, canvas.height / h);
+  g.translate(-x0, -y0);
+  const image = bracketFieldImage(smooth, opt);
+  const field = g.createPattern(image, 'no-repeat');
+  field.setTransform(new DOMMatrix([w / image.width, 0, 0, h / image.height, x0, y0]));
+  bracketExtrude(g, opt, field);
+  bracketPath(g, opt);
+  g.fillStyle = field;
+  g.fill('evenodd');
+  surface.opt = opt;
+  return canvas;
+}
+
+/** Reveal or compare the whole projected part, including its inner walls. */
 function bracketField(ctx, opt = 0, { smooth = false, alpha = 1, clipTo = null } = {}) {
   ctx.save();
-  bracketPath(ctx, opt); ctx.clip('evenodd');
   if (clipTo) { ctx.beginPath(); ctx.rect(clipTo[0], clipTo[1], clipTo[2], clipTo[3]); ctx.clip(); }
-  ctx.globalAlpha = alpha;
-  ctx.drawImage(bracketFieldImage(smooth, opt),
+  ctx.globalAlpha *= alpha;
+  ctx.drawImage(bkSurfaceField(smooth, opt),
     BK_EXT.x0, BK_EXT.y0, BK_EXT.x1 - BK_EXT.x0, BK_EXT.y1 - BK_EXT.y0);
-  ctx.globalAlpha = 1;
   ctx.restore();
 }
 
@@ -1598,7 +1634,7 @@ function bracketMesh(ctx, V, opt = 0, {
   ctx.save();
   bracketPath(ctx, opt); ctx.clip('evenodd');
   if (clipTo) { ctx.beginPath(); ctx.rect(clipTo[0], clipTo[1], clipTo[2], clipTo[3]); ctx.clip(); }
-  ctx.globalAlpha = alpha;
+  ctx.globalAlpha *= alpha;
   ctx.strokeStyle = style;
   ctx.lineWidth = V.px(0.85);
   for (const deg of [0, 60, 120]) {
@@ -1857,6 +1893,7 @@ function initLayer() {
     tPhase = performance.now() / 1000;
     held = tPhase + 9;
     apply(id);
+    if (reduced()) scene.redraw();
   }
   nodes.forEach(n => {
     on(n, 'click', () => select(n.dataset.node));
@@ -1868,9 +1905,11 @@ function initLayer() {
   held = 0;
 
   /* ------------------------------------------------------------ draw --- */
-  sceneLoop(canvas, now => {
+  const scene = sceneLoop(canvas, () => {
     const { w, h } = size;
     if (!w) return;
+    // Use the same clock as node selection, including after a slow page load.
+    const now = performance.now() / 1000;
     const dt = clamp(now - tLast, 0, 0.2); tLast = now;
 
     /* the light steps the workflow on, unless the visitor is holding it */
@@ -1881,7 +1920,7 @@ function initLayer() {
         apply(ORDER[idx]);
       }
     }
-    const t = now - tSel;
+    const t = reduced() ? 1 : now - tSel;
 
     /* one 500 ms crossfade between states, one eased geometry morph */
     const tr = reduced() ? 1 : clamp(t / 0.5, 0, 1);
@@ -1911,14 +1950,9 @@ function initLayer() {
 
     V.enter();
     bracketShadow(ctx, 0.15);
-    bracketExtrude(ctx, opt, false);
-    const dark = wOf('physics') + wOf('ai') + wOf('validation');
-    if (dark > 0.01) {
-      ctx.globalAlpha = clamp(dark, 0, 1);
-      bracketExtrude(ctx, opt, true, 9);
-      ctx.globalAlpha = 1;
-    }
+    bracketExtrude(ctx, opt);
     bracketMetal(ctx, opt);
+    bracketBoreWalls(ctx, opt);
 
     const rev = reduced() ? 1 : clamp(t / 0.85, 0, 1);
     const X0 = BK_EXT.x0, Y0 = BK_EXT.y0;
@@ -1943,8 +1977,9 @@ function initLayer() {
       ctx.globalAlpha = 1;
     }
 
-    bracketBores(ctx, V, opt);
-    bracketEdges(ctx, V, opt, dark > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
+    const fieldWeight = wOf('physics') + wOf('ai') + wOf('validation');
+    bracketRings(ctx, V);
+    bracketEdges(ctx, V, opt, fieldWeight > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
 
     if (wOf('geometry') > 0.01) {
       ctx.globalAlpha = wOf('geometry');

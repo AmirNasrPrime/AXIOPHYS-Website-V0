@@ -12,8 +12,8 @@ import { withAlpha } from '../core/color.js';
 import { themeFor } from '../core/theme.js';
 import {
   bracketView, bracketPath, bracketShadow, bracketExtrude, bracketMetal,
-  bracketBores, bracketEdges, bracketField, bracketMesh, bracketSamples,
-  bracketConstruction, bracketMarks, bracketAnchors, BOSS, HUB, BK_EXT, MESH_ON_FIELD,
+  bracketBoreWalls, bracketRings, bracketEdges, bracketField, bracketMesh, bracketSamples,
+  bracketConstruction, bracketMarks, bracketAnchors, HUB, BK_EXT,
 } from '../core/bracket.js';
 
 
@@ -107,6 +107,7 @@ export function initLayer() {
     tPhase = performance.now() / 1000;
     held = tPhase + 9;
     apply(id);
+    if (reduced()) scene.redraw();
   }
   nodes.forEach(n => {
     on(n, 'click', () => select(n.dataset.node));
@@ -118,9 +119,11 @@ export function initLayer() {
   held = 0;
 
   /* ------------------------------------------------------------ draw --- */
-  sceneLoop(canvas, now => {
+  const scene = sceneLoop(canvas, () => {
     const { w, h } = size;
     if (!w) return;
+    // Use the same clock as node selection, including after a slow page load.
+    const now = performance.now() / 1000;
     const dt = clamp(now - tLast, 0, 0.2); tLast = now;
 
     /* the light steps the workflow on, unless the visitor is holding it */
@@ -131,7 +134,7 @@ export function initLayer() {
         apply(ORDER[idx]);
       }
     }
-    const t = now - tSel;
+    const t = reduced() ? 1 : now - tSel;
 
     /* one 500 ms crossfade between states, one eased geometry morph */
     const tr = reduced() ? 1 : clamp(t / 0.5, 0, 1);
@@ -161,14 +164,9 @@ export function initLayer() {
 
     V.enter();
     bracketShadow(ctx, 0.15);
-    bracketExtrude(ctx, opt, false);
-    const dark = wOf('physics') + wOf('ai') + wOf('validation');
-    if (dark > 0.01) {
-      ctx.globalAlpha = clamp(dark, 0, 1);
-      bracketExtrude(ctx, opt, true, 9);
-      ctx.globalAlpha = 1;
-    }
+    bracketExtrude(ctx, opt);
     bracketMetal(ctx, opt);
+    bracketBoreWalls(ctx, opt);
 
     const rev = reduced() ? 1 : clamp(t / 0.85, 0, 1);
     const X0 = BK_EXT.x0, Y0 = BK_EXT.y0;
@@ -193,8 +191,9 @@ export function initLayer() {
       ctx.globalAlpha = 1;
     }
 
-    bracketBores(ctx, V, opt);
-    bracketEdges(ctx, V, opt, dark > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
+    const fieldWeight = wOf('physics') + wOf('ai') + wOf('validation');
+    bracketRings(ctx, V);
+    bracketEdges(ctx, V, opt, fieldWeight > 0.5 ? 'rgba(12,32,60,.62)' : 'rgba(26,52,82,.55)');
 
     if (wOf('geometry') > 0.01) {
       ctx.globalAlpha = wOf('geometry');
