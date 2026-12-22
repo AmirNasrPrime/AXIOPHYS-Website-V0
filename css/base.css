@@ -4,7 +4,7 @@
    never has to know which background it landed on.
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:var(--navy-950);scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;background:var(--navy-950);scroll-behavior:smooth;scrollbar-gutter:stable}
 body{
   margin:0;
   background:var(--navy-950);
