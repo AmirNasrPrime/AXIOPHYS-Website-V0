@@ -1,0 +1,153 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From wind-tunnel whirl flutter to a PRIME-CAE pylon model | AXIOPHYS Science Gazette</title>
+<meta name="description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
+<meta name="theme-color" content="#061426">
+<link rel="canonical" href="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AXIOPHYS Science Gazette">
+<meta property="og:title" content="From wind-tunnel whirl flutter to a PRIME-CAE pylon model">
+<meta property="og:description" content="AXIOPHYS Science Gazette compares PRIME-CAE whirl-flutter predictions with two NASA wind-tunnel tests and applies the analysis to an illustrative pylon.">
+<meta property="og:url" content="https://axiophys.com/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.html">
+<meta property="og:image" content="https://axiophys.com/assets/gazette/whirl-flutter/prime-whirl-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The PRIME-CAE pylon shell with a calculated stress field">
+<meta property="article:published_time" content="2026-12-19T00:00:00-05:00">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/axiophys-icon-16.png?v=ax2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/axiophys-icon-32.png?v=ax2">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/axiophys-icon-48.png?v=ax2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/axiophys-icon-192.png?v=ax2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/axiophys-icon-180.png?v=ax2">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/hero.css?v=shared-header-1">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
+<link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
+<link rel="stylesheet" href="css/research.css?v=shared-header-1">
+<link rel="stylesheet" href="css/site-fixes.css?v=shared-footer-1">
+<link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
+<link rel="stylesheet" href="assets/gazette/brand/paper-masthead.css?v=halfpage-3">
+<link rel="stylesheet" href="css/gazette-whirl.css?v=halfpage-3">
+<link rel="stylesheet" href="css/article-back.css?v=footer-bound">
+<link rel="stylesheet" href="css/article-media.css">
+<script defer src="js/article-media.js"></script>
+<link rel="stylesheet" href="css/editorial-heroes.css?v=1">
+</head>
+<body class="gazette-page whirl-page">
+<!-- site:header -->
+<main id="top">
+  <article>
+    <header class="gazette-paper-opening whirl-hero">
+      <div class="shell gazette-paper-opening__masthead">
+        <div class="gazette-paper-masthead">
+          <a class="gazette-paper-masthead__wordmark" href="research.html#demo">Science Gazette</a>
+          <a class="gazette-paper-masthead__company" href="index.html"><img src="assets/brand/AXIOPHYS-logo-on-dark.svg" alt="AXIOPHYS" width="809" height="138"></a>
+        </div>
+      </div>
+      <div class="shell gazette-paper-opening__grid">
+        <div>
+          <p class="gazette-paper-opening__meta">AXIOPHYS R&amp;D <span aria-hidden="true">·</span> <time datetime="2026-12-19">December 19, 2026</time></p>
+          <h1 class="gazette-paper-opening__title">From wind-tunnel whirl flutter to <span class="gazette-paper-opening__phrase">a PRIME-CAE</span> <span class="gazette-paper-opening__phrase">pylon model</span></h1>
+          <p class="gazette-paper-opening__summary">Two NASA wind-tunnel measurements test a stability prediction. A PRIME-CAE shell model shows how the same analysis extends to an illustrative propeller support.</p>
+        </div>
+        <figure class="gazette-paper-opening__figure">
+          <img src="assets/gazette/whirl-flutter/prime-whirl-cover.webp" width="1600" height="840" fetchpriority="high" alt="PRIME-CAE visualization of the propeller-support shell with a per-element stress field, its hub station, and a fixed root">
+          <figcaption>All four shell walls are meshed. The open end shows the inside faces.</figcaption>
+        </figure>
+      </div>
+    </header>
+    <div class="whirl-summary">
+      <dl class="shell whirl-summary__grid">
+        <div><dt>NASA wind-tunnel tests</dt><dd>2</dd></div>
+        <div><dt>Onset speed below measurements</dt><dd>8.0–10.5%</dd></div>
+        <div><dt>Calculated pylon onset</dt><dd>114.44 ft/s</dd></div>
+      </dl>
+    </div>
+    <div class="shell whirl-article">
+      <section class="whirl-section" aria-labelledby="tunnel-title" id="wind-tunnel">
+        <div class="whirl-section__index">Wind-tunnel tests</div>
+        <div class="whirl-section__body">
+          <h2 id="tunnel-title">Where the oscillation begins to grow</h2>
+          <p>A spinning propeller couples motion about two axes. As the mount moves, the airflow seen by the propeller changes, altering its loads. If those loads feed enough energy back into the motion, an oscillation that used to decay begins to grow. The airspeed and frequency at that crossing provide two quantities for comparison with experiment.</p>
+          <p>The PRIME-CAE solver reconstructed the 35° short-pivot sting test in NASA TN D-1807 and the 25° flexible semispan test in NASA TN D-2399. The flexible-wing case adds wing bending and torsion. The reconstruction used published test inputs and approximate values read from the report’s graphs. The measured onset speed and frequency were held out for comparison. <a href="#references">See the NASA reports.</a></p>
+          <div class="whirl-figures">
+            <figure class="whirl-figure">
+              <a href="assets/gazette/whirl-flutter/nasa-d1807.webp" aria-label="Open the full-size NASA D-1807 plot"><img src="assets/gazette/whirl-flutter/nasa-d1807.webp" width="1200" height="1170" loading="lazy" decoding="async" alt="Sting-mount growth-rate and frequency curves, with calculated onset at 107.41 feet per second and measured onset at 120 feet per second"></a>
+              <figcaption><strong>NASA TN D-1807.</strong> The PRIME-CAE solver predicts onset at 107.41 ft/s and 6.98 Hz. NASA measured 120.0 ft/s and 6.88 Hz.</figcaption>
+            </figure>
+            <figure class="whirl-figure">
+              <a href="assets/gazette/whirl-flutter/nasa-d2399.webp" aria-label="Open the full-size NASA D-2399 plot"><img src="assets/gazette/whirl-flutter/nasa-d2399.webp" width="1200" height="1170" loading="lazy" decoding="async" alt="Flexible-wing growth-rate and frequency curves, with calculated onset at 115.03 feet per second and measured onset at 125 feet per second"></a>
+              <figcaption><strong>NASA TN D-2399.</strong> The PRIME-CAE solver predicts onset at 115.03 ft/s and 6.17 Hz. NASA measured 125.0 ft/s and 5.70 Hz.</figcaption>
+            </figure>
+          </div>
+          <table class="whirl-table">
+            <caption>Measured and calculated flutter onset</caption>
+            <thead><tr><th scope="col">Quantity</th><th scope="col">Sting mount</th><th scope="col">Flexible wing</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Measured speed</th><td>120.0 ft/s</td><td>125.0 ft/s</td></tr>
+              <tr><th scope="row">Calculated speed</th><td>107.41 ft/s</td><td>115.03 ft/s</td></tr>
+              <tr><th scope="row">Speed error</th><td>−10.5%</td><td>−8.0%</td></tr>
+              <tr><th scope="row">Measured frequency</th><td>6.88 Hz</td><td>5.70 Hz</td></tr>
+              <tr><th scope="row">Calculated frequency</th><td>6.98 Hz</td><td>6.17 Hz</td></tr>
+              <tr><th scope="row">Frequency error</th><td>+1.5%</td><td>+8.3%</td></tr>
+            </tbody>
+          </table>
+          <p>Numerical cross-checks agreed closely on each calculated crossing. The differences from the wind-tunnel measurements remain visible in both plots. These two comparisons establish the experimental scope of this demonstration.</p>
+        </div>
+      </section>
+      <section class="whirl-section" aria-labelledby="model-title" id="pylon-model">
+        <div class="whirl-section__index">Pylon model</div>
+        <div class="whirl-section__body">
+          <h2 id="model-title">From shell stress to a coupled stability prediction</h2>
+          <p>PRIME-CAE built a tapered shell with a fixed root and a load connection distributed around the hub. The PRIME-CAE solver calculated displacement, stress, and natural frequencies under illustrative loads. Motion at the hub linked the structural model to a windmilling propeller.</p>
+          <div class="whirl-figures whirl-support">
+            <figure class="whirl-figure">
+              <a href="assets/gazette/whirl-flutter/prime-shell-stress.webp" aria-label="Open the full-size shell stress figure"><img src="assets/gazette/whirl-flutter/prime-shell-stress.webp" width="2200" height="1000" loading="lazy" decoding="async" alt="Orthographic view of the shell model colored by per-element von Mises stress, with a bright zone near the hub"></a>
+              <figcaption><strong>Static field.</strong> Von Mises stress on the 1,536-element mesh, with 384 elements per wall. The model has open ends and the root ring is clamped.</figcaption>
+            </figure>
+            <figure class="whirl-figure">
+              <a href="assets/gazette/whirl-flutter/prime-whirl-baseline.webp" aria-label="Open the full-size pylon stability plot"><img src="assets/gazette/whirl-flutter/prime-whirl-baseline.webp" width="1360" height="1130" loading="lazy" decoding="async" alt="The controlling oscillation crosses zero growth at a calculated 114.44 feet per second, at 6.20 hertz"></a>
+              <figcaption><strong>Coupled result.</strong> The controlling branch reaches neutral growth at 114.44 ft/s and 6.20 Hz on the 1,536-element model.</figcaption>
+            </figure>
+          </div>
+          <figure class="whirl-figure">
+            <a href="assets/gazette/whirl-flutter/prime-mesh-sensitivity.webp" aria-label="Open the full-size mesh sensitivity plots">
+              <picture>
+                <source media="(max-width: 650px)" srcset="assets/gazette/whirl-flutter/prime-mesh-sensitivity-mobile.webp" width="1160" height="1820">
+                <img src="assets/gazette/whirl-flutter/prime-mesh-sensitivity.webp" width="2360" height="1020" loading="lazy" decoding="async" alt="Three mesh-refinement plots for first dry frequency, vertical hub compliance, and peak shell stress">
+              </picture>
+            </a>
+            <figcaption><strong>Mesh sensitivity.</strong> The dry frequency, hub compliance, and peak shell stress respond differently as the mesh is refined. The local stress peak still requires convergence before it can govern sizing.</figcaption>
+          </figure>
+          <p>The first dry shell frequency shifted from 79.91 to 75.70 to 74.70 Hz across the three meshes. The predicted whirl onset varied by 0.003 ft/s or less across those meshes and a larger modal basis. The numerical stability prediction is for an illustrative windmilling configuration. The wind-tunnel comparisons above are the experimental evidence.</p>
+        </div>
+      </section>
+      <section class="whirl-section" aria-labelledby="meaning-title">
+        <div class="whirl-section__index">Engineering implications</div>
+        <div class="whirl-section__body">
+          <h2 id="meaning-title">Different outputs need different convergence evidence</h2>
+          <p>The nearly unchanged whirl onset across the meshes was accompanied by a large change in peak shell stress. The calculation therefore supplies separate evidence for stability and local structural sizing. The demonstration links both quantities in one workflow and makes it possible to test each against its own engineering acceptance criteria.</p>
+          <h3 id="references">References</h3>
+          <ol class="whirl-refs">
+            <li>Bland and Bennett, wind-tunnel measurements of propeller whirl-flutter speeds and static stability derivatives. <a href="https://ntrs.nasa.gov/citations/19630009775">NASA TN D-1807</a></li>
+            <li>Bennett and Bland, experimental and analytical investigation of a powerplant on a flexible wing. <a href="https://ntrs.nasa.gov/citations/19640017748">NASA TN D-2399</a></li>
+          </ol>
+          <p><a href="assets/gazette/whirl-flutter/from-wind-tunnel-whirl-flutter-to-a-prime-cae-pylon-model.pdf?v=halfpage-3">Download the article PDF</a></p>
+        </div>
+      </section>
+    </div>
+  </article>
+  <div class="article-back-rail">
+    <a class="article-back" href="research.html#demo" target="_self" aria-label="Back to Science Gazette demos" title="Back to Science Gazette demos"><span aria-hidden="true">←</span></a>
+  </div>
+</main>
+
+
+<!-- site:footer --><script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+</body>

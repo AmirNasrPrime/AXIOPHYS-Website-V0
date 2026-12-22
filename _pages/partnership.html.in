@@ -1,0 +1,2329 @@
+<head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+      name="viewport"
+    />
+    <title>Partnerships | AXIOPHYS</title>
+    <meta
+      content="Explore engineering and research collaborations with AXIOPHYS across simulation, Physics AI, HPC, design optimization and structural health."
+      name="description"
+    />
+    <meta content="#050e17" name="theme-color" />
+    <link href="https://axiophys.com/partnership.html" rel="canonical" />
+    <meta content="website" property="og:type" />
+    <meta
+      content="Engineering what comes next. Together. | AXIOPHYS Partnerships"
+      property="og:title"
+    />
+    <meta
+      content="Bring an engineering or research challenge. Explore AXIOPHYS capabilities, inspect the evidence and shape a joint project."
+      property="og:description"
+    />
+    <meta content="https://axiophys.com/partnership.html" property="og:url" />
+    <meta
+      content="https://axiophys.com/assets/partnership/pylon-mode-06.webp"
+      property="og:image"
+    />
+    <meta
+      content="Computed mode shape of a T2 engine pylon"
+      property="og:image:alt"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <link href="assets/axiophys-icon-32.png" rel="icon" sizes="32x32" />
+    <link
+      href="assets/axiophys-icon-180.png"
+      rel="apple-touch-icon"
+      sizes="180x180"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/tokens.css" rel="stylesheet" />
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/layout.css" rel="stylesheet" />
+    <link href="css/components.css" rel="stylesheet" />
+    <link href="css/hero.css?v=shared-header-1" rel="stylesheet" />
+    <link href="css/sections.css" rel="stylesheet" />
+    <link href="css/mobile.css?v=mobile-menu-right-1" rel="stylesheet" />
+    <link href="css/axiophys.css?v=svg-brand-v2-10" rel="stylesheet" />
+    <link href="css/site-fixes.css?v=shared-footer-1" rel="stylesheet" />
+    <link href="css/hero-frame.css?v=logo-ax2-1" rel="stylesheet" />
+    <link href="css/gazette-whirl.css?v=1" rel="stylesheet" />
+    <link href="css/partnership.css?v=shared-header-1" rel="stylesheet" />
+    <link href="css/prime-life-intro.css?v=4" rel="stylesheet" />
+    <link rel="stylesheet" href="css/pitch-heroes.css?v=1">
+    <link rel="stylesheet" href="css/video-player.css?v=2">
+  </head>
+  <body class="part-page" data-page-contents="">
+    <a class="part-skip" href="#part-main">Skip to content</a>
+    <!-- site:header -->
+    <main id="part-main">
+      <section aria-labelledby="part-title" class="part-hero">
+        <div class="part-hero-stage">
+          <div class="part-shell part-hero-grid">
+            <div class="part-hero-copy">
+              <p class="part-label">AXIOPHYS Partnerships</p>
+              <h1 id="part-title">
+                Engineering<br /><span>what comes next.</span><br /><em
+                  >Together.</em
+                >
+              </h1>
+              <p>
+                Bring your hardest engineering problem. Combine simulation,
+                experiments and physics AI to investigate it with us.
+              </p>
+              <div class="part-actions">
+                <a class="part-button" href="#atlas"
+                  >Explore collaboration opportunities
+                  <span aria-hidden="true">↘</span></a
+                >
+                <a class="part-button part-button-outline" href="#inquiry"
+                  >Start a conversation <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+            <figure class="part-hero-model">
+              <div class="part-hero-model-field">
+                <img
+                  alt="Computed modal displacement of a T2 engine pylon with visible support links and internal framing"
+                  decoding="async"
+                  fetchpriority="high"
+                  height="380"
+                  sizes="(max-width: 760px) 90vw, 58vw"
+                  src="assets/partnership/pylon-hero.webp"
+                  srcset="
+                    assets/partnership/pylon-hero-640.webp 640w,
+                    assets/partnership/pylon-hero.webp     976w
+                  "
+                  width="976"
+                />
+              </div>
+              <figcaption>
+                <span>PRIME-CAE · T2 pylon</span>
+                <a href="#study-pylon"
+                  >Mode 06 / 24.495 Hz <span aria-hidden="true">↘</span></a
+                >
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <dl
+          aria-label="Selected internal engineering evidence"
+          class="part-shell part-hero-metrics"
+        >
+          <div>
+            <dt><a href="#evidence-panel-2">114</a></dt>
+            <dd>Internally accepted analysis capability entries</dd>
+          </div>
+          <div>
+            <dt><a href="#solver-evidence">3.84×</a></dt>
+            <dd>Speedup in a selected matched internal solver benchmark</dd>
+          </div>
+          <div>
+            <dt><a href="#evidence-panel-2">2.56M</a></dt>
+            <dd>Recorded fluid-domain mesh cells</dd>
+          </div>
+        </dl>
+      </section>
+      <section
+        aria-labelledby="why-title"
+        class="part-section part-shell part-intro"
+      >
+        <div>
+          <p class="part-label">Why collaborate</p>
+          <h2 id="why-title">Make the problem testable.</h2>
+          <p class="part-lede">
+            Bring your measurements and domain expertise. We combine numerical
+            methods, experiments and physics AI to test alternatives and verify
+            outcomes using PRIME-CAE, our first technology platform.
+          </p>
+        </div>
+        <div aria-label="Four collaboration outcomes" class="part-convergence">
+          <p class="part-label">What we can accomplish together</p>
+          <ul class="part-outcomes">
+            <li>
+              Test more engineering options before committing to a design.
+            </li>
+            <li>Reduce repeated modeling and computation.</li>
+            <li>
+              Develop new methods and verify them against an agreed baseline.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="part-section part-atlas-section" id="atlas">
+        <div class="part-shell">
+          <div class="part-section-head">
+            <div>
+              <p class="part-label">Technical capabilities</p>
+              <h2>Capability Atlas</h2>
+            </div>
+            <p>
+              Explore demonstrated work, active research and potential joint
+              projects.
+            </p>
+          </div>
+          <div class="part-atlas">
+            <div class="part-atlas-grid">
+              <a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-0"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="506"
+                  loading="lazy"
+                  src="assets/partnership/atlas-0.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Engineering simulation</strong
+                  ><span>Model structures, meshes and loads.</span></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-1"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="619"
+                  loading="lazy"
+                  src="assets/partnership/atlas-1.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Physics AI</strong
+                  ><span>Learn from physical models and data.</span></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-2"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="506"
+                  loading="lazy"
+                  src="assets/partnership/atlas-2.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Computational intelligence and HPC</strong
+                  ><span>Benchmark the cost of a solve.</span></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-3"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="534"
+                  loading="lazy"
+                  src="assets/partnership/atlas-3.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Engineering automation</strong
+                  ><span
+                    >Execute workflows under engineer supervision.</span
+                  ></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-4"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="563"
+                  loading="lazy"
+                  src="assets/partnership/atlas-4.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Structural health intelligence</strong
+                  ><span>Connect wave fields with sensor evidence.</span></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-5"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="506"
+                  loading="lazy"
+                  src="assets/partnership/atlas-5.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Scientific computing and discovery</strong
+                  ><span
+                    >Test numerical and experimental hypotheses.</span
+                  ></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-6"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="600"
+                  loading="lazy"
+                  src="assets/partnership/atlas-6.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Design optimization</strong
+                  ><span
+                    >Screen design variants with physical constraints.</span
+                  ></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              ><a
+                class="part-atlas-tile"
+                data-part-capability=""
+                href="#Capability-7"
+                ><img
+                  alt=""
+                  decoding="async"
+                  height="506"
+                  loading="lazy"
+                  src="assets/partnership/atlas-7.webp"
+                  width="900"
+                /><span class="part-tile-copy"
+                  ><strong>Multiphysics research</strong
+                  ><span>Study coupled physical processes.</span></span
+                ><span aria-hidden="true" class="part-tile-arrow">↗</span></a
+              >
+            </div>
+            <div class="part-atlas-panels">
+              <div class="part-atlas-panel" id="Capability-0">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/clevis-mesh.webp"
+                    ><img
+                      alt="Structured mesh and cutaway of a clevis"
+                      decoding="async"
+                      height="780"
+                      loading="lazy"
+                      src="assets/invest/clevis-mesh.webp"
+                      width="1960"
+                  /></a>
+                  <figcaption>Clevis · structured hexahedral mesh</figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">Demonstrated workflows</p>
+                  <h3>
+                    Model complex physical systems. Understand their behavior.
+                  </h3>
+                  <p>
+                    PRIME-CAE brings geometry preparation, structured and
+                    unstructured meshes, and selected finite-element analyses
+                    into one workspace. Recorded examples include linear static
+                    and modal studies, aircraft pylon assemblies and aerodynamic
+                    volume meshing.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Jointly benchmark a
+                    structural load case, develop a mesh pipeline for an
+                    assembly, or compare displacement and stress against agreed
+                    reference data. Buckling, frequency response, transient
+                    dynamics, composite response, contact, and coupled CFD
+                    workflows need case-specific verification.
+                  </p>
+                  <p class="part-atlas-context">
+                    Aerospace · infrastructure · manufacturing
+                  </p>
+                  <div class="part-inline-group">
+                    <a class="part-inline" href="prime-cae-capabilities.html"
+                      >Explore PRIME-CAE capabilities ↗</a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Engineering simulation"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-1">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge original structural response benchmark plots"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/partnership/physics-ai-time-histories-original.png"
+                    ><img
+                      alt="Reference and predicted time histories and residuals for a truss tower and a tapered beam"
+                      decoding="async"
+                      height="619"
+                      loading="lazy"
+                      src="assets/partnership/atlas-1.webp"
+                      width="900"
+                  /></a>
+                  <figcaption>
+                    Structural response benchmark · predicted and reference time
+                    histories
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">Preprint and historical benchmark</p>
+                  <h3>Intelligence grounded in the laws of physics.</h3>
+                  <p>
+                    AXIOPHYS investigates faster predictions that retain
+                    physical structure. The Modal Rational, PGMON and MOSAIC
+                    preprint reports fixed-topology structural response
+                    benchmarks. Physics-embedded neural operators, including
+                    DeepONet extensions, remain research directions.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Develop a surrogate for an
+                    agreed model family. Compare frequency response, static
+                    limits, prediction error, uncertainty and inference latency
+                    with an independent numerical baseline.
+                  </p>
+                  <p class="part-atlas-context">
+                    Aerospace · energy · scientific research
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      href="https://arxiv.org/abs/2611.07059"
+                      >Read the preprint ↗</a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Physics AI"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-2">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/cloud-displacement.webp"
+                    ><img
+                      alt="Displacement contours from a cloud-computed structural case"
+                      decoding="async"
+                      height="2160"
+                      loading="lazy"
+                      src="assets/invest/cloud-displacement.webp"
+                      width="3840"
+                  /></a>
+                  <figcaption>
+                    PRIME-LAB · structural displacement result
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">
+                    Demonstrated cloud runs · integration research
+                  </p>
+                  <h3>More engineering from every computing resource.</h3>
+                  <p>
+                    Selected Code_Aster structural runs have been demonstrated
+                    on AWS. PRIME-CAE has demonstrated CFD meshing and
+                    SU2-format export. Direct PETSc and hypre integration, GPU
+                    acceleration and adaptive orchestration are proposed
+                    research.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Define a reference solver,
+                    hardware, tolerances, boundary conditions and metrics. Use
+                    them to compare sparse solvers, preconditioners, CPU/GPU
+                    approaches, job allocation and resource scaling.
+                  </p>
+                  <p class="part-atlas-context">
+                    Industrial platforms · cloud · national laboratories
+                  </p>
+                  <div class="part-inline-group">
+                    <a class="part-inline" href="#solver-evidence"
+                      >Inspect the benchmark scope ↘</a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Numerical methods and HPC"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-3">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/copilot-poster.webp"
+                    ><img
+                      alt="PRIME-COPILOT interface with a meshed plate"
+                      decoding="async"
+                      height="950"
+                      loading="lazy"
+                      src="assets/invest/copilot-poster.webp"
+                      width="1600"
+                  /></a>
+                  <figcaption>
+                    PRIME-COPILOT · supervised structural workflow
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">Recorded prototype</p>
+                  <h3>From engineering intent to supervised execution.</h3>
+                  <p>
+                    PRIME-COPILOT has demonstrated natural-language task setup,
+                    approval, meshing, local refinement, a structural solve and
+                    result visualization. Engineers control the acceptance
+                    criteria and consequential changes.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Prototype a domain-specific
+                    engineering assistant, connect it to an approved workflow,
+                    and study traceability, validation and human review before
+                    expanding orchestration or reporting.
+                  </p>
+                  <p class="part-atlas-context">
+                    Engineering teams · software vendors · manufacturers
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="copilot"
+                      href="media/invest/copilot-plate-workflow.mp4"
+                      >Watch the recorded workflow
+                      <span aria-hidden="true">↗</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Engineering automation"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-4">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/news/PRIME_CAE_Al_150kHz_wave_propagation_poster_80us.png"
+                    ><img
+                      alt="Guided-wave simulation in an aluminum plate"
+                      decoding="async"
+                      height="960"
+                      loading="lazy"
+                      src="assets/news/PRIME_CAE_Al_150kHz_wave_propagation_poster_80us.png"
+                      width="1536"
+                  /></a>
+                  <figcaption>
+                    Aluminum plate · guided-wave propagation
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">
+                    Established research · computational demos
+                  </p>
+                  <h3>Understand what cannot be seen.</h3>
+                  <p>
+                    Guided-wave propagation in isotropic aluminum and an
+                    anisotropic laminate has been visualized at 150 kHz. Examine
+                    how material and direction affect dispersion, then connect
+                    the simulation to sensor measurements in a joint study.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Build a controlled
+                    inspection or monitoring experiment for composite
+                    structures, infrastructure or industrial assets. Explore how
+                    PRIME-Life combines strain readings and visual inspections
+                    to estimate remaining useful life.
+                  </p>
+                  <p class="part-atlas-context">
+                    Aerospace · infrastructure · energy
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="dispersion"
+                      href="assets/news/dispersion.html"
+                      >Open the dispersion curves
+                      <span aria-hidden="true">↗</span></a
+                    ><a class="part-inline" href="#prime-life"
+                      >Explore PRIME-Life <span aria-hidden="true">↘</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Structural health monitoring"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-5">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/sensor-histories.webp"
+                    ><img
+                      alt="Recorded sensor histories from a guided-wave research example"
+                      decoding="async"
+                      height="2250"
+                      loading="lazy"
+                      src="assets/invest/sensor-histories.webp"
+                      width="3999"
+                  /></a>
+                  <figcaption>
+                    Sensor histories · computational experiment
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">
+                    Proposed research · long-term direction
+                  </p>
+                  <h3>Beyond simulation. Toward discovery.</h3>
+                  <p>
+                    Applied mathematics, scientific machine learning and
+                    computational experiments connect the work on solvers,
+                    structural response and sensing. PRIME-SCIENCE is a
+                    longer-term direction for bringing these tools into
+                    scientific workflows.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Explore reproducible
+                    computational experiments, inverse problems, advanced
+                    materials, interpretable physical models and reusable
+                    scientific software.
+                  </p>
+                  <p class="part-atlas-context">
+                    Universities · research labs · technology teams
+                  </p>
+                  <div class="part-inline-group">
+                    <a class="part-inline" href="research.html#demo"
+                      >Explore the Science Gazette ↗</a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Scientific computing"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-6">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/pylon-reference.webp"
+                    ><img
+                      alt="Aircraft engine pylon connecting a nacelle and wing"
+                      decoding="async"
+                      height="1333"
+                      loading="lazy"
+                      src="assets/invest/pylon-reference.webp"
+                      width="2000"
+                  /></a>
+                  <figcaption>
+                    Pylon application context ·
+                    <a
+                      href="https://commons.wikimedia.org/wiki/File:Streaks_on_the_nacelle_of_an_IAE_V2500_turbofan.jpg"
+                      >Olivier Cleynen, CC BY 4.0</a
+                    >
+                    · resized
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">
+                    Parametric research · proposed optimization
+                  </p>
+                  <h3>Explore more possibilities. Discover better designs.</h3>
+                  <p>
+                    Pylon studies connect geometry variation, structural
+                    dynamics and fast frequency prediction within defined design
+                    families. The modal viewer lets you inspect the behavior of
+                    one saved engineering model.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Agree a design space and
+                    candidate criteria, then compare lightweight designs,
+                    conflicting objectives, compute budgets and reliability
+                    constraints using a validated evaluation loop.
+                  </p>
+                  <p class="part-atlas-context">
+                    Aerospace · advanced mobility · manufacturing
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="pylon"
+                      href="assets/invest/pylon-viewer.html"
+                      >Explore the saved pylon modes
+                      <span aria-hidden="true">↗</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-interest="Design optimization"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="part-atlas-panel" id="Capability-7">
+                <figure class="part-media">
+                  <a
+                    aria-label="Enlarge scientific figure"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/cfd-structured-ogrid.webp"
+                    ><img
+                      alt="Structured mesh showing a local refinement region around an airfoil"
+                      decoding="async"
+                      height="780"
+                      loading="lazy"
+                      src="assets/invest/cfd-structured-ogrid.webp"
+                      width="1960"
+                  /></a>
+                  <figcaption>
+                    Structured domain mesh · existing meshing demonstration
+                  </figcaption>
+                </figure>
+                <div class="part-atlas-copy">
+                  <p class="part-label">Proposed collaboration</p>
+                  <h3>Connect physical phenomena to test new ideas.</h3>
+                  <p>
+                    Structural, thermal, electrochemical and sensor responses
+                    can interact in energy-storage systems. AXIOPHYS is
+                    interested in joint inverse-modeling studies that connect
+                    measurable signals to underlying physical changes.
+                  </p>
+                  <p>
+                    <b>Potential joint project.</b> Explore lithium-ion state of
+                    charge and health, coupled thermal-mechanical behavior and
+                    earlier detection of hazardous thermal changes in a
+                    controlled research setting. Battery analysis is a research
+                    opportunity.
+                  </p>
+                  <p class="part-atlas-context">
+                    Energy storage · mobility · materials laboratories
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-interest="Multiphysics research"
+                      href="#inquiry"
+                      >Discuss a project <span aria-hidden="true">↘</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="part-section part-shell part-science" id="science">
+        <div class="part-section-head">
+          <div>
+            <p class="part-label">The PRIME-CAE exhibition</p>
+            <h2>Science in Motion</h2>
+          </div>
+          <p>Real computations. Real engineering. New possibilities.</p>
+        </div>
+        <div class="part-exhibition" data-part-switcher="">
+          <div
+            aria-label="Science in Motion exhibits"
+            class="part-exhibit-tabs"
+            data-part-tablist="Exhibits"
+          >
+            <button data-part-target="study-pylon" type="button">
+              Structural dynamics</button
+            ><button data-part-target="study-tet" type="button">
+              Computational mechanics</button
+            ><button data-part-target="study-wave" type="button">
+              Wave physics</button
+            ><button data-part-target="study-cfd" type="button">
+              Aerodynamic meshing</button
+            ><button data-part-target="study-copilot" type="button">
+              Engineering automation</button
+            ><button data-part-target="study-workspace" type="button">
+              PRIME-CAE platform
+            </button>
+          </div>
+          <div class="part-exhibit-stage">
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-pylon"
+            >
+              <div class="part-exhibit-media">
+                <figure class="part-hero-figure">
+                  <a
+                    aria-label="Enlarge pylon Mode 6 result"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/partnership/pylon-mode-06.webp"
+                    ><img
+                      alt="T2 engine pylon Mode 6 at 24.495 Hz with full supports, rigid ties and normalized displacement scale"
+                      decoding="async"
+                      height="760"
+                      loading="lazy"
+                      sizes="(max-width: 760px) 92vw, 65vw"
+                      src="assets/partnership/pylon-exhibit.webp"
+                      srcset="
+                        assets/partnership/pylon-exhibit-780.webp  780w,
+                        assets/partnership/pylon-exhibit.webp     1600w
+                      "
+                      width="1600"
+                  /></a>
+                  <figcaption>
+                    T2 pylon finite-element result · 24.495 Hz · normalized
+                    modal displacement
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">Structural dynamics</p>
+                  <h3>How the pylon vibrates</h3>
+                </div>
+                <div>
+                  <p>
+                    Inspect 24 saved T2 vibration modes with normalized
+                    displacement, supports, ties and internal framing.
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="pylon"
+                      href="assets/invest/pylon-viewer.html"
+                      >Open the interactive pylon viewer
+                      <span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-tet"
+            >
+              <div class="part-exhibit-media">
+                <div data-part-switcher="">
+                  <div
+                    aria-label="Clevis result"
+                    class="part-tabs part-exhibit-options"
+                    data-part-tablist="Clevis result"
+                  >
+                    <button
+                      data-part-target="clevis-displacement"
+                      type="button"
+                    >
+                      Displacement</button
+                    ><button data-part-target="clevis-stress" type="button">
+                      von Mises stress
+                    </button>
+                  </div>
+                  <div
+                    class="part-clevis-pair"
+                    data-part-panel="Clevis result"
+                    id="clevis-displacement"
+                  >
+                    <figure class="part-media">
+                      <a
+                        aria-label="Enlarge full TET4 clevis result"
+                        class="part-study-image"
+                        data-part-demo="image"
+                        href="assets/partnership/clevis-tet4-results.webp"
+                        ><img
+                          alt="TET4 clevis displacement contours with color scale"
+                          decoding="async"
+                          height="855"
+                          loading="lazy"
+                          src="assets/partnership/clevis-tet4-displacement.webp"
+                          width="964"
+                      /></a>
+                      <figcaption>
+                        736,920 Tet4 elements · 175,264 nodes
+                      </figcaption>
+                    </figure>
+                    <figure class="part-media">
+                      <a
+                        aria-label="Enlarge full HEX8 clevis result"
+                        class="part-study-image"
+                        data-part-demo="image"
+                        href="assets/partnership/clevis-hex8-results.webp"
+                        ><img
+                          alt="HEX8 clevis displacement contours with color scale"
+                          decoding="async"
+                          height="855"
+                          loading="lazy"
+                          src="assets/partnership/clevis-hex8-displacement.webp"
+                          width="964"
+                      /></a>
+                      <figcaption>
+                        40,400 Hex8 elements · 48,571 nodes
+                      </figcaption>
+                    </figure>
+                  </div>
+                  <div
+                    class="part-clevis-pair"
+                    data-part-panel="Clevis result"
+                    id="clevis-stress"
+                  >
+                    <figure class="part-media">
+                      <a
+                        aria-label="Enlarge full TET4 clevis result"
+                        class="part-study-image"
+                        data-part-demo="image"
+                        href="assets/partnership/clevis-tet4-results.webp"
+                        ><img
+                          alt="TET4 clevis stress contours with color scale"
+                          decoding="async"
+                          height="855"
+                          loading="lazy"
+                          src="assets/partnership/clevis-tet4-stress.webp"
+                          width="940"
+                      /></a>
+                      <figcaption>
+                        736,920 Tet4 elements · 175,264 nodes
+                      </figcaption>
+                    </figure>
+                    <figure class="part-media">
+                      <a
+                        aria-label="Enlarge full HEX8 clevis result"
+                        class="part-study-image"
+                        data-part-demo="image"
+                        href="assets/partnership/clevis-hex8-results.webp"
+                        ><img
+                          alt="HEX8 clevis stress contours with color scale"
+                          decoding="async"
+                          height="855"
+                          loading="lazy"
+                          src="assets/partnership/clevis-hex8-stress.webp"
+                          width="940"
+                      /></a>
+                      <figcaption>
+                        40,400 Hex8 elements · 48,571 nodes
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">Computational mechanics</p>
+                  <h3>One clevis, two discretizations</h3>
+                </div>
+                <div>
+                  <p>
+                    Under the recorded 10,000 lbf load, peak total displacement
+                    was 0.1262 mm for Tet4 and 0.1278 mm for Hex8, about 1.3%
+                    apart relative to Tet4. Local peak stresses were
+                    mesh-sensitive (300.1 MPa and 157.3 MPa respectively) and
+                    require local convergence before use as design values.
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="image"
+                      href="assets/partnership/clevis-mesh-convergence.webp"
+                      >Open convergence plots
+                      <span aria-hidden="true">↗</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-demo="image"
+                      href="assets/invest/clevis-tetrahedral.webp"
+                      >View Tet4 mesh <span aria-hidden="true">↗</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-demo="image"
+                      href="assets/invest/clevis-mesh.webp"
+                      >View Hex8 mesh <span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                  <details class="part-technical">
+                    <summary>Model and boundary conditions</summary>
+                    <p>
+                      Code_Aster linear static runs on AWS used Al 7075-T6 (E =
+                      71.7 GPa, ν = 0.33), fixed bolt-hole bores and distributed
+                      traction on the upper half of the pin bores. Stress
+                      display scales are capped at 200 MPa. Select either result
+                      to see its complete original figure.
+                    </p>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-wave"
+            >
+              <div class="part-exhibit-media">
+                <div data-part-switcher="">
+                  <div
+                    aria-label="Wave material"
+                    class="part-tabs part-exhibit-options"
+                    data-part-tablist="Wave material"
+                  >
+                    <button data-part-target="wave-composite" type="button">
+                      Composite laminate</button
+                    ><button data-part-target="wave-al" type="button">
+                      Aluminum plate
+                    </button>
+                  </div>
+                  <div data-part-panel="Wave material" id="wave-composite">
+                    <video muted
+                      aria-label="Composite laminate 150 kHz guided-wave simulation"
+                      controls=""
+                      playsinline=""
+                      poster="assets/partnership/wave-composite-poster.webp"
+                      preload="none"
+                      src="assets/news/PRIME_CAE_L3_150kHz_wave_propagation.mp4"
+                    ></video>
+                    <div class="part-wave-source">
+                      <a
+                        class="part-inline"
+                        data-part-demo="image"
+                        href="assets/news/PRIME_CAE_L3_150kHz_wave_propagation_poster_80us.png"
+                        >Open full composite laminate poster
+                        <span aria-hidden="true">↗</span></a
+                      >
+                    </div>
+                  </div>
+                  <div data-part-panel="Wave material" id="wave-al">
+                    <video muted
+                      aria-label="Aluminum plate 150 kHz guided-wave simulation"
+                      controls=""
+                      playsinline=""
+                      poster="assets/partnership/wave-al-poster.webp"
+                      preload="none"
+                      src="assets/news/PRIME_CAE_Al_150kHz_wave_propagation.mp4"
+                    ></video>
+                    <div class="part-wave-source">
+                      <a
+                        class="part-inline"
+                        data-part-demo="image"
+                        href="assets/news/PRIME_CAE_Al_150kHz_wave_propagation_poster_80us.png"
+                        >Open full aluminum plate poster
+                        <span aria-hidden="true">↗</span></a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">Wave physics</p>
+                  <h3>Guided waves at 150 kHz</h3>
+                </div>
+                <div>
+                  <p>
+                    Compare simulated wave propagation in aluminum and a layered
+                    composite. The composite visualization shows scattering
+                    around defects. The full figures retain material
+                    definitions, color scales and reconstruction notes.
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="dispersion"
+                      href="assets/news/dispersion.html"
+                      >Explore interactive dispersion curves
+                      <span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-cfd"
+            >
+              <div class="part-exhibit-media">
+                <figure class="part-hero-figure">
+                  <a
+                    aria-label="Enlarge CFD wing and wake mesh"
+                    class="part-study-image"
+                    data-part-demo="image"
+                    href="assets/invest/cfd-wake-overview.webp"
+                    ><img
+                      alt="Full wing fluid-domain mesh showing near-field and wake refinement"
+                      decoding="async"
+                      height="2160"
+                      loading="lazy"
+                      src="assets/invest/cfd-wake-overview.webp"
+                      width="3840"
+                  /></a>
+                  <figcaption>
+                    Wing and wake · tetrahedral fluid-domain mesh
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">Aerodynamic model preparation</p>
+                  <h3>Refining the wing and wake</h3>
+                </div>
+                <div>
+                  <p>
+                    The recorded 2,561,088-cell fluid-domain mesh resolves the
+                    near-wing region and extends refinement through the wake.
+                    This exhibit documents CFD mesh preparation.
+                  </p>
+                  <div class="part-inline-group">
+                    <a
+                      class="part-inline"
+                      data-part-demo="image"
+                      href="assets/invest/aerodynamic-mesh.webp"
+                      >Inspect near-wing detail
+                      <span aria-hidden="true">↗</span></a
+                    ><a
+                      class="part-inline"
+                      data-part-demo="image"
+                      href="assets/invest/cfd-structured-ogrid.webp"
+                      >Inspect the separate O-grid example
+                      <span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-copilot"
+            >
+              <div class="part-exhibit-media">
+                <video muted
+                  aria-label="Recorded supervised PRIME-COPILOT plate workflow"
+                  controls=""
+                  playsinline=""
+                  poster="assets/invest/copilot-poster.webp"
+                  preload="none"
+                  src="media/invest/copilot-plate-workflow.mp4"
+                ></video>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">Engineering automation</p>
+                  <h3>From instruction to verified output</h3>
+                </div>
+                <div>
+                  <p>
+                    This 83.6-second recording shows PRIME-COPILOT interpreting
+                    an instruction, asking for approval, meshing and refining a
+                    plate, and running a structural solve for engineer review.
+                  </p>
+                  <ol
+                    aria-label="Supervised engineering sequence"
+                    class="part-microflow"
+                  >
+                    <li>Intent</li>
+                    <li>Interpretation</li>
+                    <li>Approval</li>
+                    <li>Execution</li>
+                    <li>Verification</li>
+                    <li>Decision</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+            <section
+              class="part-exhibit"
+              data-part-panel="Exhibit"
+              id="study-workspace"
+            >
+              <div class="part-exhibit-media">
+                <div data-part-switcher="">
+                  <div
+                    aria-label="Workspace appearance"
+                    class="part-tabs part-workspace-tabs"
+                    data-part-tablist="Workspace appearance"
+                  >
+                    <button data-part-target="study-dark" type="button">
+                      Dark workspace
+                    </button>
+                    <button data-part-target="study-light" type="button">
+                      Light workspace
+                    </button>
+                  </div>
+                  <div data-part-panel="Workspace appearance" id="study-dark">
+                    <figure class="part-hero-figure part-hero-native">
+                      <a
+                        aria-label="Enlarge PRIME-CAE desktop workspace in dark mode"
+                        data-part-demo="workspace-dark"
+                        href="assets/partnership/prime-cae-workspace-dark.webp"
+                      >
+                        <img
+                          alt="PRIME-CAE desktop workspace in dark mode, with the native toolbar and a meshed test assembly"
+                          decoding="async"
+                          height="1566"
+                          loading="lazy"
+                          sizes="(max-width: 760px) 92vw, 78vw"
+                          src="assets/partnership/prime-cae-workspace-dark.webp"
+                          srcset="
+                            assets/partnership/prime-cae-workspace-dark-700.webp   700w,
+                            assets/partnership/prime-cae-workspace-dark-1400.webp 1400w
+                          "
+                          width="2880"
+                        />
+                      </a>
+                      <figcaption>
+                        PRIME-CAE desktop workspace in dark mode · Select the
+                        image to enlarge
+                      </figcaption>
+                    </figure>
+                  </div>
+                  <div data-part-panel="Workspace appearance" id="study-light">
+                    <figure class="part-hero-figure part-hero-native">
+                      <a
+                        aria-label="Enlarge PRIME-CAE desktop workspace in light mode"
+                        data-part-demo="workspace-light"
+                        href="assets/partnership/prime-cae-workspace-light.webp"
+                      >
+                        <img
+                          alt="PRIME-CAE desktop workspace in light mode, with the native toolbar and a meshed test assembly"
+                          decoding="async"
+                          height="1566"
+                          loading="lazy"
+                          sizes="(max-width: 760px) 92vw, 78vw"
+                          src="assets/partnership/prime-cae-workspace-light.webp"
+                          srcset="
+                            assets/partnership/prime-cae-workspace-light-700.webp   700w,
+                            assets/partnership/prime-cae-workspace-light-1400.webp 1400w
+                          "
+                          width="2880"
+                        />
+                      </a>
+                      <figcaption>
+                        PRIME-CAE desktop workspace in light mode · Select the
+                        image to enlarge
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div class="part-exhibit-caption">
+                <div>
+                  <p class="part-label">PRIME-CAE platform</p>
+                  <h3>Inside the desktop workspace</h3>
+                </div>
+                <div>
+                  <p>
+                    Compare the same meshed assembly in the native dark and
+                    light workspaces. Select either capture for full-resolution
+                    controls and toolbar details.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <section
+        class="part-section part-shell part-life"
+        id="prime-life"
+        aria-labelledby="part-life-heading"
+      >
+        <div class="part-section-head">
+          <div>
+            <p class="part-label">PRIME-Life</p>
+            <h2 id="part-life-heading">PRIME-Life creates digital twins of intelligent structures.</h2>
+          </div>
+          <div>
+            <p>
+              We can test PRIME-Life on one of your components by comparing
+              crack growth forecasts with your inspection records.
+            </p>
+            <a
+              class="part-inline"
+              data-part-interest="Structural health monitoring"
+              href="#inquiry"
+              >Discuss a pilot <span aria-hidden="true">↘</span></a
+            >
+          </div>
+        </div>
+        <article class="gazette-demo-whirl" id="prime-life-demo" aria-labelledby="prime-life-title">
+          <div>
+            <p class="gazette-demo-whirl__meta">Structural health monitoring · Interactive demo</p>
+            <h3 id="prime-life-title"><a href="prime-life.html">PRIME-Life forecasts crack growth and remaining life</a></h3>
+            <p class="gazette-demo-whirl__intro">Follow a crack through simulated flights on a 3D clevis and a 2D wing panel. Add a visual inspection to see how it changes the forecast.</p>
+            <a class="gazette-demo-whirl__link" href="prime-life.html">Explore the interactive demo <span aria-hidden="true">→</span></a>
+            <div><a class="gazette-demo-whirl__link" href="assets/gazette/prime-life/prime-life-executive-brief.pdf?v=digital-twins-1" download>Download the executive brief (PDF)</a></div>
+          </div>
+          <div class="gazette-demo-whirl__image hero-film">
+            <a href="prime-life.html" aria-label="Explore the PRIME-Life demo">
+              <video muted playsinline preload="none" width="1440" height="1080" poster="assets/gazette/prime-life/media/hero.webp?v=opening-1"
+                src="assets/gazette/prime-life/media/hero.mp4?v=opening-1" aria-label="Simulated crack growth at the clevis bore and the updated remaining flight estimate"></video>
+            </a>
+          </div>
+        </article>
+      </section>
+      <div class="part-evidence-band">
+        <section class="part-section part-shell" id="evidence">
+          <div class="part-section-head">
+            <div>
+              <p class="part-label">Benchmarks and verification</p>
+              <h2>Engineering evidence</h2>
+            </div>
+            <p>
+              Internal benchmarks, research comparisons and recorded checks.
+            </p>
+          </div>
+          <article class="part-evidence-lab" data-part-switcher="">
+            <div class="part-lab-title">
+              <div
+                aria-label="Evidence view"
+                class="part-tabs"
+                data-part-tablist="Evidence view"
+              >
+                <button data-part-target="evidence-panel-0" type="button">
+                  Solver benchmarks</button
+                ><button data-part-target="evidence-panel-1" type="button">
+                  Physics AI benchmark</button
+                ><button data-part-target="evidence-panel-2" type="button">
+                  Engineering verification
+                </button>
+              </div>
+            </div>
+            <div class="" data-part-panel="Evidence view" id="evidence-panel-0">
+              <div class="part-gauges" id="solver-evidence">
+                <article class="part-gauge">
+                  <h3>Relative compute time</h3>
+                  <p class="part-gauge-value">3.84×</p>
+                  <p>Speedup in a selected matched internal solver benchmark</p>
+                  <dl class="part-bars">
+                    <div>
+                      <dt>Case baseline</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 100%"></i></span
+                        >100%
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Optimized case</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 26.1%"></i></span
+                        >26.1%
+                      </dd>
+                    </div>
+                  </dl>
+                  <details class="part-technical">
+                    <summary>Method and run settings</summary>
+                    <p>
+                      PETSc CG with GAMG took <strong>7.31 s</strong> versus
+                      <strong>28.03 s</strong> for the MUMPS direct baseline on
+                      the same 1.07-million-degree-of-freedom model.
+                    </p>
+                    <p>
+                      Total time includes assembly, solver setup and the solve.
+                      Both configurations ran on AWS EC2 c7i.8xlarge with 16 MPI
+                      ranks. The iterative run met a true relative residual of
+                      10<sup>−8</sup>; its relative solution difference from the
+                      direct reference was about 1.0 × 10<sup>−9</sup>.
+                    </p>
+                    <p class="part-note">
+                      Runtime is normalized to the baseline in this case. Raw
+                      run settings and tolerances are diligence items.
+                    </p>
+                  </details>
+                </article>
+                <article class="part-gauge">
+                  <h3>Relative memory use</h3>
+                  <p class="part-gauge-value">80.3%</p>
+                  <p>
+                    Lower peak memory in a separate internal solver benchmark
+                  </p>
+                  <dl class="part-bars">
+                    <div>
+                      <dt>Case baseline</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 100%"></i></span
+                        >100%
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Optimized case</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 19.7%"></i></span
+                        >19.7%
+                      </dd>
+                    </div>
+                  </dl>
+                  <details class="part-technical">
+                    <summary>Method and run settings</summary>
+                    <p>
+                      Lower peak host memory with PETSc CG and hypre BoomerAMG:
+                      <strong>7.47 GB</strong> versus
+                      <strong>37.87 GB</strong> for MUMPS on a separate
+                      2.81-million-degree-of-freedom model.
+                    </p>
+                    <p>
+                      Memory is the sum of peak resident memory across the MPI
+                      ranks. Both runs used AWS EC2 c7i.8xlarge with 16 MPI
+                      ranks. The hypre run met a true relative residual of
+                      10<sup>−8</sup>, with a relative solution difference of
+                      about 1.7 × 10<sup>−10</sup> versus the direct reference.
+                    </p>
+                    <p class="part-note">
+                      Memory is normalized to this case’s own baseline. The two
+                      outcomes come from different cases.
+                    </p>
+                  </details>
+                </article>
+              </div>
+            </div>
+            <div class="" data-part-panel="Evidence view" id="evidence-panel-1">
+              <div class="part-ai-evidence">
+                <div>
+                  <h4>Historical pylon frequency prediction</h4>
+                  <p>
+                    The surrogate was compared with stored finite-element
+                    reference frequencies from an earlier pylon family. These
+                    records report error and timing for different aspects of the
+                    same research workflow.
+                  </p>
+                  <dl class="part-ai-metrics">
+                    <div>
+                      <dt>Reference scope</dt>
+                      <dd>500 held-out designs</dd>
+                    </div>
+                    <div>
+                      <dt>Stored mean frequency error</dt>
+                      <dd>4.09%</dd>
+                    </div>
+                    <div>
+                      <dt>Median warm CPU inference</dt>
+                      <dd>0.879 ms</dd>
+                    </div>
+                  </dl>
+                  <p class="part-note">
+                    20 predicted frequencies. Inference timing excludes startup,
+                    mesh preparation and solving. The approximately 40,000
+                    reported design realizations span separate campaigns. The
+                    interactive T2 modes are another saved dataset.
+                  </p>
+                  <a
+                    class="part-inline"
+                    data-part-demo="pylon"
+                    href="assets/invest/pylon-viewer.html"
+                    >Inspect the saved T2 pylon modes
+                    <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+                <div>
+                  <h4>Preprint comparison against modal references</h4>
+                  <p>
+                    Reported ranges of mean displacement-history error across
+                    the compared architectures at 5% modal damping.
+                  </p>
+                  <dl class="part-bars part-error-bars">
+                    <div>
+                      <dt>80 m truss tower</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 76%"></i></span
+                        >0.73–0.76%
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Tapered shell beam</dt>
+                      <dd>
+                        <span aria-hidden="true" class="part-meter"
+                          ><i style="--meter: 11.6%"></i></span
+                        >0.029–0.116%
+                      </dd>
+                    </div>
+                  </dl>
+                  <p class="part-note">
+                    Bars represent the upper bound on a 0–1% scale. Results use
+                    fixed-topology examples and band-limited references.
+                  </p>
+                  <a class="part-inline" href="https://arxiv.org/abs/2611.07059"
+                    >Read the methods and figures ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="" data-part-panel="Evidence view" id="evidence-panel-2">
+              <dl class="part-verification">
+                <div>
+                  <dt>736,920</dt>
+                  <dd>
+                    Tetrahedral elements in a recorded structural clevis mesh
+                  </dd>
+                </div>
+                <div>
+                  <dt>2,561,088</dt>
+                  <dd>Volume cells in a recorded fluid-domain mesh</dd>
+                </div>
+                <div>
+                  <dt>114</dt>
+                  <dd>Internally accepted analysis capability entries</dd>
+                </div>
+              </dl>
+              <p class="part-note">
+                CFD evidence here covers mesh preparation. Internal acceptance
+                and recorded examples describe specific development cases.
+              </p>
+              <div class="part-inline-group">
+                <a class="part-inline" href="prime-cae-capabilities.html"
+                  >PRIME-CAE capabilities ↗</a
+                ><a class="part-inline" href="research.html#demo"
+                  >Science Gazette demonstrations ↗</a
+                >
+              </div>
+            </div>
+            <details class="part-technical">
+              <summary>Current solver and library maturity</summary>
+              <p>
+                Code_Aster structural solves were demonstrated on selected
+                internal and cloud cases. SU2-format mesh export has been
+                implemented and tested on selected cases. Direct integration
+                with PETSc and hypre, GPU solver acceleration and adaptive
+                compute selection are research proposals. Production readiness
+                depends on the analysis route, solver configuration and
+                validation criteria.
+              </p>
+            </details>
+            <a class="part-inline" href="about.html#benchmarks"
+              >Benchmark source and scope <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </section>
+      </div>
+      <section class="part-band part-section" id="industries">
+        <div class="part-shell">
+          <div class="part-section-head">
+            <div>
+              <p class="part-label">Industry explorer</p>
+              <h2>Start with your problem.</h2>
+            </div>
+            <p>Explore how we could scope and measure a first study.</p>
+          </div>
+          <div class="part-industry-switcher" data-part-switcher="">
+            <div
+              aria-label="Industry"
+              class="part-industry-tabs"
+              data-part-tablist="Industry"
+            >
+              <button data-part-target="Industry-0" type="button">
+                Aerospace and defense</button
+              ><button data-part-target="Industry-1" type="button">
+                Automotive and mobility</button
+              ><button data-part-target="Industry-2" type="button">
+                Civil engineering and infrastructure</button
+              ><button data-part-target="Industry-3" type="button">
+                Energy and power</button
+              ><button data-part-target="Industry-4" type="button">
+                Advanced manufacturing</button
+              ><button data-part-target="Industry-5" type="button">
+                Robotics and physical systems</button
+              ><button data-part-target="Industry-6" type="button">
+                Scientific research
+              </button>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-0"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Aerospace and defense</p>
+                <h3>Verify component behavior across design variants.</h3>
+                <p>
+                  Compare modal response or lightweight structural alternatives
+                  under agreed loads and verification criteria.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Compare a modal study against a reference. Track frequency
+                    error and the time needed to prepare each variant.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Engineering simulation"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Turbofan in an aerospace test hangar"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-aerospace-1600.webp"
+                  srcset="
+                    assets/partnership/industry-aerospace-720.webp   720w,
+                    assets/partnership/industry-aerospace-1600.webp 1600w
+                  "
+                  style="--industry-focus: 67% 50%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-1"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Automotive and mobility</p>
+                <h3>
+                  Compare more designs within the same engineering budget.
+                </h3>
+                <p>
+                  Evaluate repeatable structural and workflow studies first.
+                  Explore coupled thermal and energy-storage investigations with
+                  a research partner and an experimental baseline.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Benchmark a structural design sweep. Track time per variant
+                    and error against a reference solve.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Design optimization"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Electric vehicle prototype at a proving ground"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-mobility-1600.webp"
+                  srcset="
+                    assets/partnership/industry-mobility-720.webp   720w,
+                    assets/partnership/industry-mobility-1600.webp 1600w
+                  "
+                  style="--industry-focus: 68% 58%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-2"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Civil engineering and infrastructure</p>
+                <h3>Connect response models with field measurements.</h3>
+                <p>
+                  Scope structural dynamics, seismic response research and
+                  instrumentation campaigns. PRIME-STRUCT is a future direction
+                  for civil and structural workflows.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Compare predicted structural response against measured data.
+                    Track modal agreement and sensor coverage.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Structural health monitoring"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Cable-stayed bridge at blue hour"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-infrastructure-1600.webp"
+                  srcset="
+                    assets/partnership/industry-infrastructure-720.webp   720w,
+                    assets/partnership/industry-infrastructure-1600.webp 1600w
+                  "
+                  style="--industry-focus: 61% 52%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-3"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Energy and power</p>
+                <h3>Investigate assets across physical regimes.</h3>
+                <p>
+                  Pair structural integrity studies with condition monitoring.
+                  Scope thermal, mechanical and electrochemical battery
+                  investigations around safe, controlled data collection and
+                  measurable outcomes.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Start with a component load case and agreed boundary
+                    conditions. Compare error, run time and repeatability.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Multiphysics research"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Generators inside a hydroelectric turbine hall"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-energy-1600.webp"
+                  srcset="
+                    assets/partnership/industry-energy-720.webp   720w,
+                    assets/partnership/industry-energy-1600.webp 1600w
+                  "
+                  style="--industry-focus: 56% 50%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-4"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Advanced manufacturing</p>
+                <h3>Test the effects of geometry and process choices.</h3>
+                <p>
+                  Compare geometry, meshing, fixture loading or lightweight
+                  redesign using consistent checks. A first engagement can focus
+                  on a repeatable digital workflow.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Benchmark a family of geometry variants. Measure meshing
+                    time, failure rate and result sensitivity.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Design optimization"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="CNC machining head working on a titanium impeller"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-manufacturing-1600.webp"
+                  srcset="
+                    assets/partnership/industry-manufacturing-720.webp   720w,
+                    assets/partnership/industry-manufacturing-1600.webp 1600w
+                  "
+                  style="--industry-focus: 66% 56%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-5"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Robotics and physical systems</p>
+                <h3>Model the structures that make motion possible.</h3>
+                <p>
+                  Explore structural compliance, dynamic response and parametric
+                  design in controlled studies. PRIME-ROBOTICS is a future
+                  direction for engineering intelligent physical systems.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Begin with a stiffness or vibration study of a moving
+                    assembly. Compare deflection or modal frequencies against
+                    measurements.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Engineering simulation"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Industrial robotic arm aligning a fixture"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-robotics-1600.webp"
+                  srcset="
+                    assets/partnership/industry-robotics-720.webp   720w,
+                    assets/partnership/industry-robotics-1600.webp 1600w
+                  "
+                  style="--industry-focus: 64% 50%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+            <div
+              class="part-industry-panel"
+              data-part-panel="Industry"
+              id="Industry-6"
+            >
+              <div class="part-industry-copy">
+                <p class="part-label">Scientific research</p>
+                <h3>Test numerical and physical hypotheses together.</h3>
+                <p>
+                  Develop benchmarks and reproducible computational experiments
+                  around neural operators, inverse problems, scientific software
+                  and scalable numerical algorithms.
+                </p>
+                <details class="part-technical">
+                  <summary>What a first pilot could measure</summary>
+                  <p>
+                    Define a reproducible numerical or experimental benchmark.
+                    Track agreement with reference data and report uncertainty.
+                  </p>
+                </details>
+                <a
+                  class="part-inline"
+                  data-part-interest="Scientific computing"
+                  href="#inquiry"
+                  >Discuss a project <span aria-hidden="true">↘</span></a
+                >
+              </div>
+              <figure class="part-industry-visual">
+                <img
+                  alt="Optics laboratory and instrumented vacuum chamber"
+                  decoding="async"
+                  height="900"
+                  loading="lazy"
+                  sizes="(max-width: 760px) 92vw, 65vw"
+                  src="assets/partnership/industry-science-1600.webp"
+                  srcset="
+                    assets/partnership/industry-science-720.webp   720w,
+                    assets/partnership/industry-science-1600.webp 1600w
+                  "
+                  style="--industry-focus: 62% 50%"
+                  width="1600"
+                />
+                <figcaption>Illustrative industry scene</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="part-section part-shell part-models" id="models">
+        <div>
+          <p class="part-label">Partnership models</p>
+          <h2>Choose how we work together.</h2>
+          <p class="part-lede">
+            We agree on scope, responsibilities, funding and intellectual
+            property for each project.
+          </p>
+        </div>
+        <div class="part-model-list">
+          <details name="part-model">
+            <summary>Industrial technology and engineering pilots</summary>
+            <p>
+              Evaluate PRIME-CAE on an agreed workflow, define an engineering
+              pilot, or co-develop specialized simulation and automation tools.
+            </p>
+            <a
+              class="part-inline"
+              data-part-interest="Industrial pilot projects"
+              href="#inquiry"
+              >Discuss a project <span aria-hidden="true">↘</span></a
+            >
+          </details>
+          <details name="part-model">
+            <summary>Academic and scientific research</summary>
+            <p>
+              Run joint studies, build benchmark datasets, plan experimental
+              validation and discuss publications, graduate research and
+              internships where feasible.
+            </p>
+            <a
+              class="part-inline"
+              data-part-interest="Joint research funding"
+              href="#inquiry"
+              >Discuss a project <span aria-hidden="true">↘</span></a
+            >
+          </details>
+          <details name="part-model">
+            <summary>National laboratories and government research</summary>
+            <p>
+              Explore numerical algorithms, HPC studies, software
+              interoperability and research projects with clear evaluation
+              criteria and scope.
+            </p>
+            <a
+              class="part-inline"
+              data-part-interest="Numerical methods and HPC"
+              href="#inquiry"
+              >Discuss a project <span aria-hidden="true">↘</span></a
+            >
+          </details>
+          <details name="part-model">
+            <summary>Technology and computational infrastructure</summary>
+            <p>
+              Evaluate cloud or hardware configurations, benchmark the compute
+              stack, develop integrations or build a joint technology
+              demonstration.
+            </p>
+            <a
+              class="part-inline"
+              data-part-interest="Technology integration"
+              href="#inquiry"
+              >Discuss a project <span aria-hidden="true">↘</span></a
+            >
+          </details>
+          <details name="part-model">
+            <summary>Strategic innovation and co-development</summary>
+            <p>
+              Investigate an emerging cross-disciplinary problem and agree how
+              jointly developed results could be evaluated, used and brought
+              into practice.
+            </p>
+            <a class="part-inline" data-part-interest="Other" href="#inquiry"
+              >Discuss a project <span aria-hidden="true">↘</span></a
+            >
+          </details>
+        </div>
+      </section>
+      <section
+        aria-labelledby="part-funding-title"
+        class="part-funding part-shell part-section"
+        id="funding"
+      >
+        <p class="part-label">Collaborative research funding</p>
+        <h2 id="part-funding-title">Find a route to fund joint research.</h2>
+        <p>
+          Explore industry-sponsored R&amp;D, university–industry programs and
+          national laboratory collaboration.
+        </p>
+        <details class="part-technical">
+          <summary>Potential federal funding mechanisms</summary>
+          <p>
+            Depending on the project and participants, opportunities may include
+            SBIR/STTR or solicitations from DOE, NSF, NASA, DoD, the Air Force
+            and ARPA-E. Eligibility and fit depend on the solicitation. These
+            are prospective funding routes.
+          </p>
+        </details>
+        <div class="part-inline-group">
+          <a class="part-inline" href="https://www.sbir.gov/"
+            >Explore SBIR/STTR program information ↗</a
+          >
+        </div>
+      </section>
+      <section class="part-band part-section" id="process">
+        <div class="part-shell">
+          <div class="part-section-head">
+            <div>
+              <p class="part-label">How we work</p>
+              <h2>From research to engineering impact.</h2>
+            </div>
+            <p>
+              Agree on what success looks like before running the first study.
+            </p>
+          </div>
+          <div class="part-process" data-part-switcher="">
+            <div
+              aria-label="Project stage"
+              class="part-process-tabs"
+              data-part-tablist="Project stage"
+            >
+              <button data-part-target="project-stage-0" type="button">
+                Define the challenge</button
+              ><button data-part-target="project-stage-1" type="button">
+                Set acceptance criteria</button
+              ><button data-part-target="project-stage-2" type="button">
+                Combine expertise</button
+              ><button data-part-target="project-stage-3" type="button">
+                Build and evaluate</button
+              ><button data-part-target="project-stage-4" type="button">
+                Verify results</button
+              ><button data-part-target="project-stage-5" type="button">
+                Apply what works
+              </button>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-0"
+            >
+              <p>
+                Agree what practical or scientific question the project should
+                answer.
+              </p>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-1"
+            >
+              <p>
+                Choose baselines, data, tolerances, reviewer roles and measures
+                of success.
+              </p>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-2"
+            >
+              <p>
+                Define what each team contributes and agree how data and IP will
+                be handled.
+              </p>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-3"
+            >
+              <p>
+                Run computational or experimental studies with documented
+                controls.
+              </p>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-4"
+            >
+              <p>
+                Review reproducibility, uncertainty and engineering limits
+                together.
+              </p>
+            </div>
+            <div
+              class="part-process-panel"
+              data-part-panel="Project stage"
+              id="project-stage-5"
+            >
+              <p>
+                Turn verified results into a pilot workflow, technical report or
+                joint publication.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="part-people part-section part-shell" id="leadership">
+        <article>
+          <p class="part-label">Scientific leadership</p>
+          <h3>Amir Nasrollahi, Ph.D.</h3>
+          <p><b>Founder, President &amp; CEO</b></p>
+          <p>
+            Doctoral and postdoctoral research at the University of Pittsburgh
+            and postdoctoral research in Aeronautics and Astronautics at
+            Stanford. His background includes industrial structural engineering
+            at GE Aerospace, structural dynamics, nondestructive evaluation, and
+            scientific machine learning.
+          </p>
+          <div class="part-inline-group">
+            <a
+              class="part-inline"
+              href="https://engineering.pitt.edu/news/2020/staying-on-track/"
+              >Pittsburgh research profile ↗</a
+            ><a class="part-inline" href="https://orcid.org/0000-0001-8826-661X"
+              >Selected publications ↗</a
+            >
+            <a
+              class="part-inline"
+              href="https://sacl.stanford.edu/people/amir-nasrollahi"
+              >Stanford lab profile ↗</a
+            >
+          </div>
+        </article>
+        <article>
+          <p class="part-label">Technology ecosystem</p>
+          <h3>Programs and research infrastructure.</h3>
+          <p>
+            AXIOPHYS participates in NVIDIA Inception. PRIME-CAE participates in
+            the AWS startup program, and AXIOPHYS uses AWS infrastructure for
+            PRIME-LAB research and engineering runs.
+          </p>
+          <a class="part-inline" href="news.html"
+            >Read AXIOPHYS program announcements ↗</a
+          >
+        </article>
+      </div>
+      <section class="part-section part-shell part-inquiry" id="inquiry">
+        <div>
+          <p class="part-label">Partnership inquiry</p>
+          <h2>What could we build together?</h2>
+          <p class="part-lede">
+            Tell us what you want to investigate and what a useful outcome would
+            look like.
+          </p>
+          <details class="part-technical">
+            <summary>Confidentiality and responsible collaboration</summary>
+            <p>
+              Projects may require separate agreements for confidentiality,
+              intellectual property, data access, publication and applicable
+              export-control or regulatory constraints. We agree on human review
+              and verification expectations with each collaborator.
+            </p>
+          </details>
+        </div>
+        <form
+          action="contact.html?inquiry=corporate"
+          aria-describedby="part-privacy"
+          class="part-form"
+          data-contact-form=""
+          data-partnership-form=""
+          method="post"
+        >
+          <input name="inquiry" type="hidden" value="corporate" />
+          <input name="subject" type="hidden" value="Partnership inquiry" />
+          <div class="part-form-fields">
+            <label
+              ><span>Full name <span class="contact-form__required">(required)</span></span><input
+                autocomplete="name"
+                maxlength="120"
+                name="name"
+                required=""
+            /></label>
+            <label
+              ><span>Professional email <span class="contact-form__required">(required)</span></span><input
+                autocomplete="email"
+                maxlength="254"
+                name="email"
+                required=""
+                type="email"
+            /></label>
+            <label
+              ><span>Organization <span class="contact-form__required">(required)</span></span><input
+                autocomplete="organization"
+                maxlength="120"
+                name="organization"
+                required=""
+            /></label>
+            <label
+              ><span>Organization type <span class="contact-form__required">(required)</span></span><select name="organization_type" required="">
+                <option value="">Select a type</option>
+                <option>Industrial company</option>
+                <option>University</option>
+                <option>Research institution</option>
+                <option>National laboratory</option>
+                <option>Government organization</option>
+                <option>Technology company</option>
+                <option>Startup</option>
+                <option>Independent researcher</option>
+                <option>Other</option>
+              </select></label
+            >
+          </div>
+          <details class="part-interest-details">
+            <summary>
+              Collaboration interests
+              <span data-part-interest-count="">(optional)</span>
+            </summary>
+            <fieldset>
+              <legend class="part-visually-hidden">
+                Collaboration interests <span>Choose any that apply</span>
+              </legend>
+              <div class="part-form-interests">
+                <label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Engineering simulation"
+                  /><span>Engineering simulation</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Physics AI"
+                  /><span>Physics AI</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Numerical methods and HPC"
+                  /><span>Numerical methods and HPC</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Engineering automation"
+                  /><span>Engineering automation</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Structural health monitoring"
+                  /><span>Structural health monitoring</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Scientific computing"
+                  /><span>Scientific computing</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Design optimization"
+                  /><span>Design optimization</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Multiphysics research"
+                  /><span>Multiphysics research</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Joint research funding"
+                  /><span>Joint research funding</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Technology integration"
+                  /><span>Technology integration</span></label
+                ><label
+                  ><input
+                    name="interest"
+                    type="checkbox"
+                    value="Industrial pilot projects"
+                  /><span>Industrial pilot projects</span></label
+                ><label
+                  ><input name="interest" type="checkbox" value="Other" /><span
+                    >Other</span
+                  ></label
+                >
+              </div>
+            </fieldset>
+          </details>
+          <label
+            ><span>Brief project description <span class="contact-form__required">(required)</span></span><textarea
+              maxlength="3500"
+              minlength="10"
+              name="message"
+              placeholder="What problem would you like to study, and what would a useful outcome look like?"
+              required=""
+              rows="4"
+            ></textarea>
+          </label>
+          <label class="part-check"
+            ><input name="meeting" type="checkbox" value="yes" /> Request an
+            introductory meeting</label
+          >
+          <div aria-hidden="true" class="contact-form__trap">
+            <label
+              >Leave this field empty<input
+                autocomplete="off"
+                name="website"
+                tabindex="-1"
+            /></label>
+          </div>
+          <p class="part-note" id="part-privacy">
+            AXIOPHYS uses these details to respond to your inquiry. Please share
+            a non-confidential summary and keep sensitive, proprietary,
+            classified or export-controlled material out of this form.
+          </p>
+          <div class="part-actions">
+            <button class="part-button" type="submit">
+              Send partnership inquiry <span aria-hidden="true">↗</span></button
+            ><a class="part-inline" href="contact.html?inquiry=corporate"
+              >Corporate contact ↗</a
+            >
+          </div>
+          <p aria-live="polite" class="part-status" role="status"></p>
+          <noscript
+            ><p>
+              <a class="part-inline" href="contact.html?inquiry=corporate"
+                >Use the corporate contact page</a
+              >
+              to continue with your normal contact method.
+            </p></noscript
+          >
+        </form>
+      </section>
+    </main>
+    <dialog
+      aria-labelledby="part-capability-title"
+      class="part-dialog"
+      id="part-capability-dialog"
+    >
+      <header>
+        <h2 id="part-capability-title">Capability</h2>
+        <form method="dialog">
+          <button aria-label="Close capability details" autofocus="">×</button>
+        </form>
+      </header>
+      <div class="part-dialog-body"></div>
+    </dialog>
+    <dialog
+      aria-labelledby="part-demo-title"
+      class="part-dialog"
+      id="part-demo-dialog"
+    >
+      <header>
+        <h2 id="part-demo-title">Demonstration</h2>
+        <form method="dialog">
+          <button aria-label="Close demonstration" autofocus="">×</button>
+        </form>
+      </header>
+      <div class="part-dialog-body"></div>
+    </dialog>
+    <!-- site:footer -->
+    <script src="js/site-page.js?v=shared-footer-1" type="module"></script>
+    <script defer="" src="js/contact.js?v=partnership"></script>
+    <script defer="" src="js/partnership.js?v=scroll-2"></script>
+    <script defer src="js/video-player.js?v=2"></script>
+    <script defer src="js/scroll-video.js?v=3"></script>
+  </body>

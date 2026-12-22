@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Render public HTML from docs/base-page.html and _pages/*.html.in."""
+import argparse
+from pathlib import Path
+import re
+
+
+ROOT = Path(__file__).resolve().parent
+SOURCES = ROOT / "_pages"
+TEMPLATE = ROOT / "docs/base-page.html"
+BASE_SLOT = re.compile(r"^[ \t]*<!-- base:([a-z-]+) -->\n(.*?)^[ \t]*<!-- /base:\1 -->\n", re.S | re.M)
+PAGE = re.compile(r"\s*<head>(.*?)</head>\s*<body([^>]*)>(.*?)</body>\s*", re.S)
+HEADER_MARKER = "<!-- site:header -->"
+FOOTER_MARKER = "<!-- site:footer -->"
+
+
+def render_page(source, template, defaults):
+    page = PAGE.fullmatch(source.read_text())
+    if not page:
+        raise ValueError(f"{source.relative_to(ROOT)} must contain a head and a body")
+
+    head, body_attributes, body = page.groups()
+    relative_source = source.relative_to(SOURCES)
+    # A page with a base tag (the Gazette preview) already sets the site root.
+    prefix = "" if re.search(r"<base\b", head, re.I) else "../" * (len(relative_source.parts) - 1)
+    defaults = {
+        label: re.sub(r'(?<=")/(assets|css|js)/', lambda match: prefix + match[1] + "/", content)
+        for label, content in defaults.items()
+    }
+    if HEADER_MARKER in body or FOOTER_MARKER in body:
+        if body.count(HEADER_MARKER) != 1 or body.count(FOOTER_MARKER) != 1:
+            raise ValueError(f"{source.relative_to(ROOT)} must use each site marker once")
+        before_header, rest = body.split(HEADER_MARKER)
+        if FOOTER_MARKER not in rest:
+            raise ValueError(f"{source.relative_to(ROOT)} must place the header before the footer")
+        content, after_footer = rest.split(FOOTER_MARKER)
+    else:
+        before_header, content, after_footer = "", body, defaults["after-footer"]
+
+    slots = dict(defaults)
+    slots.update({
+        "head": "",
+        "metadata": head.replace("<!-- site:head -->", defaults["head"]),
+        "before-header": before_header,
+        "content": content,
+        "after-footer": after_footer,
+    })
+    def fill_slot(match):
+        content = re.sub(r"\A(?:[ \t]*\n)+|(?:\n[ \t]*)+\Z", "", slots[match[1]])
+        return content + "\n" if content.strip() else ""
+
+    output = BASE_SLOT.sub(fill_slot, template)
+    output = output.replace("<body>", f"<body{body_attributes}>", 1)
+    banner = f"<!-- Generated from _pages/{relative_source.as_posix()} and docs/base-page.html. -->"
+    return output.replace("<!doctype html>", "<!doctype html>\n" + banner, 1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check that generated pages are current")
+    args = parser.parse_args()
+    template = TEMPLATE.read_text()
+    defaults = dict(BASE_SLOT.findall(template))
+    required = {"head", "metadata", "before-header", "header", "content", "footer", "after-footer"}
+    if defaults.keys() != required or len(BASE_SLOT.findall(template)) != len(required):
+        parser.exit(1, "Base page must define each page slot exactly once.\n")
+
+    try:
+        pages = {
+            ROOT / source.relative_to(SOURCES).with_suffix(""): render_page(source, template, defaults)
+            for source in sorted(SOURCES.rglob("*.html.in"))
+        }
+    except ValueError as error:
+        parser.exit(1, f"{error}\n")
+
+    stale = [path for path, content in pages.items() if not path.exists() or path.read_text() != content]
+    if args.check and stale:
+        parser.exit(1, "Rebuild these pages:\n" + "\n".join(str(path.relative_to(ROOT)) for path in stale) + "\n")
+    if not args.check:
+        for path in stale:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(pages[path])
+    print(f"{'Checked' if args.check else 'Rendered'} {len(pages)} pages from {TEMPLATE.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

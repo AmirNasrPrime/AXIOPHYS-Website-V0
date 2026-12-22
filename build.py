@@ -9,9 +9,10 @@ disk and from a server alike.
 
     python3 build.py
 
-Writes js/prime.bundle.js. The modules under js/ stay the source of truth.
+Writes js/prime.bundle.js and renders the site pages. The modules under js/
+and the page files under _pages/ stay the sources of truth.
 """
-import os, re, sys
+import os, re, subprocess, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 JS = os.path.join(BASE, "js")
@@ -145,3 +146,5 @@ banner = (
 open(OUT, "w").write(banner + "(function () {\n'use strict';\n\n" + "\n".join(chunks) + "\n})();\n")
 print(f"bundled {len(order)} modules -> {os.path.relpath(OUT, BASE)} "
       f"({os.path.getsize(OUT)/1024:.0f} KB, {len(names)} top-level names)")
+
+subprocess.run([sys.executable, os.path.join(BASE, "build_pages.py")], check=True)

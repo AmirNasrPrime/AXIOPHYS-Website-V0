@@ -1,0 +1,60 @@
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if ('scrollRestoration' in history) history.scrollRestoration='manual';addEventListener('pageshow',function(){if(!location.hash)scrollTo({top:0,left:0,behavior:'instant'})});</script><title>Contact | AXIOPHYS</title>
+<meta name="description" content="Contact AXIOPHYS about technical and product questions or corporate and business inquiries.">
+<link rel="canonical" href="https://axiophys.com/contact.html">
+<meta name="theme-color" content="#030a14">
+<meta property="og:title" content="Contact | AXIOPHYS">
+<meta property="og:description" content="Contact AXIOPHYS about technical and product questions or corporate and business inquiries.">
+<meta property="og:url" content="https://axiophys.com/contact.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/axiophys-icon-16.png?v=ax2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/axiophys-icon-32.png?v=ax2">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/axiophys-icon-48.png?v=ax2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/axiophys-icon-192.png?v=ax2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/axiophys-icon-180.png?v=ax2">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/hero.css?v=shared-header-1">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/mobile.css?v=mobile-menu-right-1">
+<link rel="stylesheet" href="css/axiophys.css?v=svg-brand-v2-10">
+<link rel="stylesheet" href="css/contact-form.css?v=8">
+<link rel="stylesheet" href="css/contact-page.css?v=shared-header-1">
+<link rel="stylesheet" href="css/site-fixes.css?v=shared-footer-1"><link rel="stylesheet" href="css/hero-frame.css?v=logo-ax2-1">
+</head>
+<body class="contact-page">
+<!-- site:header -->
+<main id="top">
+<section class="section env contact story-section" id="access" data-env="white">
+  <div class="shell story-layout">
+    <div class="contact__copy">
+        <p class="story-label t-meta">Contact</p>
+        <h1 class="t-h2">Let's build <span class="grad">what's next.</span></h1>
+        <p class="contact__guidance">Choose <strong>Technical &amp; Product</strong> for product questions or engineering support. Choose <strong>Corporate &amp; Business</strong> for partnerships and general inquiries.</p>
+    </div>
+        <form class="contact-form" data-contact-form>
+          <div class="contact-form__row">
+            <label><span>Full name <span class="contact-form__required">(required)</span></span><input name="name" autocomplete="name" maxlength="120" required></label>
+            <label><span>Email address <span class="contact-form__required">(required)</span></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          </div>
+          <div class="contact-form__row">
+            <label><span>Organization <span class="contact-form__required">(required)</span></span><input name="organization" autocomplete="organization" maxlength="120" required></label>
+            <label><span>Inquiry type <span class="contact-form__required">(required)</span></span><select name="inquiry" required><option value="" selected disabled>Please select</option><option value="corporate">Corporate &amp; Business Inquiries</option><option value="technical">Technical &amp; Product Inquiries</option></select></label>
+          </div>
+          <label>Subject <span class="contact-form__required">(optional)</span><input name="subject" maxlength="120"></label>
+          <label class="contact-form__message"><span>Message <span class="contact-form__required">(required)</span></span><textarea name="message" rows="2" minlength="10" maxlength="5000" required></textarea></label>
+          <div class="contact-form__trap" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="contact-form__actions"><button type="submit">Send message</button><p class="contact-form__status" role="status" aria-live="polite"></p></div>
+        </form>
+  </div>
+</section>
+</main>
+<!-- site:footer -->
+<script type="module" src="js/site-page.js?v=shared-footer-1"></script>
+<script src="js/contact.js?v=3" defer></script>
+</body>
